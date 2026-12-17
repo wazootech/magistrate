@@ -85,6 +85,10 @@ def main() -> None:
     split = sys.argv[sys.argv.index("--split") + 1] if "--split" in sys.argv else "practice"
     pairs = [p for p in json.load(open(pairs_path, encoding="utf-8"))["pairs"] if split == "all" or p["split"] == split]
     tok, model = load()
+    if "--lora" in sys.argv:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, sys.argv[sys.argv.index("--lora") + 1]).merge_and_unload()
+        model.eval()
     comps = [] if comps == "none" else comps.split(",")
     alpha = float(sys.argv[sys.argv.index("--alpha") + 1]) if "--alpha" in sys.argv else 1.0
     changed = apply(model, tok, comps, alpha)
@@ -93,7 +97,8 @@ def main() -> None:
     n_params = sum(p.numel() for p in model.model.language_model.parameters())
     print(f"edited {comps}: {changed} weights changed ({100 * changed / n_params:.3f}% of language model)", flush=True)
     res = {"components": comps, "alpha": alpha, "changed": changed, "split": split,
-           "probe": sys.argv[sys.argv.index("--probe") + 1] if "--probe" in sys.argv else None}
+           "probe": sys.argv[sys.argv.index("--probe") + 1] if "--probe" in sys.argv else None,
+           "lora": sys.argv[sys.argv.index("--lora") + 1] if "--lora" in sys.argv else None}
     if "--ppl" in sys.argv:
         res["ppl"] = perplexity(model, tok, sys.argv[sys.argv.index("--ppl") + 1])
         print("perplexity", round(res["ppl"], 3), flush=True)

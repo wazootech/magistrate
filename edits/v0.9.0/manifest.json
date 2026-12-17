@@ -1,0 +1,17 @@
+{
+  "version": "0.9.0",
+  "method": "LoRA fine-tune (peft)",
+  "base_model": "Qwen/Qwen3.5-0.8B",
+  "base_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "adapter_file": "adapter_model.safetensors",
+  "adapter_sha1": "17358673301fef439586653068f1b6d38bb09df9",
+  "lora": {"r": 8, "alpha": 16, "dropout": 0.05, "trainable_params": 5111808,
+           "targets": "mlp gate/up/down, self_attn q/k/v/o, linear_attn out_proj/in_proj_qkv/in_proj_z"},
+  "loss": "2-way cross-entropy on the SAME vs DIFFERENT logits at the answer position; A/B order swapped at random",
+  "answer_token_ids": {"SAME": 84435, "DIFFERENT": 86261},
+  "fit": {"script": "recipe/lora_modal.py", "epochs": 2, "lr": "see script", "batch": "1 x grad-accum 16", "gpu": "Modal L4",
+          "train": "5,116 pairs (1,754 same): owner-generated synthetic, letta-evals, DolphinBench, round2; no FrontierMemory data"},
+  "cv": {"folds": "3, grouped by generator", "auc": [0.9982, 0.9992, 0.9985], "f1": [0.981, 0.985, 0.976]},
+  "v12_held_out": {"n": 367, "same": 128, "f1": 0.79, "f1_ci": [0.73, 0.84], "auc": 0.913},
+  "perplexity": {"wazoobench README": [35.255, 36.563]}
+}
