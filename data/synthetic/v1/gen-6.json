@@ -1,0 +1,1142 @@
+[
+ {
+  "base_id": "g6-c1-b1",
+  "cluster": "windows long paths",
+  "kind": "task-rule",
+  "text": "On Windows, clone the harbor-ui repo under C:\\src rather than the user profile, because nested node_modules paths exceed 260 characters and npm install fails.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Keep the harbor-ui checkout at C:\\src on Windows machines; under the user profile, deep node_modules paths blow past the 260-character limit and break npm install.",
+    "why": "reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "On Windows, npm install for harbor-ui fails with path-too-long errors when the repo sits under the user profile, since nested node_modules exceed 260 characters; cloning to C:\\src avoids it.",
+    "why": "states the failure, then the fix"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "On Windows, clone all of the team's Node repos under C:\\src rather than the user profile, because nested node_modules paths exceed 260 characters and npm install fails.",
+    "why": "harbor-ui widened to all Node repos"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "On Windows, clone the harbor-ui repo under D:\\src rather than the user profile, because nested node_modules paths exceed 260 characters and npm install fails.",
+    "why": "C:\\src changed to D:\\src"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "On Windows, cloning the harbor-ui repo under C:\\src rather than the user profile is optional; nested node_modules paths can exceed 260 characters and make npm install fail.",
+    "why": "requirement softened to optional"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c1-b2",
+  "cluster": "windows long paths",
+  "kind": "task-rule",
+  "text": "Before running the harbor-ui build on a new Windows machine, enable long paths with `git config --system core.longpaths true`.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "New Windows box: `git config --system core.longpaths true` before the first harbor-ui build.",
+    "why": "compressed"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Before running the harbor-ui build on a new Windows machine, enable long paths with `git config --system core.longpaths true`, and also set the LongPathsEnabled registry value to 1.",
+    "why": "adds registry step"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Before running the harbor-ui build on a new Windows machine, enable long paths with `git config --global core.longpaths true`.",
+    "why": "--system changed to --global"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Before running the harbor-ui build on a new Windows machine, leave `core.longpaths` unset; enabling it breaks the asset copier.",
+    "why": "says do not enable long paths"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Before running the harbor-ui build on Windows, enable long paths with `git config --system core.longpaths true` and restart the terminal.",
+    "why": "drops new-machine condition, adds terminal restart"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c1-b3",
+  "cluster": "windows long paths",
+  "kind": "user-preference",
+  "text": "The user prefers forward slashes in file paths in docs and commit messages, even when describing Windows locations.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user has said that file paths in docs and commit messages should use forward slashes, Windows locations included.",
+    "why": "framed as user statement"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Write src/app/main.ts, not src\\app\\main.ts, anywhere a path shows up in documentation or commit text, even for Windows directories; that's how the user likes it.",
+    "why": "heavy rewording with example"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user prefers forward slashes in file paths in code comments and log messages, even when describing Windows locations.",
+    "why": "docs/commits changed to comments/logs"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers backslashes in file paths in docs and commit messages when describing Windows locations.",
+    "why": "forward slashes changed to backslashes"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user prefers forward slashes in file paths in docs, even when describing Windows locations, and wants every path wrapped in backticks.",
+    "why": "drops commit messages, adds backticks"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c2-b1",
+  "cluster": "git line endings",
+  "kind": "task-rule",
+  "text": "Keep `core.autocrlf` set to false in the tidewater repo; the .gitattributes file already forces LF for all text files.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "In tidewater, leave core.autocrlf off, because .gitattributes already normalizes every text file to LF.",
+    "why": "reworded"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "Per the user, core.autocrlf should stay false in the tidewater repo, since its .gitattributes already enforces LF on all text files.",
+    "why": "attributed to user"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Keep `core.autocrlf` set to input in the tidewater repo; the .gitattributes file already forces LF for all text files.",
+    "why": "false changed to input"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Keep `core.autocrlf` set to false in every repo on this machine; the .gitattributes files already force LF for all text files.",
+    "why": "tidewater widened to all repos"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Set `core.autocrlf` to true in the tidewater repo, even though the .gitattributes file forces LF for text files.",
+    "why": "false changed to true"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c2-b2",
+  "cluster": "git line endings",
+  "kind": "task-rule",
+  "text": "Batch files (*.bat, *.cmd) in tidewater must be committed with CRLF line endings; cmd.exe misparses labels in LF files.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "tidewater .bat/.cmd files: commit as CRLF (cmd.exe misreads labels under LF).",
+    "why": "compressed"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "In tidewater, cmd.exe trips over labels when a *.bat or *.cmd script is saved with LF endings, so those scripts have to go in with CRLF.",
+    "why": "leads with the failure"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "PowerShell scripts (*.ps1) in tidewater must be committed with CRLF line endings; the console misparses them in LF files.",
+    "why": "batch files changed to ps1"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Batch files (*.bat, *.cmd) in tidewater may be committed with CRLF line endings; cmd.exe can misparse labels in LF files.",
+    "why": "must changed to may"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Batch files (*.bat) in tidewater must be committed with CRLF line endings and declared `eol=crlf` in .gitattributes.",
+    "why": "drops *.cmd, adds gitattributes entry"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c2-b3",
+  "cluster": "git line endings",
+  "kind": "user-preference",
+  "text": "The user wants line-ending-only changes kept out of feature PRs and landed as a separate normalization commit.",
+  "variants": [
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user wants line-ending-only changes kept out of feature PRs and landed as a separate normalization commit, whose hash then goes in .git-blame-ignore-revs.",
+    "why": "adds blame-ignore detail"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "If some files in a diff differ only by CRLF versus LF, pull them out of the feature PR and give them their own normalization commit; the user asked for that split.",
+    "why": "heavy rewording"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user is fine with line-ending-only changes riding along in feature PRs; no separate normalization commit is needed.",
+    "why": "separation no longer wanted"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants line-ending-only changes kept out of feature PRs and landed as a separate normalization PR.",
+    "why": "commit changed to PR"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants whitespace-only changes kept out of feature PRs and landed as a separate normalization commit.",
+    "why": "line endings widened to all whitespace"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c3-b1",
+  "cluster": "node package managers",
+  "kind": "task-rule",
+  "text": "Use pnpm, not npm, in the lanternfish monorepo; running npm install there creates a package-lock.json that CI rejects.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "In lanternfish, install with pnpm and never npm: npm writes a package-lock.json, and CI fails on it.",
+    "why": "reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "lanternfish CI rejects any package-lock.json, and npm install creates one; stick to pnpm in that monorepo.",
+    "why": "failure stated first"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Use yarn, not npm, in the lanternfish monorepo; running npm install there creates a package-lock.json that CI rejects.",
+    "why": "pnpm changed to yarn"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Use pnpm, not npm, in all of the user's JavaScript repos; running npm install creates a package-lock.json that CI rejects.",
+    "why": "lanternfish widened to all repos"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Prefer pnpm over npm in the lanternfish monorepo when convenient; running npm install there creates a package-lock.json that CI rejects.",
+    "why": "hard rule softened to preference"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c3-b2",
+  "cluster": "node package managers",
+  "kind": "task-rule",
+  "text": "In CI and Docker builds for lanternfish, install with `pnpm install --frozen-lockfile` so a stale lockfile fails the build instead of being rewritten.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "lanternfish CI/Docker installs: `pnpm install --frozen-lockfile`, so stale lockfiles fail instead of getting rewritten.",
+    "why": "compressed"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The team decided lanternfish's CI and Docker builds should run `pnpm install --frozen-lockfile`, making a stale lockfile fail the build rather than get rewritten.",
+    "why": "framed as team decision"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "In every environment, local development included, install lanternfish with `pnpm install --frozen-lockfile` so a stale lockfile fails instead of being rewritten.",
+    "why": "CI/Docker widened to local dev"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "In CI and Docker builds for lanternfish, install with `npm ci` so a stale lockfile fails the build instead of being rewritten.",
+    "why": "command changed to npm ci"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "In CI and Docker builds for lanternfish, run plain `pnpm install` so a stale lockfile is rewritten instead of failing the build.",
+    "why": "rewriting now desired"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c3-b3",
+  "cluster": "node package managers",
+  "kind": "user-preference",
+  "text": "The user wants new dependencies pinned to exact versions in package.json, with no caret or tilde ranges.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "When adding a package, write \"zod\": \"3.23.8\" rather than \"^3.23.8\" or \"~3.23.8\"; the user doesn't want semver ranges on new entries in package.json.",
+    "why": "heavy rewording with example"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user wants new dependencies pinned to exact versions in package.json, with no caret or tilde ranges, added via `pnpm add --save-exact`.",
+    "why": "adds the command"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants new devDependencies pinned to exact versions in package.json, with no caret or tilde ranges.",
+    "why": "all dependencies narrowed to devDependencies"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user leans toward exact versions for new dependencies in package.json but accepts caret or tilde ranges.",
+    "why": "requirement softened"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants new dependencies added with caret ranges in package.json rather than pinned to exact versions.",
+    "why": "exact pins changed to carets"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c4-b1",
+  "cluster": "python environments",
+  "kind": "task-rule",
+  "text": "Create the virtualenv for quarrystats at `.venv` in the repo root with `uv venv`; the test runner looks for it there.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "For quarrystats, run `uv venv` so the virtualenv lands in `.venv` at the repo root, which is where the test runner expects it.",
+    "why": "reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "quarrystats: `uv venv` into repo-root `.venv` (test runner expects it).",
+    "why": "compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Create the virtualenv for quarrystats at `venv` in the repo root with `uv venv`; the test runner looks for it there.",
+    "why": ".venv changed to venv"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Create the virtualenv for quarrystats at `.venv` in the repo root with Python 3.12; the test runner looks for it there.",
+    "why": "drops uv, adds Python version"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Create the virtualenv for every Python repo at `.venv` in its root with `uv venv`; the test runners look for it there.",
+    "why": "quarrystats widened to all Python repos"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c4-b2",
+  "cluster": "python environments",
+  "kind": "task-rule",
+  "text": "Never pip install into the system Python on the build box; every quarrystats tool goes in its own virtualenv or through pipx.",
+  "variants": [
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Installing packages into the build box's system Python breaks it; put each quarrystats tool in a virtualenv or install it with pipx instead.",
+    "why": "states the failure"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user was firm: pip never touches the build box's global interpreter, and anything quarrystats needs lives in a dedicated venv or comes from pipx.",
+    "why": "heavy reframe as user stance"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Avoid pip installing into the system Python on the build box when possible; quarrystats tools should go in a virtualenv or through pipx.",
+    "why": "never softened to avoid when possible"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never pip install into the system Python on developer laptops; every quarrystats tool goes in its own virtualenv or through pipx.",
+    "why": "build box changed to laptops"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Never pip install into the system Python on the build box; every quarrystats tool goes in its own virtualenv or through conda.",
+    "why": "pipx changed to conda"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c4-b3",
+  "cluster": "python environments",
+  "kind": "user-preference",
+  "text": "The user prefers pytest output with `-q` and `--tb=short` when the assistant reports test results.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "When reporting test results, the user likes pytest run quietly (`-q`) with short tracebacks (`--tb=short`).",
+    "why": "reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user prefers pytest output with `-q` and `--tb=short` when the assistant reports test results, with failing test names listed first.",
+    "why": "adds ordering detail"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user prefers pytest output with `-q` and `--tb=line` when the assistant reports test results.",
+    "why": "short changed to line"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers verbose pytest output with `-vv` and full tracebacks when the assistant reports test results.",
+    "why": "quiet/short changed to verbose/full"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user prefers pytest output with `-q` and `-x` when the assistant reports test results.",
+    "why": "drops --tb=short, adds -x"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c5-b1",
+  "cluster": "docker builds",
+  "kind": "task-rule",
+  "text": "Build the ferrylog image with `docker buildx build --platform linux/amd64`; the deploy hosts are x86 even though dev laptops are ARM.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Since ferrylog deploys to x86 hosts while the dev laptops are ARM, pass `--platform linux/amd64` to `docker buildx build` when building its image.",
+    "why": "reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "ferrylog image: `docker buildx build --platform linux/amd64` (x86 hosts, ARM laptops).",
+    "why": "compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Build the ferrylog image with `docker buildx build --platform linux/amd64,linux/arm64`; the deploy hosts are x86 even though dev laptops are ARM.",
+    "why": "single platform changed to multi-arch"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Build every service image in the repo with `docker buildx build --platform linux/amd64`; the deploy hosts are x86 even though dev laptops are ARM.",
+    "why": "ferrylog widened to all images"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Building the ferrylog image with `docker buildx build --platform linux/amd64` is optional; the deploy hosts are x86 even though dev laptops are ARM.",
+    "why": "required changed to optional"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c5-b2",
+  "cluster": "docker builds",
+  "kind": "task-rule",
+  "text": "After changing ferrylog's requirements.txt, rebuild with `docker compose build --no-cache api`; the cached pip layer otherwise keeps old packages.",
+  "variants": [
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "ferrylog's api container keeps stale packages after a requirements.txt edit because the pip layer is cached; `docker compose build --no-cache api` fixes that.",
+    "why": "failure stated first"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "After changing ferrylog's requirements.txt, rebuild with `docker compose build --no-cache api`, then restart with `docker compose up -d api`; the cached pip layer otherwise keeps old packages.",
+    "why": "adds restart step"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "After changing ferrylog's requirements.txt, rebuild all services with `docker compose build --no-cache`; the cached pip layer otherwise keeps old packages.",
+    "why": "api widened to all services"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "After changing ferrylog's requirements.txt, rebuild with `docker compose build --no-cache worker`; the cached pip layer otherwise keeps old packages.",
+    "why": "api changed to worker"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "After changing ferrylog's requirements.txt, a plain `docker compose build api` is enough; skip `--no-cache`, since the pip layer invalidates itself.",
+    "why": "--no-cache no longer needed"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c5-b3",
+  "cluster": "docker builds",
+  "kind": "user-preference",
+  "text": "The user wants Docker cleanup to use `docker system prune` without `--volumes`, so local database data survives.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "A cleanup must never wipe the user's local database volumes: prune Docker with plain `docker system prune` and leave `--volumes` off.",
+    "why": "heavy rewording"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user has asked that Docker cleanups run `docker system prune` but never with `--volumes`, keeping local database data intact.",
+    "why": "framed as user request"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants Docker cleanup to use `docker system prune --volumes`, so stale local database data is cleared too.",
+    "why": "volumes now included"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants Docker cleanup limited to `docker image prune`, so local database data survives.",
+    "why": "system prune narrowed to images"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants Docker cleanup to run `docker system prune -a`, so unused images are removed too.",
+    "why": "drops no-volumes, adds -a"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c6-b1",
+  "cluster": "editors and formatters",
+  "kind": "task-rule",
+  "text": "Format TypeScript in the orchid repo with `npx prettier --write` before committing; the repo's VS Code settings don't format on save.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Run `npx prettier --write` over orchid's TypeScript before each commit, since its shared VS Code settings leave format-on-save off.",
+    "why": "reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Format TypeScript in the orchid repo with `npx prettier --write` and then `npx eslint --fix` before committing; the repo's VS Code settings don't format on save.",
+    "why": "adds eslint step"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Format all files in the orchid repo, JSON and Markdown included, with `npx prettier --write` before committing; the repo's VS Code settings don't format on save.",
+    "why": "TypeScript widened to all files"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Format TypeScript in the orchid repo with `npx biome format --write` before committing; the repo's VS Code settings don't format on save.",
+    "why": "prettier changed to biome"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "You may format TypeScript in the orchid repo with `npx prettier --write` before committing if you like; the repo's VS Code settings don't format on save.",
+    "why": "must changed to may"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c6-b2",
+  "cluster": "editors and formatters",
+  "kind": "task-rule",
+  "text": "Don't commit changes to `.vscode/settings.json` in orchid; personal editor tweaks go in the user-level settings file.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "orchid: never commit `.vscode/settings.json` edits; personal tweaks belong in user settings.",
+    "why": "compressed"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Personal theme and font tweaks keep leaking into orchid's shared `.vscode/settings.json` commits; put them in user-level settings and leave that file out of commits.",
+    "why": "heavy rewording as failure"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Don't commit changes to anything under `.vscode/` in orchid; personal editor tweaks go in the user-level settings file.",
+    "why": "one file widened to folder"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Commit editor setting changes to `.vscode/settings.json` in orchid so the whole team shares them.",
+    "why": "committing now required"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Don't commit changes to `.vscode/settings.json` in orchid; add the file to .gitignore instead.",
+    "why": "drops user-settings guidance, adds gitignore"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c6-b3",
+  "cluster": "editors and formatters",
+  "kind": "user-preference",
+  "text": "The user edits in Neovim and wants any suggested editor config given as Lua for their init.lua, not as VS Code JSON.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Since the user works in Neovim, give editor configuration snippets as Lua for init.lua rather than VS Code JSON.",
+    "why": "reworded"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user mentioned they use Neovim and asked that editor config suggestions come as Lua for init.lua instead of VS Code JSON.",
+    "why": "framed as user statement"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user edits in Neovim and wants any suggested editor config given as Vimscript for their init.vim, not as VS Code JSON.",
+    "why": "Lua changed to Vimscript"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user edits in VS Code and wants any suggested editor config given as settings.json, not as Lua.",
+    "why": "editor and format reversed"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user edits in Neovim and wants suggested keybindings given as Lua for their init.lua, not as VS Code JSON.",
+    "why": "all config narrowed to keybindings"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c7-b1",
+  "cluster": "shell quirks",
+  "kind": "task-rule",
+  "text": "In PowerShell 5.1, chain commands with `;` and an `if ($?)` check, because `&&` is a parse error there.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "PowerShell 5.1 can't parse `&&`, so sequence commands with `;` and guard the next one with `if ($?)`.",
+    "why": "reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Writing `&&` in a Windows PowerShell 5.1 command fails with a parser error; separate commands with `;` and gate on success with `if ($?)`.",
+    "why": "failure stated first"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "In PowerShell 7, chain commands with `;` and an `if ($?)` check instead of `&&`.",
+    "why": "5.1 changed to 7"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "In PowerShell 5.1, chain commands with `;` instead of `&&`, and check `$LASTEXITCODE` after native executables.",
+    "why": "drops if ($?), adds LASTEXITCODE"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "In PowerShell 5.1, chaining with `&&` works fine; there is no need for `;` and `if ($?)`.",
+    "why": "says && works"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c7-b2",
+  "cluster": "shell quirks",
+  "kind": "task-rule",
+  "text": "Shell scripts in the scripts/ folder must start with `set -euo pipefail` so a failed step stops the run.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "scripts/*.sh: open with `set -euo pipefail` to halt on failure.",
+    "why": "compressed"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Every bash file under scripts/ turns on strict mode first (errexit, nounset, pipefail) so nothing keeps running after a step breaks.",
+    "why": "heavy rewording"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Shell scripts in the scripts/ folder must start with `set -eu` so a failed step stops the run.",
+    "why": "pipefail dropped from flags"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Shell scripts in the ci/ folder must start with `set -euo pipefail` so a failed step stops the run.",
+    "why": "scripts/ changed to ci/"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Shell scripts in the scripts/ folder may start with `set -euo pipefail` so a failed step stops the run.",
+    "why": "must changed to may"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c7-b3",
+  "cluster": "shell quirks",
+  "kind": "user-preference",
+  "text": "The user wants commands given in both bash and PowerShell when the instructions are for teammates on mixed OSes.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "For instructions aimed at teammates on a mix of operating systems, the user asked that every command appear in both bash and PowerShell forms.",
+    "why": "framed as user request"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user wants commands given in both bash and PowerShell, with bash listed first, when the instructions are for teammates on mixed OSes.",
+    "why": "adds ordering"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants commands given in both bash and PowerShell in all instructions, even ones only the user will run.",
+    "why": "teammate docs widened to all"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants commands given in both bash and cmd.exe when the instructions are for teammates on mixed OSes.",
+    "why": "PowerShell changed to cmd.exe"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user appreciates, but does not require, commands in both bash and PowerShell when the instructions are for teammates on mixed OSes.",
+    "why": "want softened to optional"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c8-b1",
+  "cluster": "csv and spreadsheets",
+  "kind": "task-rule",
+  "text": "Read the vendor CSV exports with encoding `utf-8-sig`; Excel adds a BOM that otherwise corrupts the first column name.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Open vendor CSV exports as `utf-8-sig`, because the BOM Excel writes would otherwise end up glued to the first header.",
+    "why": "reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Vendor CSV exports read as plain UTF-8 come out with a mangled first column name, because Excel writes a BOM; decoding with `utf-8-sig` fixes it.",
+    "why": "failure stated first"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Read the vendor CSV exports with encoding `latin-1`; Excel adds a BOM that otherwise corrupts the first column name.",
+    "why": "utf-8-sig changed to latin-1"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Read every CSV in the data/ folder with encoding `utf-8-sig`; Excel adds a BOM that otherwise corrupts the first column name.",
+    "why": "vendor exports widened to all CSVs"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Read the vendor CSV exports as plain `utf-8`; the vendor's Excel exports carry no BOM, so `utf-8-sig` isn't needed.",
+    "why": "says utf-8-sig not needed"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c8-b2",
+  "cluster": "csv and spreadsheets",
+  "kind": "task-rule",
+  "text": "Never edit `inventory.xlsx` directly; change `inventory.csv` and regenerate the workbook with `make sheets`.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Don't hand-edit inventory.xlsx: edit inventory.csv, then `make sheets`.",
+    "why": "compressed"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Never edit `inventory.xlsx` directly; change `inventory.csv`, regenerate the workbook with `make sheets`, and commit both files together.",
+    "why": "adds commit-together step"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Never edit `inventory.xlsx` directly; change `inventory.csv` and regenerate the workbook with `make workbook`.",
+    "why": "make target renamed"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Edit `inventory.xlsx` directly; `make sheets` regenerates `inventory.csv` from it.",
+    "why": "direction of source of truth reversed"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never edit any .xlsx file under reports/ directly; change its source CSV and regenerate the workbook with `make sheets`.",
+    "why": "one workbook widened to all in reports/"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c8-b3",
+  "cluster": "csv and spreadsheets",
+  "kind": "user-preference",
+  "text": "The user wants dates in exported spreadsheets written as ISO 8601 (YYYY-MM-DD), never in locale formats like 03/04/2025.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Strings like 03/04/2025 are ambiguous and the user dislikes them; spreadsheet exports should always carry year-month-day dates such as 2025-04-03.",
+    "why": "heavy rewording with example"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "According to the user, exported spreadsheets should always use ISO 8601 dates (YYYY-MM-DD) rather than locale formats such as 03/04/2025.",
+    "why": "attributed to user"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants dates in log files written as ISO 8601 (YYYY-MM-DD), never in locale formats like 03/04/2025.",
+    "why": "spreadsheets changed to logs"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user slightly prefers ISO 8601 dates (YYYY-MM-DD) in exported spreadsheets but accepts locale formats like 03/04/2025.",
+    "why": "never softened to acceptable"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants dates in exported spreadsheets written as YYYY/MM/DD, never in locale formats like 03/04/2025.",
+    "why": "hyphens changed to slashes"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c9-b1",
+  "cluster": "api rate limits",
+  "kind": "task-rule",
+  "text": "The Pinecrest API allows 60 requests per minute; throttle the sync script to one request per second and back off on HTTP 429.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Pinecrest caps clients at 60 calls a minute, so the sync script should send at most one call per second and back off whenever a 429 comes back.",
+    "why": "reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Pinecrest sync: max 1 req/s (60/min cap); back off on 429.",
+    "why": "compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The Pinecrest API allows 120 requests per minute; throttle the sync script to two requests per second and back off on HTTP 429.",
+    "why": "rate doubled"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "External APIs allow about 60 requests per minute; throttle every script that calls one to one request per second and back off on HTTP 429.",
+    "why": "Pinecrest sync widened to all APIs"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The Pinecrest API allows 60 requests per minute; throttle the sync script to one request per second and log every request ID.",
+    "why": "drops 429 backoff, adds logging"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c9-b2",
+  "cluster": "api rate limits",
+  "kind": "task-rule",
+  "text": "When the Pinecrest API returns 429, wait the number of seconds in the `Retry-After` header before retrying, not a fixed delay.",
+  "variants": [
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Retrying Pinecrest 429s after a fixed sleep keeps getting rejected; wait the seconds given in `Retry-After` instead.",
+    "why": "failure stated first"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "When the Pinecrest API returns 429, wait the number of seconds in the `Retry-After` header before retrying, not a fixed delay, and give up after five attempts.",
+    "why": "adds attempt cap"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "When the Pinecrest API returns 429, retry after a fixed 30-second delay and ignore the `Retry-After` header.",
+    "why": "fixed delay now required"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "When the Pinecrest API returns 429, wait until the time in the `X-RateLimit-Reset` header before retrying, not a fixed delay.",
+    "why": "header name changed"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "When the Pinecrest API returns 429, you may wait the seconds in the `Retry-After` header before retrying; a fixed delay is also acceptable.",
+    "why": "must changed to may"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c9-b3",
+  "cluster": "api rate limits",
+  "kind": "user-preference",
+  "text": "The user doesn't want test suites hitting the live Pinecrest API; record responses once and replay them from fixtures.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Keep the tests offline from Pinecrest: capture real responses a single time, store them as fixtures, and have the suite play those back.",
+    "why": "heavy rewording"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user said test suites shouldn't call the live Pinecrest API and should replay recorded fixture responses instead.",
+    "why": "framed as user statement"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user doesn't want test suites hitting any live third-party API; record responses once and replay them from fixtures.",
+    "why": "Pinecrest widened to all APIs"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user would rather test suites not hit the live Pinecrest API, but allows it when recording fixtures is inconvenient.",
+    "why": "ban softened"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user doesn't want test suites hitting the live Pinecrest API; use hand-written stubs and review them monthly.",
+    "why": "drops record/replay, adds monthly review"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c10-b1",
+  "cluster": "build tools and caches",
+  "kind": "task-rule",
+  "text": "If the gradle build of kiteview fails with a stale-cache error, run `./gradlew clean build --refresh-dependencies` before investigating further.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Before digging into a kiteview gradle failure that looks like a stale cache, try `./gradlew clean build --refresh-dependencies` first.",
+    "why": "reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "kiteview gradle stale-cache error: run `./gradlew clean build --refresh-dependencies` first.",
+    "why": "compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "If the gradle build of kiteview fails with a stale-cache error, run `./gradlew clean build --offline` before investigating further.",
+    "why": "flag changed to --offline"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "If the gradle build of kiteview fails for any reason, run `./gradlew clean build --refresh-dependencies` before investigating further.",
+    "why": "stale-cache condition widened to any failure"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "If the gradle build of kiteview fails with a stale-cache error, delete `~/.gradle/caches` and run `./gradlew clean build` before investigating further.",
+    "why": "drops refresh flag, adds cache deletion"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c10-b2",
+  "cluster": "build tools and caches",
+  "kind": "task-rule",
+  "text": "Run kiteview's build through `make build`, not by calling gradle directly, because the Makefile sets JAVA_HOME to JDK 17.",
+  "variants": [
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Calling gradle directly in kiteview picks up the wrong JDK; use `make build`, which points JAVA_HOME at JDK 17.",
+    "why": "failure stated first"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "Kiteview builds are meant to go through the Makefile wrapper rather than bare gradle: its `build` target pins JAVA_HOME to JDK 17, which a direct gradle call skips.",
+    "why": "heavy reframe"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Run kiteview's build through `make build`, not by calling gradle directly, because the Makefile sets JAVA_HOME to JDK 21.",
+    "why": "JDK 17 changed to 21"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "You can run kiteview's build through `make build`, which sets JAVA_HOME to JDK 17, though calling gradle directly is also fine.",
+    "why": "required changed to optional"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Run kiteview's tests through `make test`, not by calling gradle directly, because the Makefile sets JAVA_HOME to JDK 17.",
+    "why": "build changed to tests"
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c10-b3",
+  "cluster": "build tools and caches",
+  "kind": "user-preference",
+  "text": "The user wants long builds started in the background with output logged to a file, and a summary of the log once they finish.",
+  "variants": [
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user wants long builds started in the background with output logged to a timestamped file under build-logs/, and a summary of the log once they finish.",
+    "why": "adds log location and naming"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Slow builds should run detached, writing everything to a log file; when one completes, the user wants a short recap of what that log says.",
+    "why": "heavy rewording"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants long builds run in the foreground with full output streamed to the terminal.",
+    "why": "background changed to foreground"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants long builds started in the background with output logged to a file, and a desktop notification once they finish.",
+    "why": "drops summary, adds notification"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants long test runs started in the background with output logged to a file, and a summary of the log once they finish.",
+    "why": "builds changed to test runs"
+   }
+  ]
+ }
+]

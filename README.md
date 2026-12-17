@@ -11,7 +11,7 @@ The edit is a few vectors applied on top of the base model.
 Private pilot. Not released, and not yet better than the unedited model.
 
 - Current candidate: v0.7.0, fit only on openly licensed data plus our own synthetic coding-agent pairs.
-- The rules for "same" are in `RUBRIC.md` (to be added): rewording and supersets are same;
+- The rules for "same" are in `RUBRIC.md`: rewording and supersets are same;
   a wider scope, a different strength, a conflict, or extra details on both sides are different.
 
 ### Latest results (2026-12-16)
@@ -34,17 +34,17 @@ and environment-fact pairs; its synthetic training pairs are mostly coding-agent
 v0.8.0: add synthetic user-preference and environment-fact pairs, check with leave-one-generator-out cross-validation,
 then score once on the v1.2 test.
 
-## Planned layout
+## Layout
 
 | Path | Contents |
 |---|---|
-| `src/magistrate/` | `judge(a, b)`, the prompt template, and code that applies the edit to the base model |
-| `edits/` | Each edit's vectors, with a manifest of hashes and the pinned base-model revision |
-| `recipe/` | Capture activations, fit the probe, install the edit, check perplexity |
-| `data/` | Converters for open sources, our synthetic pairs, and a per-source license list |
-| `labeling/` | The blind-labeling protocol |
-| `eval/` | Evaluation scripts and the ledger of every held-out look |
-| `export/` | Ollama Modelfile and Hugging Face upload |
+| `RUBRIC.md` | The rules for same vs different |
+| `edits/` | Each edit's vector, with a manifest of hashes and the pinned base-model revision |
+| `recipe/` | Capture activations, fit the probe, apply the edit, check perplexity |
+| `data/` | Our synthetic claims and briefs, and a per-source license list |
+| `labeling/` | The blind-labeling protocol and batch scripts |
+| `eval/` | Held-out scoring (the data stays outside this repo) |
+| `export/` | Ollama Modelfile and Hugging Face upload (planned) |
 
 ## What this repo must never contain
 

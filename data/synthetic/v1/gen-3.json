@@ -1,0 +1,1142 @@
+[
+ {
+  "base_id": "g3-c1-b1",
+  "cluster": "pytest fixtures",
+  "kind": "task-rule",
+  "text": "Shared pytest fixtures for the orderbook service go in tests/conftest.py, never inside individual test modules.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Put any pytest fixture used by more than one orderbook test in tests/conftest.py rather than defining it in a test module.",
+    "why": "same rule, different wording"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Duplicated fixture definitions scattered across orderbook test modules caused drift; the fix is that shared fixtures live only in tests/conftest.py.",
+    "why": "states the failure then the same fix"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Shared pytest fixtures for the billing service go in tests/conftest.py, never inside individual test modules.",
+    "why": "orderbook service changed to billing service"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Shared pytest fixtures for the orderbook service go in tests/fixtures.py, never inside individual test modules.",
+    "why": "conftest.py changed to fixtures.py"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Shared pytest fixtures for the orderbook service should preferably go in tests/conftest.py, though defining them in test modules is acceptable.",
+    "why": "never relaxed to a preference"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c1-b2",
+  "cluster": "pytest fixtures",
+  "kind": "task-rule",
+  "text": "Database fixtures must use function scope so every test starts with an empty schema.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "DB fixtures: function scope, fresh empty schema per test.",
+    "why": "compressed, same content"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Database fixtures must use function scope so every test starts with an empty schema; wrap each in a transaction that is rolled back on teardown.",
+    "why": "adds rollback detail, keeps all of base"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Database fixtures must use session scope so the schema is built once and shared by all tests.",
+    "why": "function scope contradicted by session scope"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Redis fixtures must use function scope so every test starts with an empty keyspace.",
+    "why": "database fixtures changed to Redis fixtures"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Database fixtures must use function scope and seed the three default tenant rows before each test.",
+    "why": "drops empty-schema guarantee, adds tenant seeding"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c1-b3",
+  "cluster": "pytest fixtures",
+  "kind": "user-preference",
+  "text": "The user prefers factory functions like make_order() over large static JSON fixture files.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "According to the user, building test data with factory helpers such as make_order() beats loading big static JSON fixture files.",
+    "why": "framing changed to reported speech"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "When test data is needed, the user would rather have small builder functions such as make_order() than bulky checked-in JSON fixtures.",
+    "why": "heavy rewording, same preference"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers large static JSON fixture files over factory functions like make_order().",
+    "why": "preference reversed"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user requires factory functions like make_order() and rejects any PR that adds a static JSON fixture file.",
+    "why": "preference hardened to a requirement"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user prefers factory functions like make_order() over large static YAML fixture files.",
+    "why": "JSON changed to YAML"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c2-b1",
+  "cluster": "flaky tests",
+  "kind": "task-rule",
+  "text": "Never add a retry decorator to a flaky test; quarantine it with @pytest.mark.flaky_quarantine and open an issue.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Do not paper over a flaky test with retries. Mark it @pytest.mark.flaky_quarantine and file an issue for it.",
+    "why": "reworded, same steps"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Adding retry decorators to flaky tests hid real races in the past, so flaky tests are instead quarantined with @pytest.mark.flaky_quarantine plus an issue.",
+    "why": "states failure motivating the same rule"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Avoid adding a retry decorator to a flaky test if possible; quarantine it with @pytest.mark.flaky_quarantine and open an issue.",
+    "why": "never softened to avoid if possible"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Never add a retry decorator to a flaky test; quarantine it with @pytest.mark.flaky_quarantine and ping the owning team in #test-health.",
+    "why": "issue dropped, Slack ping added"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Never add a retry decorator to a flaky test; quarantine it with @pytest.mark.skip_flaky and open an issue.",
+    "why": "marker name changed"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c2-b2",
+  "cluster": "flaky tests",
+  "kind": "task-rule",
+  "text": "A test counts as flaky only if it fails at least 2 times in 50 reruns on an unchanged commit.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Flaky means 2+ failures in 50 reruns of the same commit.",
+    "why": "compressed"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "To label a test flaky, rerun it 50 times without changing the code; it qualifies if two or more of those runs fail.",
+    "why": "reworded as procedure, same threshold"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "A test counts as flaky only if it fails at least 2 times in 100 reruns on an unchanged commit.",
+    "why": "50 reruns changed to 100"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "A test counts as flaky if it fails even once across reruns on an unchanged commit.",
+    "why": "threshold of 2 contradicted by 1"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "An end-to-end Playwright test counts as flaky only if it fails at least 2 times in 50 reruns on an unchanged commit.",
+    "why": "narrowed to Playwright end-to-end tests"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c2-b3",
+  "cluster": "flaky tests",
+  "kind": "user-preference",
+  "text": "The user wants flaky-test reports to include the seed and the exact rerun command.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user has asked that any report about a flaky test give the random seed and the precise command to rerun it.",
+    "why": "framing changed to past request"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user wants flaky-test reports to include the seed and the exact rerun command, plus a link to the failing CI job.",
+    "why": "adds CI job link"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants flaky-test reports to include the seed and the full stack trace.",
+    "why": "rerun command dropped, stack trace added"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user does not mind if flaky-test reports include the seed and the exact rerun command.",
+    "why": "wants weakened to indifference"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants performance-regression reports to include the seed and the exact rerun command.",
+    "why": "flaky-test reports changed to perf reports"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c3-b1",
+  "cluster": "coverage thresholds",
+  "kind": "task-rule",
+  "text": "CI fails when line coverage for the ledger package drops below 85%.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "If the ledger package's line coverage falls under 85 percent, the CI run must go red.",
+    "why": "reworded"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The team set CI to fail whenever ledger package line coverage is below 85%.",
+    "why": "framing as team decision"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "CI fails when line coverage for the ledger package drops below 80%.",
+    "why": "85% changed to 80%"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "CI fails when line coverage for the whole monorepo drops below 85%.",
+    "why": "ledger package widened to monorepo"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "CI fails when branch coverage for the ledger package drops below 85% on Linux runners.",
+    "why": "line to branch coverage, adds Linux-only"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c3-b2",
+  "cluster": "coverage thresholds",
+  "kind": "task-rule",
+  "text": "Never lower a coverage floor in .coveragerc to make a PR pass; add tests or ask for an exemption.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Don't lower .coveragerc floors to pass a PR; add tests or request an exemption.",
+    "why": "compressed"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "PRs that quietly reduced fail_under in .coveragerc let coverage erode, so floors stay put and the author adds tests or asks for an exemption instead.",
+    "why": "failure-first framing, same rule"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Lowering a coverage floor in .coveragerc to make a PR pass is discouraged; prefer adding tests or asking for an exemption.",
+    "why": "never weakened to discouraged"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Lower the coverage floor in .coveragerc when a PR legitimately removes tested code; no exemption is needed.",
+    "why": "allows lowering without exemption"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Never lower a coverage floor in pyproject.toml to make a PR pass; add tests or ask for an exemption.",
+    "why": ".coveragerc changed to pyproject.toml"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c3-b3",
+  "cluster": "coverage thresholds",
+  "kind": "user-preference",
+  "text": "The user does not care about the overall coverage percentage but wants every new public function tested.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "For the user, the global coverage number is irrelevant; what matters is that each newly added public function has a test.",
+    "why": "reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user does not care about the overall coverage percentage but wants every new public function tested, including its error path.",
+    "why": "adds error-path detail"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user tracks the overall coverage percentage closely and wants it reported on every PR.",
+    "why": "now cares about overall percentage"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user does not care about the overall coverage percentage but wants every new CLI command tested.",
+    "why": "public functions changed to CLI commands"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user does not care about the overall coverage percentage and is fine if new public functions go untested.",
+    "why": "wants tested becomes acceptable untested"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c4-b1",
+  "cluster": "reproducing bugs",
+  "kind": "task-rule",
+  "text": "Before fixing a reported bug, write a failing test that reproduces it and commit that test first.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Start every bug fix by committing a test that fails because of the bug, and only then change the code.",
+    "why": "reworded"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user's rule is that a reproducing, failing test gets committed ahead of any bug fix.",
+    "why": "framed as user's rule"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Before fixing a reported bug, write a failing test that reproduces it and link it in the issue.",
+    "why": "commit-first dropped, issue link added"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Before fixing a reported bug, it can help to write a failing test that reproduces it.",
+    "why": "required step made optional"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Before fixing a reported security bug, write a failing test that reproduces it and commit that test first.",
+    "why": "narrowed to security bugs"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c4-b2",
+  "cluster": "reproducing bugs",
+  "kind": "task-rule",
+  "text": "Reproduce production bugs against the anonymized snapshot in s3://dumps/anon-latest, never against live data.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Repro prod bugs on s3://dumps/anon-latest only, never live data.",
+    "why": "compressed"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Someone once corrupted customer rows while reproducing a bug on live data; reproductions now run only against the anonymized s3://dumps/anon-latest snapshot.",
+    "why": "failure narrative, same rule"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Reproduce production bugs against the anonymized snapshot in s3://dumps/anon-weekly, never against live data.",
+    "why": "anon-latest changed to anon-weekly"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Reproduce production bugs against a read-only replica of live data rather than the anonymized snapshot.",
+    "why": "live replica instead of snapshot"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Reproduce staging bugs against the anonymized snapshot in s3://dumps/anon-latest, never against live data.",
+    "why": "production bugs changed to staging bugs"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c4-b3",
+  "cluster": "reproducing bugs",
+  "kind": "user-preference",
+  "text": "The user wants minimal repro scripts under 30 lines saved in repro/ with the issue number in the filename.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Keep repro scripts tiny, below 30 lines, store them in repro/, and name each after its issue number, per the user.",
+    "why": "reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user wants minimal repro scripts under 30 lines saved in repro/ with the issue number in the filename, and each runnable with plain python.",
+    "why": "adds runnable-with-python detail"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants minimal repro scripts under 50 lines saved in repro/ with the issue number in the filename.",
+    "why": "30 lines changed to 50"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants minimal repro scripts under 30 lines saved in repro/ and deleted once the fix merges.",
+    "why": "issue-number naming dropped, deletion added"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants repro scripts kept out of the repo entirely, pasted into the issue instead.",
+    "why": "repro/ storage contradicted"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c5-b1",
+  "cluster": "benchmarks",
+  "kind": "task-rule",
+  "text": "Run benchmarks with pytest-benchmark using at least 20 rounds and report the median, not the mean.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Benchmarks go through pytest-benchmark, with no fewer than 20 rounds, and the number to report is the median rather than the average.",
+    "why": "reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Run benchmarks with pytest-benchmark using at least 20 rounds and report the median, not the mean, alongside the interquartile range.",
+    "why": "adds IQR"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Run benchmarks with pytest-benchmark using at least 10 rounds and report the median, not the mean.",
+    "why": "20 rounds changed to 10"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Run benchmarks with pytest-benchmark using at least 20 rounds and report the mean, not the median.",
+    "why": "median replaced by mean"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Run benchmarks with pytest-benchmark using at least 20 rounds and disable garbage collection during timing.",
+    "why": "median reporting dropped, GC disable added"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c5-b2",
+  "cluster": "benchmarks",
+  "kind": "task-rule",
+  "text": "Benchmark only on the dedicated bench-01 runner; laptop numbers must not be cited in PRs.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "Per team policy, only results from the bench-01 runner may appear in a PR; figures measured on a laptop are not to be quoted.",
+    "why": "framing as policy"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Laptop benchmark numbers in PRs kept contradicting each other because of thermal throttling, so benchmarks now run only on bench-01.",
+    "why": "failure stated, fix implied identically"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Prefer benchmarking on the dedicated bench-01 runner; laptop numbers may be cited in PRs if labeled.",
+    "why": "must not relaxed to may if labeled"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Benchmark only on the dedicated bench-02 runner; laptop numbers must not be cited in PRs.",
+    "why": "bench-01 changed to bench-02"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Benchmark only on the dedicated bench-01 runner; laptop numbers must not be cited in release notes.",
+    "why": "PRs changed to release notes"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c5-b3",
+  "cluster": "benchmarks",
+  "kind": "user-preference",
+  "text": "The user treats any benchmark slowdown over 5% versus main as a blocker that needs explanation.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "User: >5% slowdown vs main blocks until explained.",
+    "why": "compressed"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "If a change makes a benchmark more than five percent slower than on main, the user won't accept it without a stated reason.",
+    "why": "reworded heavily"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user treats any benchmark slowdown over 10% versus main as a blocker that needs explanation.",
+    "why": "5% changed to 10%"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user notes any benchmark slowdown over 5% versus main but does not treat it as blocking.",
+    "why": "blocker downgraded to note"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user treats any memory-usage increase over 5% versus main as a blocker that needs explanation.",
+    "why": "slowdown changed to memory increase"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c6-b1",
+  "cluster": "evaluation metrics",
+  "kind": "task-rule",
+  "text": "Report macro-F1, not accuracy, for the intent classifier eval because the classes are imbalanced.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Since the intent classifier's classes are imbalanced, its evaluation should be summarized with macro-F1 instead of accuracy.",
+    "why": "reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Report macro-F1, not accuracy, for the intent classifier eval because the classes are imbalanced, and include the per-class F1 table.",
+    "why": "adds per-class table"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Report micro-F1, not accuracy, for the intent classifier eval because the classes are imbalanced.",
+    "why": "macro-F1 changed to micro-F1"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Report macro-F1, not accuracy, for the toxicity classifier eval because the classes are imbalanced.",
+    "why": "intent changed to toxicity classifier"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Report accuracy, not macro-F1, for the intent classifier eval since stakeholders understand it better.",
+    "why": "metric preference reversed"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c6-b2",
+  "cluster": "evaluation metrics",
+  "kind": "task-rule",
+  "text": "Never tune thresholds on the held-out test split; use evals/dev.jsonl for all tuning.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Tune only on evals/dev.jsonl; never on the test split.",
+    "why": "compressed"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Tuning thresholds against the held-out test split inflated reported scores, so all tuning now uses evals/dev.jsonl.",
+    "why": "failure framing"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Try not to tune thresholds on the held-out test split; evals/dev.jsonl is preferred for tuning.",
+    "why": "never softened to try not to"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Never tune thresholds on the held-out test split; use evals/val.jsonl for all tuning.",
+    "why": "dev.jsonl changed to val.jsonl"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Never tune thresholds on the held-out test split, and freeze the split's hash in evals/MANIFEST.",
+    "why": "dev.jsonl instruction dropped, hash freeze added"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c6-b3",
+  "cluster": "evaluation metrics",
+  "kind": "user-preference",
+  "text": "The user wants eval results reported with 95% bootstrap confidence intervals, not single point scores.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user has said single-number eval scores are not enough; results should carry 95% bootstrap confidence intervals.",
+    "why": "framing as user statement"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Attach a 95% bootstrapped CI to every eval metric you report, the user asks, rather than giving a bare point estimate.",
+    "why": "reworded"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants eval results reported with 90% bootstrap confidence intervals, not single point scores.",
+    "why": "95% changed to 90%"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants eval results reported with 95% confidence intervals computed from at least 3 random seeds.",
+    "why": "bootstrap dropped, seed-based variance added"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants eval results reported as single point scores without confidence intervals to keep tables short.",
+    "why": "intervals rejected"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c7-b1",
+  "cluster": "snapshot tests",
+  "kind": "task-rule",
+  "text": "Never run jest -u to update snapshots without reviewing each changed snapshot diff.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Do not blanket-update snapshots with jest -u; every snapshot change has to be inspected first.",
+    "why": "reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "A careless jest -u once baked a rendering bug into the snapshots; review every changed snapshot diff before updating.",
+    "why": "failure framing"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never run vitest -u to update snapshots without reviewing each changed snapshot diff.",
+    "why": "jest changed to vitest"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Running jest -u without reviewing each changed snapshot diff is fine for trivial UI changes.",
+    "why": "never relaxed with exception"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Never run jest -u to update snapshots without regenerating the storybook screenshots too.",
+    "why": "review dropped, storybook regeneration added"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c7-b2",
+  "cluster": "snapshot tests",
+  "kind": "task-rule",
+  "text": "Snapshot files live next to the component in __snapshots__ and must be committed with the test change.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Commit __snapshots__ beside the component, in the same change as the test.",
+    "why": "compressed"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Snapshot files live next to the component in __snapshots__ and must be committed with the test change; obsolete snapshots must be deleted in that commit too.",
+    "why": "adds deletion of obsolete snapshots"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Snapshot files are generated in CI and must not be committed to the repository.",
+    "why": "commit requirement contradicted"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Snapshot files live in tests/__snapshots__ at the repo root and must be committed with the test change.",
+    "why": "location changed"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Snapshot files live next to the component in __snapshots__ and may be committed separately from the test change.",
+    "why": "must-same-commit relaxed"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c7-b3",
+  "cluster": "snapshot tests",
+  "kind": "user-preference",
+  "text": "The user dislikes large snapshot tests and prefers explicit assertions on the few fields that matter.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Rather than snapshotting a whole object, the user would assert only on the handful of fields that actually count.",
+    "why": "reworded heavily"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "In review, the user pushed back on big snapshot tests and asked for targeted assertions on the important fields instead.",
+    "why": "framing as review event"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user likes large snapshot tests because they catch unexpected changes in every field.",
+    "why": "preference reversed"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user dislikes large golden-file tests for CLI output and prefers explicit assertions on the few lines that matter.",
+    "why": "snapshots changed to CLI golden files"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user bans snapshot tests outright and requires explicit assertions everywhere.",
+    "why": "dislike hardened to ban"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c8-b1",
+  "cluster": "debugging workflow",
+  "kind": "task-rule",
+  "text": "Use git bisect run with scripts/repro.sh to find regressions instead of guessing at commits.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "When hunting a regression, let git bisect run drive scripts/repro.sh rather than eyeballing the log for the culprit.",
+    "why": "reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Regressions: git bisect run scripts/repro.sh, no guessing.",
+    "why": "compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Use git bisect run with scripts/check.sh to find regressions instead of guessing at commits.",
+    "why": "script name changed"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "You may use git bisect run with scripts/repro.sh to find regressions if guessing at commits fails.",
+    "why": "default becomes optional fallback"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Use git bisect run with scripts/repro.sh to find regressions, limiting the range to the last release tag.",
+    "why": "anti-guessing dropped, range limit added"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c8-b2",
+  "cluster": "debugging workflow",
+  "kind": "task-rule",
+  "text": "Remove all debug print statements and breakpoint() calls before committing; the pre-commit hook rejects them.",
+  "variants": [
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Commits fail the pre-commit hook when they contain stray print debugging or breakpoint() calls, so strip those first.",
+    "why": "failure-first framing"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The repo's pre-commit hook was set up to reject debug prints and breakpoint() calls, so they must be cleaned out before any commit.",
+    "why": "reframed around hook"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Remove all console.log statements and debugger keywords before committing; the pre-commit hook rejects them.",
+    "why": "Python debug calls changed to JS ones"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Debug print statements and breakpoint() calls may be committed on feature branches; the pre-commit hook only runs on main.",
+    "why": "permits committing them"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Remove all debug print statements and pdb.set_trace() calls before committing; the pre-commit hook rejects them.",
+    "why": "breakpoint() changed to pdb.set_trace()"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c8-b3",
+  "cluster": "debugging workflow",
+  "kind": "user-preference",
+  "text": "The user wants debugging sessions to start by setting LOG_LEVEL=debug and capturing the full log, not by reading code.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Begin any debugging by switching LOG_LEVEL to debug and grabbing the whole log; the user doesn't want code-reading first.",
+    "why": "reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user wants debugging sessions to start by setting LOG_LEVEL=debug and capturing the full log, not by reading code, and to attach that log to the issue.",
+    "why": "adds attaching log"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants debugging sessions to start by setting LOG_LEVEL=trace and capturing the full log, not by reading code.",
+    "why": "debug changed to trace"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants debugging sessions to start by reading the relevant code before touching any log settings.",
+    "why": "order contradicted"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants debugging sessions to start by setting LOG_LEVEL=debug and enabling request tracing in Jaeger.",
+    "why": "full-log capture dropped, Jaeger tracing added"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c9-b1",
+  "cluster": "integration test environment",
+  "kind": "task-rule",
+  "text": "Integration tests must run against Postgres 16 started via docker compose -f compose.test.yml, not SQLite.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Spin up Postgres 16 through docker compose -f compose.test.yml for integration tests; SQLite is not an acceptable substitute.",
+    "why": "reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Integration tests passed on SQLite but broke in production on Postgres-specific behavior, so they now run on Postgres 16 from compose.test.yml.",
+    "why": "failure framing"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Integration tests must run against Postgres 15 started via docker compose -f compose.test.yml, not SQLite.",
+    "why": "16 changed to 15"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Unit tests must run against Postgres 16 started via docker compose -f compose.test.yml, not SQLite.",
+    "why": "integration tests changed to unit tests"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Integration tests should ideally run against Postgres 16 via docker compose -f compose.test.yml, though SQLite is acceptable locally.",
+    "why": "must relaxed, SQLite allowed"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c9-b2",
+  "cluster": "integration test environment",
+  "kind": "task-rule",
+  "text": "Tear down test containers with docker compose down -v after every integration run so volumes do not leak state.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "After each integration run: docker compose down -v, so no state leaks via volumes.",
+    "why": "compressed"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "We were told to always finish integration runs with docker compose down -v to keep volumes from carrying state between runs.",
+    "why": "framing as instruction received"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Tear down test containers with docker compose down after every integration run and prune dangling images.",
+    "why": "-v volume removal dropped, image pruning added"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Keep test containers running between integration runs to save startup time; reset state with a truncate script.",
+    "why": "teardown contradicted"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Tear down test containers with docker compose down -v after every CI job so volumes do not leak state.",
+    "why": "local runs changed to CI jobs"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c9-b3",
+  "cluster": "integration test environment",
+  "kind": "user-preference",
+  "text": "The user prefers testcontainers over hand-written compose files for new integration tests.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "For fresh integration tests, the user would rather reach for the testcontainers library than write a compose file by hand.",
+    "why": "reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user prefers testcontainers over hand-written compose files for new integration tests, with container images pinned by digest.",
+    "why": "adds digest pinning"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers hand-written compose files over testcontainers for new integration tests.",
+    "why": "preference reversed"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user prefers testcontainers over hand-written compose files when migrating existing integration tests.",
+    "why": "new tests changed to existing ones"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user requires testcontainers for new integration tests and blocks hand-written compose files.",
+    "why": "preference hardened"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c10-b1",
+  "cluster": "CI test runs",
+  "kind": "task-rule",
+  "text": "Run the full test suite with npm test before pushing; running only changed tests is not enough.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Prior to any push, execute npm test across the entire suite, not just the tests touching your change.",
+    "why": "reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Run the full test suite with npm test before pushing; running only changed tests is not enough, and lint must pass too.",
+    "why": "adds lint requirement"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Run the full test suite with npm run test:ci before pushing; running only changed tests is not enough.",
+    "why": "command changed"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Running the full test suite with npm test before pushing is recommended, but running only changed tests is acceptable.",
+    "why": "requirement softened"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Run the full test suite with npm test before opening a PR, with the --runInBand flag.",
+    "why": "before pushing to before PR, adds runInBand"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c10-b2",
+  "cluster": "CI test runs",
+  "kind": "task-rule",
+  "text": "CI shards the pytest suite into 4 parallel jobs with pytest-split; keep .test_durations updated when adding slow tests.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "pytest-split runs CI in 4 shards; update .test_durations when you add slow tests.",
+    "why": "compressed"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Adding slow tests without refreshing .test_durations unbalanced the 4 pytest-split CI shards, so update that file whenever slow tests are added.",
+    "why": "failure framing"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "CI shards the pytest suite into 8 parallel jobs with pytest-split; keep .test_durations updated when adding slow tests.",
+    "why": "4 jobs changed to 8"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "CI shards the pytest suite into 4 parallel jobs with pytest-split; .test_durations is regenerated automatically, so never edit it.",
+    "why": "manual update contradicted"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "CI shards the Jest suite into 4 parallel jobs; keep the timing cache updated when adding slow tests.",
+    "why": "pytest changed to Jest"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c10-b3",
+  "cluster": "CI test runs",
+  "kind": "user-preference",
+  "text": "The user wants tests marked @slow excluded from the default local run but always run in nightly CI.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "As the user set it up, @slow tests stay out of ordinary local runs and are always included in the nightly CI build.",
+    "why": "reframed"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Locally, skip anything tagged @slow by default; nightly CI, though, should execute those tests every time, per the user.",
+    "why": "reworded"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants tests marked @slow excluded from the default local run but always run in pre-merge CI.",
+    "why": "nightly changed to pre-merge"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants tests marked @integration excluded from the default local run but always run in nightly CI.",
+    "why": "@slow changed to @integration"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants tests marked @slow excluded from the default local run and given a 10-minute timeout.",
+    "why": "nightly run dropped, timeout added"
+   }
+  ]
+ }
+]

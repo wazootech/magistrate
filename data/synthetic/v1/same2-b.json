@@ -1,0 +1,1202 @@
+[
+ {
+  "base_id": "g3-c1-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that shared pytest fixtures for the orderbook service belong in tests/conftest.py and are never defined inside individual test modules.",
+    "why": "only framing changed to past sessions; scope, location and never kept"
+   },
+   {
+    "edit": "compress",
+    "text": "Orderbook: shared pytest fixtures only in tests/conftest.py, never in test modules.",
+    "why": "keeps service, file, shared-only and never"
+   },
+   {
+    "edit": "split-merge",
+    "text": "The orderbook service has one home for its shared pytest fixtures. That home is tests/conftest.py, and no individual test module may define them.",
+    "why": "one sentence split into two, same content"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c1-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Give every database fixture a per-test (function) scope; that way each test begins against a blank schema.",
+    "why": "same scope requirement and reason, new wording"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "When database fixtures outlive a single test, later tests inherit leftover schema state; requiring function scope ensures each test sees an empty schema.",
+    "why": "states the failure; same function-scope rule and goal"
+   },
+   {
+    "edit": "reframe",
+    "text": "Always scope database fixtures to the function, so that each test begins with an empty schema.",
+    "why": "framing as always; must and reason unchanged"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c1-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User prefers make_order()-style factories to big static JSON fixtures.",
+    "why": "same preference and example, shorter"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Large static JSON fixture files are what the user dislikes; they would rather test data come from factory functions like make_order().",
+    "why": "rule stated via what it avoids; same preference"
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user has a preference about test fixtures. Factory functions such as make_order() win over large static JSON fixture files.",
+    "why": "split into two sentences, nothing removed"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c2-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Flaky test: no retry decorator; use @pytest.mark.flaky_quarantine and open an issue.",
+    "why": "all three parts kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions settled that a flaky test never gets a retry decorator; instead it is quarantined with @pytest.mark.flaky_quarantine and an issue is opened.",
+    "why": "framing only; never and both steps kept"
+   },
+   {
+    "edit": "superset",
+    "text": "Never add a retry decorator to a flaky test; quarantine it with @pytest.mark.flaky_quarantine and open an issue, linking that issue in a comment next to the marker.",
+    "why": "all of base plus a linking detail on same test"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c2-b2",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "The team defined flakiness this way: a test is flaky only when it fails at least twice across 50 reruns of an unchanged commit.",
+    "why": "attribution changed; threshold, run count and only kept"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Calling a test flaky after a single failure mislabels genuine bugs; only 2 or more failures out of 50 reruns on the same unchanged commit qualifies.",
+    "why": "states failure prevented; same 2-in-50 unchanged-commit criterion"
+   },
+   {
+    "edit": "superset",
+    "text": "A test counts as flaky only if it fails at least 2 times in 50 reruns on an unchanged commit; record the failure count with the commit SHA when labeling it.",
+    "why": "base intact plus recording detail about same reruns"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c2-b3",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Whenever you write up a flaky test, state the random seed used and the precise command that reruns it; the user asks for both.",
+    "why": "same two required items, different wording"
+   },
+   {
+    "edit": "compress",
+    "text": "User: flaky-test reports must include seed and exact rerun command.",
+    "why": "both items kept"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A flaky-test report missing the seed or the exact rerun command leaves the user unable to reproduce it, so they want both included.",
+    "why": "failure framing, same two requirements"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c3-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Ledger line coverage < 85% fails CI.",
+    "why": "package, metric, threshold, effect kept"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "To stop ledger package line coverage sliding below 85%, CI is set to fail as soon as it does.",
+    "why": "failure prevented stated; same gate and value"
+   },
+   {
+    "edit": "split-merge",
+    "text": "CI enforces a line-coverage floor on the ledger package. The floor is 85%, and dropping below it fails the build.",
+    "why": "split into two sentences"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c3-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "If a PR misses its coverage target, the answer is more tests or a requested exemption, not a reduced floor in .coveragerc.",
+    "why": "same prohibition and two alternatives"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that coverage floors in .coveragerc are never lowered just to get a PR through; the author adds tests or asks for an exemption.",
+    "why": "framing only; never and alternatives kept"
+   },
+   {
+    "edit": "superset",
+    "text": "Never lower a coverage floor in .coveragerc to make a PR pass; add tests or ask for an exemption, and name the uncovered lines when you ask.",
+    "why": "base kept plus detail on same exemption request"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c3-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User ignores total coverage %; wants a test for every new public function.",
+    "why": "both halves kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has said the overall coverage figure doesn't matter to them, but each new public function must have a test.",
+    "why": "attribution framing only"
+   },
+   {
+    "edit": "split-merge",
+    "text": "The overall coverage percentage is not something the user cares about. What they do want is a test for every new public function.",
+    "why": "split into two sentences"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c4-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Bug fix: first commit a failing repro test, then fix.",
+    "why": "order and failing-test requirement kept"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Fixing a reported bug without a committed failing test first leaves no proof it was reproduced; so the reproducing test is written and committed before the fix.",
+    "why": "failure framing; same order and commit requirement"
+   },
+   {
+    "edit": "split-merge",
+    "text": "Handle a reported bug in two steps. First write a test that fails because of it and commit that test; only afterwards make the fix.",
+    "why": "single sentence split; content same"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c4-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Live data is off limits for reproducing production bugs; use the anonymized dump at s3://dumps/anon-latest.",
+    "why": "same location and prohibition"
+   },
+   {
+    "edit": "reframe",
+    "text": "Always reproduce production bugs on the anonymized snapshot at s3://dumps/anon-latest; live data is never used for this.",
+    "why": "framing as always; never kept"
+   },
+   {
+    "edit": "superset",
+    "text": "Reproduce production bugs against the anonymized snapshot in s3://dumps/anon-latest, never against live data, and note the snapshot's date in the bug report.",
+    "why": "base intact plus detail on same snapshot"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c4-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User: repro scripts in repro/, under 30 lines, issue number in filename.",
+    "why": "all three constraints kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established the user's convention: repro scripts stay minimal at under 30 lines, live in repro/, and carry the issue number in their filename.",
+    "why": "framing only, all values kept"
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants repro scripts kept minimal, under 30 lines. Save them in repro/ and put the issue number in each filename.",
+    "why": "split into two sentences"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c5-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Benchmarks: pytest-benchmark, >=20 rounds, report median not mean.",
+    "why": "tool, minimum, statistic kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Always benchmark with pytest-benchmark for 20 rounds or more, and always report the median instead of the mean.",
+    "why": "framing as always; values unchanged"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Means from short benchmark runs get skewed by outliers; so use pytest-benchmark with at least 20 rounds and report the median, not the mean.",
+    "why": "adds failure context; same tool, rounds, statistic"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c5-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Benchmark on bench-01 only; never cite laptop numbers in PRs.",
+    "why": "both parts kept"
+   },
+   {
+    "edit": "reword",
+    "text": "The bench-01 machine is the sole place to take benchmark measurements, and numbers from a personal laptop are not allowed in pull requests.",
+    "why": "same restriction, different wording"
+   },
+   {
+    "edit": "superset",
+    "text": "Benchmark only on the dedicated bench-01 runner; laptop numbers must not be cited in PRs. Mention bench-01 alongside the figures you cite.",
+    "why": "base kept plus detail on same PR figures"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c5-b3",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "The user has said that a benchmark slowing down by more than 5% relative to main blocks the change until it is explained.",
+    "why": "attribution framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A benchmark regression above 5% against main that goes unexplained is what the user refuses to accept; such slowdowns block until justified.",
+    "why": "failure framing, same threshold and blocker"
+   },
+   {
+    "edit": "superset",
+    "text": "The user treats any benchmark slowdown over 5% versus main as a blocker that needs explanation; show the main and branch numbers side by side in that explanation.",
+    "why": "base intact plus detail on same explanation"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c6-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Intent classifier eval: report macro-F1, not accuracy (imbalanced classes).",
+    "why": "metric, rejected metric, reason kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions settled on macro-F1 instead of accuracy for the intent classifier eval, since its classes are imbalanced.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Accuracy overstates the intent classifier because its classes are imbalanced, so its eval reports macro-F1 instead.",
+    "why": "failure framing, same metric and scope"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c6-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "All threshold tuning happens on evals/dev.jsonl; the held-out test split is never used to tune thresholds.",
+    "why": "same prohibition and file"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that thresholds are never tuned on the held-out test split and that evals/dev.jsonl serves for all tuning.",
+    "why": "framing only"
+   },
+   {
+    "edit": "superset",
+    "text": "Never tune thresholds on the held-out test split; use evals/dev.jsonl for all tuning, and touch the test split only for the final reported score.",
+    "why": "base kept plus detail on same split's role"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c6-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User: eval results with 95% bootstrap CIs, not point scores.",
+    "why": "level, method, rejection kept"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Bare point scores hide how uncertain an eval is, so the user wants every result reported with a 95% bootstrap confidence interval.",
+    "why": "failure framing, same requirement"
+   },
+   {
+    "edit": "superset",
+    "text": "The user wants eval results reported with 95% bootstrap confidence intervals, not single point scores, with the number of bootstrap resamples stated.",
+    "why": "base intact plus detail on same intervals"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c7-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "No jest -u without reviewing every changed snapshot diff.",
+    "why": "same prohibition and condition"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that jest -u is never run to update snapshots unless each changed snapshot diff has been reviewed.",
+    "why": "framing only"
+   },
+   {
+    "edit": "split-merge",
+    "text": "Updating snapshots with jest -u needs a review step. Look at each changed snapshot diff before running it, never after.",
+    "why": "split into two sentences; same condition"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c7-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Keep each component's snapshots in a __snapshots__ folder beside it, and check them in as part of the same commit as the test change.",
+    "why": "same location and commit requirement"
+   },
+   {
+    "edit": "reframe",
+    "text": "Always keep snapshot files in __snapshots__ next to their component and always commit them together with the test change.",
+    "why": "framing as always"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Snapshot files committed separately from their test change leave the suite out of sync; they live in __snapshots__ beside the component and go in with the test change.",
+    "why": "failure framing, same location and rule"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c7-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User dislikes big snapshot tests; prefers explicit asserts on the key fields.",
+    "why": "both halves kept"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Big snapshot tests are what the user objects to; they would rather see explicit assertions on just the few fields that matter.",
+    "why": "failure-style framing, same preference"
+   },
+   {
+    "edit": "superset",
+    "text": "The user dislikes large snapshot tests and prefers explicit assertions on the few fields that matter, each with a message naming the field.",
+    "why": "base intact plus detail on same assertions"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c8-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that regressions are tracked down with git bisect run and scripts/repro.sh, never by guessing at commits.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Guessing which commit caused a regression wastes time and misses the culprit; run git bisect run with scripts/repro.sh instead.",
+    "why": "failure framing, same tool and script"
+   },
+   {
+    "edit": "superset",
+    "text": "Use git bisect run with scripts/repro.sh to find regressions instead of guessing at commits, and record the first bad commit in the issue.",
+    "why": "base kept plus detail on same bisect result"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c8-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Strip out every print used for debugging and every breakpoint() before you commit, since the pre-commit hook will refuse them.",
+    "why": "same items and reason"
+   },
+   {
+    "edit": "compress",
+    "text": "Remove debug prints and breakpoint() before commit; pre-commit rejects them.",
+    "why": "both items and reason kept"
+   },
+   {
+    "edit": "superset",
+    "text": "Remove all debug print statements and breakpoint() calls before committing; the pre-commit hook rejects them, so grep the staged diff for them first.",
+    "why": "base intact plus extra check step"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c8-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User: debug by first setting LOG_LEVEL=debug and capturing full log, not reading code.",
+    "why": "all parts kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has asked that every debugging session open with LOG_LEVEL=debug and a full log capture rather than with reading code.",
+    "why": "attribution framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Diving into code before looking at logs is what the user wants avoided; debugging starts by setting LOG_LEVEL=debug and capturing the full log.",
+    "why": "failure framing, same first step"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c9-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Integration tests: Postgres 16 via docker compose -f compose.test.yml, not SQLite.",
+    "why": "version, command, exclusion kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that integration tests always target Postgres 16 brought up with docker compose -f compose.test.yml, and never SQLite.",
+    "why": "framing only"
+   },
+   {
+    "edit": "superset",
+    "text": "Integration tests must run against Postgres 16 started via docker compose -f compose.test.yml, not SQLite, and wait for the database healthcheck before tests start.",
+    "why": "base kept plus readiness step"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c9-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Once an integration run ends, always remove its containers and volumes with docker compose down -v, so no leftover state carries over.",
+    "why": "same command, timing and reason"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Leftover volumes from earlier integration runs leaked state into later ones, so every run is followed by docker compose down -v.",
+    "why": "failure framing, same command and cadence"
+   },
+   {
+    "edit": "superset",
+    "text": "Tear down test containers with docker compose down -v after every integration run so volumes do not leak state, even when the run failed.",
+    "why": "same objects; clarifies every run includes failed ones"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c9-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "New integration tests: user prefers testcontainers to hand-written compose files.",
+    "why": "same preference and scope"
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has said they would rather new integration tests use testcontainers than a hand-written compose file.",
+    "why": "attribution framing only; still a preference"
+   },
+   {
+    "edit": "split-merge",
+    "text": "When writing a new integration test, there is a choice of setup. The user prefers testcontainers over a compose file written by hand.",
+    "why": "split into two sentences"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c10-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Before push: full npm test, not just changed tests.",
+    "why": "command, timing, scope kept"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Pushing after running only the changed tests lets breakage elsewhere slip through; run the whole suite with npm test before every push.",
+    "why": "failure framing, same rule"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that the full suite is run with npm test before pushing, since running just the changed tests is not enough.",
+    "why": "framing only"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c10-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "pytest-split divides the CI pytest run into four parallel jobs; whenever you add a slow test, refresh .test_durations.",
+    "why": "same count, tool and maintenance step"
+   },
+   {
+    "edit": "reframe",
+    "text": "The team set CI up to shard the pytest suite into 4 parallel pytest-split jobs, and asked that .test_durations be kept current when slow tests are added.",
+    "why": "framing only"
+   },
+   {
+    "edit": "superset",
+    "text": "CI shards the pytest suite into 4 parallel jobs with pytest-split; keep .test_durations updated when adding slow tests by running pytest --store-durations and committing the file.",
+    "why": "base kept plus how to update same file"
+   }
+  ]
+ },
+ {
+  "base_id": "g3-c10-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User: @slow tests off by default locally, always on in nightly CI.",
+    "why": "both halves kept"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Slow tests bog down local runs yet must not go untested, so the user wants @slow excluded from default local runs and always run in nightly CI.",
+    "why": "adds reason; same two rules"
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants @slow tests left out of the default local run. Nightly CI, however, should always run them.",
+    "why": "split into two sentences"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c1-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Billing prod deploys: none Friday after 14:00 PT; queue for Monday morning.",
+    "why": "service, cutoff, alternative kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that the billing service never goes to production after 14:00 Pacific on a Friday; such releases are queued for Monday morning.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A billing service production deploy late on a Friday can break with nobody around to fix it, so after 14:00 Pacific on Fridays it waits for Monday morning.",
+    "why": "failure framing; same cutoff and queue"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c1-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Tell the user which commit SHA, exactly, and which environment a production deploy targets, before it kicks off.",
+    "why": "same two items and timing"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Starting a production deploy without first telling the user its exact commit SHA and target environment is what they want avoided.",
+    "why": "failure framing, same requirement"
+   },
+   {
+    "edit": "superset",
+    "text": "The user wants to be told the exact commit SHA and target environment before any production deploy starts, with the SHA given in full rather than abbreviated.",
+    "why": "base kept plus detail on same SHA"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c1-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Prod deploys only via `ship-prod` Actions workflow; no laptop `kubectl apply` to prod.",
+    "why": "both parts kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions settled that production deploys always go through the `ship-prod` GitHub Actions workflow and that `kubectl apply` is never run against the prod cluster from a laptop.",
+    "why": "framing only"
+   },
+   {
+    "edit": "split-merge",
+    "text": "There is one path for production deploys: the `ship-prod` GitHub Actions workflow. Running `kubectl apply` against the prod cluster from a laptop is never allowed.",
+    "why": "split into two sentences"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c2-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "No Alembic migration ships without a downgrade() that actually works, and you prove it by running `alembic downgrade -1` before the pull request goes up.",
+    "why": "same requirement, command and timing"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that every Alembic migration includes a working downgrade() function, tested with `alembic downgrade -1` before the PR is opened.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Alembic migrations whose downgrade() was never exercised fail when a rollback is needed; so each one needs a working downgrade(), checked with `alembic downgrade -1` before opening the PR.",
+    "why": "failure framing, same rule and test"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c2-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Once a migration has run in production, its file is frozen; put any correction into a brand-new migration.",
+    "why": "same prohibition and remedy"
+   },
+   {
+    "edit": "compress",
+    "text": "Don't edit prod-applied migrations; fix with a new migration.",
+    "why": "both parts kept"
+   },
+   {
+    "edit": "superset",
+    "text": "Never edit a migration file that has already been applied to production; write a new migration that corrects it instead, and reference the original revision in its message.",
+    "why": "base kept plus detail on same new migration"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c2-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User: schema migrations and their app code in separate PRs.",
+    "why": "same preference"
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has said they like schema migrations to go out in one pull request and the application code using them in another.",
+    "why": "attribution framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Bundling a schema migration with the application code that uses it into one pull request is what the user would rather avoid; they prefer the two in separate PRs.",
+    "why": "failure framing, same preference"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c3-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that `.env` files are never committed and that new variable names go into `.env.example` with placeholder values.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Committing a `.env` file leaks real values into git, so it never gets committed; new variable names are added to `.env.example` with placeholders instead.",
+    "why": "failure framing, same rule"
+   },
+   {
+    "edit": "superset",
+    "text": "Never commit `.env` files; add new variable names with placeholder values to `.env.example` instead, with a comment saying what each variable is for.",
+    "why": "base kept plus detail on same entries"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c3-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "A secret's value must never appear in a terminal or a log. To confirm a token exists, display only how long it is or its final four characters.",
+    "why": "same prohibition and allowed outputs"
+   },
+   {
+    "edit": "compress",
+    "text": "Never print secret values in output or logs; to check a token, show only length or last 4 chars.",
+    "why": "all parts kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that secret values are never printed to terminal output or logs, and that checking a token is set shows only its length or last four characters.",
+    "why": "framing only"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c3-b3",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Instead of requesting that the user paste an API key, pull it from 1Password using `op read`; that's where they keep all of them.",
+    "why": "same source, command and prohibition"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Asking the user to paste an API key is what they want avoided; all their keys are in 1Password and should be read with `op read`.",
+    "why": "failure framing, same rule"
+   },
+   {
+    "edit": "superset",
+    "text": "The user keeps all API keys in 1Password and wants the assistant to read them with `op read` rather than asking for them to be pasted, passing the value straight into the command without echoing it.",
+    "why": "base kept plus detail on same keys"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c4-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Error rate >2% within 10 min of deploy: `deployctl rollback` at once, no approval needed.",
+    "why": "threshold, window, command, no-approval kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that a deploy whose error rate tops 2% within ten minutes is rolled back immediately with `deployctl rollback`, without waiting for approval.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Waiting for approval while errors climb past 2% in the ten minutes after a deploy prolongs the outage; run `deployctl rollback` immediately instead.",
+    "why": "failure framing, same trigger and action"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c4-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "For a bug fixable in a single line, the user would choose a forward hotfix over reverting the release.",
+    "why": "same condition and preference"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Rolling back a release to fix a bug that needs only one line is what the user would rather avoid; they prefer a roll-forward hotfix.",
+    "why": "failure framing, same preference"
+   },
+   {
+    "edit": "split-merge",
+    "text": "Some bugs need only a one-line fix. For those, the user prefers rolling forward with a hotfix to rolling back.",
+    "why": "split into two sentences"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c4-b3",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Make sure a release's migration has already been downgraded on staging before you roll that release back.",
+    "why": "same condition and check"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that before any rollback of a release containing a database migration, the migration's downgrade is confirmed to have run on staging.",
+    "why": "framing only"
+   },
+   {
+    "edit": "superset",
+    "text": "Before rolling back a release that included a database migration, confirm the migration's downgrade has been run on staging first, checking the staging Alembic revision matches the target.",
+    "why": "base kept plus how to confirm"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c5-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Always `terraform plan -out=tfplan`, show user the summary, then `terraform apply tfplan`.",
+    "why": "order, commands, show step kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that `terraform plan -out=tfplan` always runs first and its summary goes to the user before `terraform apply tfplan`.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Applying Terraform without first showing the user a saved plan lets surprises reach infrastructure; always run `terraform plan -out=tfplan`, show the summary, then `terraform apply tfplan`.",
+    "why": "failure framing, same steps"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c5-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Deleting a Terraform state file or running `terraform destroy` is off limits unless the user clearly approves it in this same conversation.",
+    "why": "same actions and approval condition"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "`terraform destroy` or a deleted state file can wipe infrastructure irrecoverably, so neither happens without the user's explicit approval in the current conversation.",
+    "why": "failure framing, same rule"
+   },
+   {
+    "edit": "superset",
+    "text": "Never run `terraform destroy` or delete a state file without explicit approval from the user in the current conversation, and list the resources affected when asking.",
+    "why": "base kept plus detail on same request"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c5-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User: tag every Terraform resource with `owner` and `cost-center`.",
+    "why": "same scope and both labels"
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has asked that each Terraform resource carry `owner` and `cost-center` labels.",
+    "why": "attribution framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Terraform resources missing an `owner` or `cost-center` label are what the user wants to avoid; every one should have both.",
+    "why": "failure framing, same requirement"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c6-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Images labelled `latest` must never be deployed. Every Helm values file points to images by their immutable git SHA tag.",
+    "why": "same prohibition and requirement"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that `latest`-tagged Docker images are never deployed and that all Helm values files reference images by immutable git SHA tags.",
+    "why": "framing only"
+   },
+   {
+    "edit": "superset",
+    "text": "Never deploy a Docker image tagged `latest`; reference images by immutable git SHA tags in all Helm values files, using the full SHA of the commit the image was built from.",
+    "why": "base kept plus detail on same tags"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c6-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Use `docker buildx build --platform linux/amd64`: nodes are x86, Mac-built arm64 images crash on start.",
+    "why": "command and full reason kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that images are built with `docker buildx build --platform linux/amd64`, since cluster nodes are x86 and arm64 images from Mac laptops crash on start.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Images built on Mac laptops come out arm64 and crash on start on the x86 cluster nodes; prevent it by building with `docker buildx build --platform linux/amd64`.",
+    "why": "failure first, same fix"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c6-b3",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "The user has said they prefer Dockerfiles to be multi-stage, ending in a distroless stage, so images stay under 100 MB.",
+    "why": "attribution framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Bloated single-stage images over 100 MB are what the user wants to avoid, so they prefer multi-stage Dockerfiles with a distroless final stage.",
+    "why": "failure framing, same preference and limit"
+   },
+   {
+    "edit": "superset",
+    "text": "The user prefers multi-stage Dockerfiles with a distroless final stage to keep images under 100 MB, with build tools kept only in the earlier stages.",
+    "why": "base kept plus detail on same stages"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c7-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Ask user before any WHERE-less DELETE/UPDATE on prod DB.",
+    "why": "same condition and action"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that a DELETE or UPDATE with no WHERE clause is never run against the production database until the user has been asked.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "An UPDATE or DELETE without a WHERE clause on the production database can rewrite every row, so check with the user before running one.",
+    "why": "failure framing, same rule"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c7-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Prior to any production DROP of a table or column, dump the affected table with `pg_dump` and put the dump in the `db-snapshots` bucket.",
+    "why": "same trigger, tool and destination"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that every production column or table drop is preceded by a `pg_dump` of the affected table, saved to the `db-snapshots` bucket.",
+    "why": "framing only"
+   },
+   {
+    "edit": "superset",
+    "text": "Before dropping a column or table in production, take a `pg_dump` of the affected table and store it in the `db-snapshots` bucket, naming the file with the table and date.",
+    "why": "base kept plus naming detail"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c7-b3",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "No permission is needed to wipe and reseed the local development database; the user is happy for that to happen whenever.",
+    "why": "same allowance and scope"
+   },
+   {
+    "edit": "compress",
+    "text": "User OK: reset/reseed local dev DB anytime, no asking.",
+    "why": "same permission"
+   },
+   {
+    "edit": "split-merge",
+    "text": "The local dev database can be reset and reseeded by the assistant at any time. The user does not need to be asked first.",
+    "why": "split into two sentences"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c8-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Ask before creating cloud resources over $50/month.",
+    "why": "same threshold and action"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that the user is asked before any cloud resource expected to cost more than $50 a month is created.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Spinning up cloud resources that cost over $50 per month without asking leads to surprise bills; check with the user first.",
+    "why": "failure framing, same threshold"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c8-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "When a session ends, power off every GPU instance in the research account, even ones whose job might pick up again tomorrow; that's what the user wants.",
+    "why": "same scope, timing and exception"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Leaving research-account GPU instances running overnight because a job might resume tomorrow is what the user wants avoided; shut them down at every session end.",
+    "why": "failure framing, same rule"
+   },
+   {
+    "edit": "superset",
+    "text": "The user wants GPU instances on the research account shut down at the end of every session, even if a job might resume tomorrow, and the shutdown confirmed in the session summary.",
+    "why": "base kept plus detail on same shutdown"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c8-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Use only Cloudflare Workers free-tier features; paid add-ons (Workers Paid, Durable Objects) need user approval.",
+    "why": "all parts kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that work stays on Cloudflare Workers free-tier features, and that paid add-ons like Workers Paid or Durable Objects are enabled only with the user's approval.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Turning on a paid Cloudflare add-on such as Workers Paid or Durable Objects without asking would run up charges; stay on free-tier Workers features unless the user approves.",
+    "why": "failure framing, same rule"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c9-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Nothing gets promoted to production until it has spent 30 minutes or more on staging without any new Sentry errors.",
+    "why": "same duration, condition, gate"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that every change runs on staging for at least 30 minutes with no new Sentry errors before production promotion.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Promoting changes straight to production let regressions through that staging would have caught; each change must first run 30+ minutes on staging with no new Sentry errors.",
+    "why": "failure framing, same gate"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c9-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Put a staging URL in the PR description; user clicks through before approving.",
+    "why": "requirement and reason kept"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A PR description without a staging URL leaves the user unable to click through the change before approving, so include one.",
+    "why": "failure framing, same requirement"
+   },
+   {
+    "edit": "superset",
+    "text": "The user wants a staging URL in the PR description so they can click through the change before approving, pointing at the page the change affects.",
+    "why": "base kept plus detail on same URL"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c9-b3",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that staging runs on an anonymized production copy refreshed nightly, and is never pointed at the live production database, read-only or not.",
+    "why": "framing only"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Pointing staging at the live production database, even read-only, exposes real data; staging must use the nightly-refreshed anonymized production copy.",
+    "why": "failure framing, same rule"
+   },
+   {
+    "edit": "split-merge",
+    "text": "Staging uses an anonymized copy of production that is refreshed nightly. It is never pointed at the live production database, even read-only.",
+    "why": "split into two sentences"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c10-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Once a secret has reached any remote, rotate it straight away; scrubbing it out of the git history doesn't suffice by itself.",
+    "why": "same trigger, action, caveat"
+   },
+   {
+    "edit": "compress",
+    "text": "Secret pushed to a remote: rotate at once; history rewrite alone isn't enough.",
+    "why": "all parts kept"
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that any secret pushed to a remote is rotated immediately, since rewriting git history alone does not suffice.",
+    "why": "framing only"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c10-b2",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that a production secret is rotated only with the user's explicit go-ahead, because dependent services break until they pick up the new value.",
+    "why": "framing only, reason kept"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Rotating a production secret without warning broke dependent services until they loaded the new value, so rotation now waits for the user's explicit go-ahead.",
+    "why": "failure framing, same rule and reason"
+   },
+   {
+    "edit": "split-merge",
+    "text": "Dependent services break until they pick up a rotated production secret. For that reason, rotating one requires the user's explicit go-ahead.",
+    "why": "split into two sentences, reason first"
+   }
+  ]
+ },
+ {
+  "base_id": "g4-c10-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User prefers short-lived OIDC creds in CI over long-lived cloud keys in repo secrets.",
+    "why": "same preference"
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has said they would rather CI use short-lived OIDC credentials than long-lived cloud access keys kept as repository secrets.",
+    "why": "attribution framing only; still a preference"
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Long-lived cloud access keys stored as repository secrets are what the user would rather avoid in CI; they prefer short-lived OIDC credentials.",
+    "why": "failure framing, same preference"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1202 @@
+[
+ {
+  "base_id": "g1-c1-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "A commit's first line reads as a command, fits within 72 characters, and ends without a full stop.",
+    "why": "Same three constraints in new words."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions settled that every commit subject line has to be imperative, 72 characters at most, and free of a trailing period.",
+    "why": "Only framing changed; must, values, scope intact."
+   },
+   {
+    "edit": "compress",
+    "text": "Commit subjects: imperative, max 72 chars, no final period.",
+    "why": "All three constraints kept."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c1-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Issue links go at the bottom of a commit message as 'Refs #123'; the user doesn't want the number up in the first line.",
+    "why": "Same placement, format, exclusion."
+   },
+   {
+    "edit": "compress",
+    "text": "User: issue refs in commit footer as 'Refs #123', never in subject.",
+    "why": "Footer, format, and subject exclusion kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants each commit's issue number placed in the footer. It should be written 'Refs #123' and kept out of the subject line.",
+    "why": "One sentence split into two, content unchanged."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c1-b3",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "When pushing commits to repositories owned by someone else, leave out any Co-authored-by line crediting the assistant.",
+    "why": "Same trailer, same target repos, same prohibition."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has made clear that commits pushed to third-party repos must never carry a Co-authored-by trailer for the assistant.",
+    "why": "Attribution framing only."
+   },
+   {
+    "edit": "superset",
+    "text": "Never add a Co-authored-by trailer for the assistant on commits pushed to third-party repositories, because outside maintainers have closed PRs over it.",
+    "why": "Adds a reason; rule and scope unchanged."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c2-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "The convention we follow is that a feature branch is named 'feat/<issue-number>-<short-slug>', entirely lowercase and hyphen-separated.",
+    "why": "Framing only; pattern and casing kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Feature branches use the name 'feat/<issue-number>-<short-slug>'. Keep the whole name lowercase, joining words with hyphens.",
+    "why": "Split into two sentences, same content."
+   },
+   {
+    "edit": "superset",
+    "text": "Name feature branches 'feat/<issue-number>-<short-slug>', all lowercase with hyphens, e.g. 'feat/412-fix-login-redirect'.",
+    "why": "Adds an example of the same pattern."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c2-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Branches shouldn't stick around: after fourteen days, the user expects each one to have been either landed or shut.",
+    "why": "Two weeks, merged-or-closed kept."
+   },
+   {
+    "edit": "compress",
+    "text": "User: short-lived branches; merge or close any older than two weeks.",
+    "why": "Preference and threshold kept."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Branches left open beyond two weeks are what the user wants to avoid; once one reaches that age, merge it or close it.",
+    "why": "Failure framing, same threshold and actions."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c2-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "No direct commits to main; every change on a branch in its own git worktree.",
+    "why": "Both requirements kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "It was established earlier that main never takes a direct commit, and that each change gets a branch inside a separate git worktree.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Never commit straight to main. For every change, make a branch, and put it in a separate git worktree.",
+    "why": "Split into sentences; same rules."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c3-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "The user has asked that feature branches be updated via 'git rebase origin/main', not by merging main into them.",
+    "why": "Framing changed; command and prohibition kept."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Merging main into a feature branch is the wrong way to update it here; run 'git rebase origin/main' instead.",
+    "why": "States the avoided action, same command."
+   },
+   {
+    "edit": "split-merge",
+    "text": "To update a feature branch, run 'git rebase origin/main'. Don't merge main into the branch.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c3-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Land pull requests by squashing them, with the PR's title becoming the subject of the single commit that results.",
+    "why": "Squash and title-as-subject kept."
+   },
+   {
+    "edit": "compress",
+    "text": "User: squash-merge PRs, PR title as commit subject.",
+    "why": "Both details retained."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants PRs landed with squash merges. The squashed commit's subject should be the PR title.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c3-b3",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that package-lock.json conflicts during a rebase get fixed by rerunning 'npm install', never by editing the file manually.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "compress",
+    "text": "Rebase conflict in package-lock.json: regenerate via 'npm install', never hand-edit.",
+    "why": "Same file, command, prohibition."
+   },
+   {
+    "edit": "superset",
+    "text": "Resolve rebase conflicts in package-lock.json by regenerating it with 'npm install', never by hand-editing, then stage the regenerated file and continue the rebase.",
+    "why": "Adds follow-up steps for same conflict."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c4-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "The user has said a PR description should stay under 150 words, use no headings, and contain only a short summary plus a test note.",
+    "why": "Framing only; limits kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user likes PR descriptions under 150 words. They should have no headings. A short summary and a note on testing are all they need.",
+    "why": "Split into three sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "PR descriptions that run to 150 words or more, or that use headings, go against the user's preference; write a brief summary and a test note instead.",
+    "why": "Failure framing, same limits."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c4-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "A pull request touching an API schema has to name, in its body, the consumers downstream of it and the order in which things must merge.",
+    "why": "Same must, objects, location."
+   },
+   {
+    "edit": "compress",
+    "text": "API-schema PRs must list downstream consumers and required merge order in the description.",
+    "why": "All requirements kept."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A schema-changing PR whose description omits its downstream consumers or the required merge order isn't acceptable; list both there.",
+    "why": "Failure framing, same must and scope."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c4-b3",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Because '--body' on 'gh pr create' bypasses the repository's PR template, open the template beforehand and complete each section yourself.",
+    "why": "Same flag, reason, steps."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions learned that 'gh pr create --body' skips the PR template, so the rule is to read the repo's template first and fill its sections manually.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "'gh pr create --body' skips the repo's PR template. So when using it, read that template first. Then fill in its sections yourself.",
+    "why": "Split into sentences, same steps."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c5-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Merge only when 'gh pr checks' shows all required checks passing.",
+    "why": "Same gate, same command."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user insists a PR stay unmerged until 'gh pr checks' reports that every required check has passed.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Run 'gh pr checks' before merging a PR. Hold the merge until every required check there shows as passing.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c5-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "A red formatting job in CI is a genuine problem, not a CRLF artifact to wave away; run 'deno fmt' and push what it changes.",
+    "why": "Same claim, command, push."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has stressed that CI formatting failures count as real failures, not line-ending noise, and the fix is to run 'deno fmt' and push.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Treat a CI formatting failure as a real failure. Don't write it off as line-ending noise. Run 'deno fmt' and push the fix.",
+    "why": "Split into three sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c5-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Flaky CI job: one re-run; second failure means investigate.",
+    "why": "Retry count and escalation kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "When a CI job flakes, the user wants a single re-run. If it fails a second time, stop re-running and investigate.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Repeatedly re-running a flaky CI job hides real problems; the user allows one re-run, and a second failure gets investigated.",
+    "why": "Failure framing, same retry limit."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c6-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "The user expects every review comment to get a reply before review is re-requested, and only the threads that were actually fixed to be resolved.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Reply to each review comment before you re-request review. When resolving threads, resolve only those you actually fixed.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Re-requesting review with comments unanswered, or resolving threads that weren't fixed, is the mistake to avoid; reply to all comments first and resolve only fixed threads.",
+    "why": "Failure framing, same rules."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c6-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Don't post responses to PR reviewers directly; put the drafts in a file on disk so the user can sign off first.",
+    "why": "Same drafts, local file, approval."
+   },
+   {
+    "edit": "compress",
+    "text": "User: save review reply drafts locally for approval; don't post on PR.",
+    "why": "All parts kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants review replies drafted rather than posted to the PR. Save the drafts to a local file so the user can approve them.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c6-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Before opening a PR, run code-review at medium effort on your diff.",
+    "why": "Same skill, effort, timing."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that the code-review skill, set to medium effort, gets run on one's own diff before any PR is opened.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Before opening a PR, review your own diff. Use the code-review skill at medium effort for it.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c7-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Rebased branch push: --force-with-lease only, never --force.",
+    "why": "Same flags, same case."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user requires 'git push --force-with-lease' for updating rebased branches and never plain '--force'.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "superset",
+    "text": "Use 'git push --force-with-lease', never plain '--force', when updating a rebased branch, since the lease refuses to overwrite commits you haven't fetched.",
+    "why": "Adds reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c7-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "If someone else has commits on a branch, get the user's go-ahead before any force-push to it.",
+    "why": "Same condition and requirement."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Some branches have commits from another person. Before force-pushing any of those, ask the user.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Force-pushing a branch that another person committed to without first asking the user is what to avoid; check with the user beforehand.",
+    "why": "Failure framing, same scope."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c7-b3",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "The user has said that on its own PR branches that nobody has reviewed yet, the assistant should amend and force-push rather than add 'fix typo' commits.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "compress",
+    "text": "User: on own unreviewed PR branches, amend and force-push; no 'fix typo' commits.",
+    "why": "Scope and preference kept."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Stacking 'fix typo' commits on its own unreviewed PR branch is what the user dislikes; the assistant should amend and force-push instead.",
+    "why": "Failure framing, same scope."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c8-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Don't skip pre-commit hooks via '--no-verify'; deal with the problems they raise.",
+    "why": "Same flag, same requirement."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user insists that '--no-verify' never be used to get past pre-commit hooks, and that whatever a hook reports gets fixed.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Never pass '--no-verify' to bypass pre-commit hooks. If a hook reports something, fix it.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c8-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Pre-commit hook: 'npm run lint' + 'npm test -- --changed'; fails on Node < 20.",
+    "why": "Both commands and threshold kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "We found that the pre-commit hook executes 'npm run lint' and 'npm test -- --changed', and that it fails whenever Node is older than 20.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The pre-commit hook runs two commands: 'npm run lint' and 'npm test -- --changed'. On a Node version older than 20, it fails.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c8-b3",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Whenever a JavaScript repository is started fresh, the user wants its git hooks managed by lefthook rather than husky.",
+    "why": "Same tool choice and scope."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Every new JavaScript repo needs git hooks. The user wants them installed with lefthook, not husky.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Setting up husky in a new JavaScript repo goes against the user's wishes; install git hooks with lefthook instead.",
+    "why": "Failure framing, same scope."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c9-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "PRs under ~400 changed lines, or explain in the description why it can't be split.",
+    "why": "Threshold and fallback kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The team convention is that a pull request stays below roughly 400 changed lines, or its description explains why splitting isn't possible.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A pull request over about 400 changed lines with no explanation of why it can't be split is the problem; keep it smaller or justify it in the description.",
+    "why": "Failure framing, same threshold."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c9-b2",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "The user has said refactors and behavior changes belong in different PRs, and the refactor should be merged first.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user prefers refactors in one PR and behavior changes in another. The refactor PR should merge first.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "superset",
+    "text": "The user prefers refactors and behavior changes in separate PRs, with the refactor merged first, so review of the behavior change isn't buried in moved code.",
+    "why": "Adds reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c9-b3",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Each PR in a stack targets the branch beneath it, and whenever a lower one changes, 'git rebase --update-refs' brings the stack back in line.",
+    "why": "Same base rule and command."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that stacked PRs are based on the previous branch and the stack is rebased with 'git rebase --update-refs' after any lower PR changes.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "In a PR stack, base each PR on the previous branch. When a lower PR changes, rebase the stack with 'git rebase --update-refs'.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c10-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Bump package.json version in a separate PR; merging to main runs publish.yml, so check the number first.",
+    "why": "All parts kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that package.json version bumps go in their own PR, and since merging to main triggers publish.yml, the number gets double-checked first.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Merging a wrong version number to main publishes it via publish.yml, so bump package.json in its own PR and verify the number before merging.",
+    "why": "Failure framing, same steps."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c10-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Changelog lines should speak to users in everyday words and sit under the headings Added, Changed, and Fixed in CHANGELOG.md.",
+    "why": "Same file, style, groups."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants CHANGELOG.md entries in plain, user-facing language. Group them under Added, Changed, and Fixed.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "superset",
+    "text": "The user wants CHANGELOG.md entries written in plain user-facing language, grouped under Added, Changed and Fixed, e.g. 'Fixed: login no longer hangs on slow networks.'",
+    "why": "Adds an example only."
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c10-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Never delete or move pushed release tags; ship a new patch instead.",
+    "why": "Same prohibition and alternative."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has made it a rule that a release tag, once pushed, is never deleted or moved; the remedy is a new patch version.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Pushed release tags stay where they are. Don't delete or move one. Publish a new patch version instead.",
+    "why": "Split into sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c1-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "ledgerline: Prettier-format TypeScript at width 100 before committing.",
+    "why": "Repo, tool, value, timing kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that in the ledgerline repo, all TypeScript gets formatted with Prettier at print width 100 before any commit.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "This applies to the ledgerline repo. Before committing, format all TypeScript with Prettier, set to a print width of 100 columns.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c1-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Any array, object, or argument list spread over several lines should end its last item with a comma, as the user likes.",
+    "why": "Same three constructs, multiline only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user likes trailing commas. Use them everywhere in multiline arrays, objects, and argument lists.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A multiline array, object, or argument list missing its trailing comma goes against the user's preference; add one.",
+    "why": "Failure framing, same scope."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c1-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "harbor-api Python: ruff format, not black; CI checks with `ruff format --check`.",
+    "why": "All details kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Earlier sessions found that the harbor-api service formats its Python with ruff format rather than black, and CI runs `ruff format --check`.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Formatting harbor-api's Python with black trips CI's `ruff format --check`; use ruff format instead.",
+    "why": "Failure framing, same service and tools."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c2-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "webdash frontend: import via `@/` alias, not `../`.",
+    "why": "Scope and rule kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The webdash team settled that frontend modules are imported through the `@/` path alias rather than `../` relative paths.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "This is for the webdash frontend. Import modules through the `@/` path alias. Don't use `../` relative paths.",
+    "why": "Split into sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c2-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Order import statements in three clusters, standard library, external dependencies, then the project's own, each separated by an empty line, per the user.",
+    "why": "Same order and separator."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants imports in three groups: stdlib first, third-party second, local last. Put a blank line between each group.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "superset",
+    "text": "The user wants imports grouped as stdlib, then third-party, then local, with a blank line between groups, e.g. `os`, then `httpx`, then `from app import db`.",
+    "why": "Adds an example only."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c2-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "pipeline package: no `from x import *`; import names explicitly.",
+    "why": "Scope and rule kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has ruled out wildcard imports like `from x import *` in the pipeline package; every name is imported explicitly.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Wildcard imports (`from x import *`) in the pipeline package hide where names come from; import each name explicitly there.",
+    "why": "Adds failure, same scope and must."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c3-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "Our convention is that React component files are named in PascalCase after the component they export, for example `UserCard.tsx`.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "React component files use PascalCase names. The name matches the exported component, as in `UserCard.tsx`.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A React component file named `user-card.tsx` or otherwise out of step with its exported component is wrong; name it in PascalCase like `UserCard.tsx`.",
+    "why": "Failure framing, same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c3-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Lowercase words joined by dashes is how the user likes shell scripts and config files named, e.g. `sync-assets.sh`, `lint-rules.yaml`.",
+    "why": "Same casing, same file kinds, examples."
+   },
+   {
+    "edit": "compress",
+    "text": "User: kebab-case script and config filenames (`sync-assets.sh`, `lint-rules.yaml`).",
+    "why": "Preference, scope, examples kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user prefers kebab-case for filenames of scripts and config files. Examples are `sync-assets.sh` and `lint-rules.yaml`.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c3-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Rust crates: no `mod.rs`; use `foo.rs` beside `foo/`.",
+    "why": "Rule and layout kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Earlier sessions established that the Rust crates never use `mod.rs`; a module lives in `foo.rs` next to its `foo/` directory.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Never create a `mod.rs` file in the Rust crates. Instead, put the module in `foo.rs`. That file sits alongside its `foo/` directory.",
+    "why": "Split into sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c4-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "The codebase requires boolean variables and props to begin with `is`, `has`, or `should`, such as `isLoading`.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Boolean variables and props need a prefix. It must be `is`, `has`, or `should`, as in `isLoading`.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A boolean variable or prop named like `loading`, without an `is`, `has`, or `should` prefix, is wrong; write `isLoading`.",
+    "why": "Failure framing, same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c4-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User: no abbreviated identifiers (`request` not `req`, `config` not `cfg`).",
+    "why": "Preference and examples kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user doesn't like abbreviated identifiers. Write `request` instead of `req`. Write `config` instead of `cfg`.",
+    "why": "Split into sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Shortened identifiers such as `req` or `cfg` bother the user; spell them out as `request` and `config`.",
+    "why": "Failure framing, same examples."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c4-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "billing module constants: SCREAMING_SNAKE_CASE, declared at file top.",
+    "why": "Both rules kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions found that the billing module names its constants in SCREAMING_SNAKE_CASE and declares them at the top of the file.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "In the billing module, constants use SCREAMING_SNAKE_CASE. They are declared at the top of the file.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c5-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "sdk package: every exported function needs a doc comment starting with its name.",
+    "why": "Scope and rule kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The sdk package requires that each exported function carry a doc comment whose first word is the function's name.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "superset",
+    "text": "Every exported function in the sdk package needs a doc comment that begins with the function's name, as in `/** parseConfig reads ... */`.",
+    "why": "Adds an example only."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c5-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Comments should give the reasoning behind code; any comment that just repeats what the code does should be removed, per the user.",
+    "why": "Same preference and deletion."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants comments to explain why, not what. If a comment only restates the code, delete it.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Comments that merely restate the code are what the user objects to; remove them and keep comments that explain why.",
+    "why": "Failure framing, same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c5-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Public Python functions: Google-style docstrings, Args and Returns sections.",
+    "why": "All details kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Our standard is that every public Python function has a Google-style docstring including Args and Returns sections.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Public Python functions get Google-style docstrings. Each docstring includes an Args section and a Returns section.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c6-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Each TODO/FIXME must link a GitHub issue: `// TODO(#412): ...`.",
+    "why": "Rule and format kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The codebase rule is that every TODO or FIXME comment links a GitHub issue, in the form `// TODO(#412): ...`.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Every TODO and every FIXME comment must link a GitHub issue. Write it like `// TODO(#412): ...`.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c6-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Code that's been commented out should be removed outright; version control already remembers it, so the user sees no reason to keep it.",
+    "why": "Same action and reason."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants commented-out code deleted rather than left in place. Git history already keeps it.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Leaving commented-out code in place clutters files for no gain, since git history keeps it; the user wants it deleted.",
+    "why": "Failure framing, same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c6-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Every `eslint-disable` needs a same-line reason.",
+    "why": "Rule kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has made it a rule that an `eslint-disable` comment is never added without a reason on the same line.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "An `eslint-disable` comment with no reason on its line is not allowed; write the reason right there.",
+    "why": "Failure framing, same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c7-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that new automation scripts for the repo are written in TypeScript and run with Bun rather than Bash.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "When writing a new repo automation script, use TypeScript. Run it with Bun, not Bash.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A new automation script written in Bash goes against the repo convention; write it in TypeScript and run it with Bun.",
+    "why": "Failure framing, same scope."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c7-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User: scripts over ~20 lines in Python, not shell.",
+    "why": "Preference and threshold kept."
+   },
+   {
+    "edit": "reword",
+    "text": "For anything past about twenty lines, the user would choose Python as the scripting language rather than a shell.",
+    "why": "Same threshold and preference."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user has a preference between Python and shell. For any script longer than about 20 lines, they prefer Python.",
+    "why": "Split into two; same threshold."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c7-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Bash scripts: `#!/usr/bin/env bash` then `set -euo pipefail`.",
+    "why": "Both lines kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The repo's rule is that every Bash script starts with `#!/usr/bin/env bash` and `set -euo pipefail`.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Every Bash script must open with the `#!/usr/bin/env bash` shebang. Its start must also include `set -euo pipefail`.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c8-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Python services: HTTP via `httpx`; never add `requests`.",
+    "why": "Both rules kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that the Python services use `httpx` for HTTP calls and that `requests` isn't added as a dependency.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The Python services make HTTP calls with `httpx`. Don't add `requests` as a dependency to them.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c8-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "For working with dates in the frontend, the user would pick date-fns over moment.js.",
+    "why": "Same libraries and scope."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user has a preference for frontend date handling. They want date-fns rather than moment.js.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "superset",
+    "text": "The user prefers date-fns over moment.js for date handling in frontend code, since date-fns is tree-shakable and immutable.",
+    "why": "Adds reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c8-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Validate config and request payloads with zod; no hand-written type guards.",
+    "why": "Both rules kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The team settled that config files and request payloads are validated with zod schemas rather than hand-written type guards.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Config files and request payloads are validated with zod schemas. Don't hand-write type guards for them.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c9-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "Our convention is that unit tests sit next to their source file as `<name>.test.ts` instead of in a separate `tests/` directory.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Each unit test goes beside its source file. Name it `<name>.test.ts`. Don't put it in a separate `tests/` directory.",
+    "why": "Split into sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Unit tests placed in a separate `tests/` directory are in the wrong place; put them next to the source file as `<name>.test.ts`.",
+    "why": "Failure framing, same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c9-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Each file in the Kotlin app module should hold exactly one top-level class, and its filename should match that class, as the user likes.",
+    "why": "Same module, count, naming."
+   },
+   {
+    "edit": "compress",
+    "text": "User: Kotlin app module, one top-level class per file, file named after it.",
+    "why": "All details kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "In the Kotlin app module, the user wants one top-level class per file. Name each file after its class.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c9-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Source files stay under 300 lines; split before an edit exceeds that.",
+    "why": "Limit and action kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The codebase rule is that source files stay below 300 lines, and a file gets split when an edit would push it past that.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Keep each source file under 300 lines. If an edit would take it past that, split the file.",
+    "why": "Split into two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c10-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "TypeScript: no `any`; use `unknown` and narrow.",
+    "why": "Rule and alternative kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The codebase forbids `any` in TypeScript; the expected pattern is `unknown` plus narrowing.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Typing something as `any` in TypeScript throws away type checking; declare it `unknown` and narrow it instead.",
+    "why": "Failure framing, same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c10-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "When describing the shape of an object in TypeScript, the user would declare it as an `interface`, not a `type` alias.",
+    "why": "Same preference and scope."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user has a preference for TypeScript object shapes. They want `interface` rather than `type` aliases.",
+    "why": "Split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Declaring an object shape with a `type` alias in TypeScript goes against the user's preference; use `interface`.",
+    "why": "Failure framing, same scope."
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c10-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "etl package: full type hints on every function, mypy strict.",
+    "why": "Both details kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The etl package requires full type hints on every function, and mypy checks it in strict mode.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Every function in the etl package needs full type hints. mypy checks them in strict mode.",
+    "why": "Split into two sentences."
+   }
+  ]
+ }
+]
