@@ -42,3 +42,8 @@ Private pilot. Not released.
 Versions use `0.MINOR.PATCH` until the first release we stand behind. Earlier experiment numbers map like this:
 experiment v7 is v0.7.0 and v6 is v0.6.0. Experiment v5 has no release number: it was fit on evaluation-only data
 and stays internal.
+
+## Distribution plan
+
+Open weights, run locally: a Hugging Face model repo (safetensors and a model card), a GGUF build for Ollama, and the
+edit alone as a patch on the pinned Qwen3.5-0.8B. A hosted endpoint may come later.
