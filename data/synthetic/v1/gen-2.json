@@ -1,0 +1,1142 @@
+[
+ {
+  "base_id": "g2-c1-b1",
+  "cluster": "formatter and line width",
+  "kind": "task-rule",
+  "text": "Format all TypeScript in the ledgerline repo with Prettier at a print width of 100 columns before committing.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Before any commit in ledgerline, run Prettier over the TypeScript files using a 100-column print width.",
+    "why": "Reordered and reworded; same tool, width, scope"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "CI in ledgerline rejects TypeScript that isn't Prettier-formatted at 100 columns, so format it that way before you commit.",
+    "why": "States the failure alongside the same fix"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Format all JSON files in the ledgerline repo with Prettier at a print width of 100 columns before committing.",
+    "why": "TypeScript changed to JSON files"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Format all TypeScript in the ledgerline repo with Prettier at a print width of 120 columns before committing.",
+    "why": "Print width 100 changed to 120"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "You may format TypeScript in the ledgerline repo with Prettier at a print width of 100 columns before committing, but it is optional.",
+    "why": "Required became optional"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c1-b2",
+  "cluster": "formatter and line width",
+  "kind": "user-preference",
+  "text": "The user prefers trailing commas everywhere in multiline arrays, objects, and argument lists.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user has said they want a trailing comma in every multiline array, object, and argument list.",
+    "why": "Framed as user's statement; same content"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "User wants trailing commas in all multiline arrays, objects, and arg lists.",
+    "why": "Shortened, nothing lost"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers no trailing commas in multiline arrays, objects, and argument lists.",
+    "why": "Wants trailing commas removed instead"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user prefers trailing commas everywhere in multiline arrays, objects, and import lists.",
+    "why": "Drops argument lists, adds import lists"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user prefers trailing commas everywhere in multiline arrays, objects, and argument lists, but only in test files.",
+    "why": "Limited to test files"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c1-b3",
+  "cluster": "formatter and line width",
+  "kind": "task-rule",
+  "text": "Use ruff format, not black, for Python in the harbor-api service; CI runs `ruff format --check`.",
+  "variants": [
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Use ruff format, not black, for Python in the harbor-api service; CI runs `ruff format --check`, and the pre-commit hook runs it too.",
+    "why": "Adds the pre-commit hook detail"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "harbor-api's Python code gets formatted by ruff, with black off the table, because the pipeline verifies it via `ruff format --check`.",
+    "why": "Heavy rewording; same tool and check"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Use ruff format, not black, for Python in the harbor-worker service; CI runs `ruff format --check`.",
+    "why": "harbor-api changed to harbor-worker"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Use black, not ruff format, for Python in the harbor-api service; CI runs `black --check`.",
+    "why": "Formatter choice reversed"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Prefer ruff format over black for Python in the harbor-api service when convenient; CI does not enforce it.",
+    "why": "Mandatory became a soft preference"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c2-b1",
+  "cluster": "import style",
+  "kind": "task-rule",
+  "text": "In the webdash frontend, import modules through the `@/` path alias instead of `../` relative paths.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Use `@/`-aliased imports rather than parent-relative `../` paths in webdash's frontend code.",
+    "why": "Reworded; same alias and scope"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Reviewers reject webdash frontend imports that climb directories with `../`; write them against the `@/` alias root.",
+    "why": "States rejection; same fix implied"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "In the webdash backend, import modules through the `@/` path alias instead of `../` relative paths.",
+    "why": "Frontend changed to backend"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "In the webdash frontend, import modules through the `~/` path alias instead of `../` relative paths.",
+    "why": "Alias `@/` changed to `~/`"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "In the webdash frontend, the `@/` path alias may be used instead of `../` relative paths; either style is acceptable.",
+    "why": "Requirement became permission"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c2-b2",
+  "cluster": "import style",
+  "kind": "user-preference",
+  "text": "The user wants imports grouped as stdlib, then third-party, then local, with a blank line between groups.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "User wants stdlib, third-party, local import groups, blank-line separated.",
+    "why": "Compressed; same order and separators"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "According to the user, import blocks should list standard library first, external packages next, and project modules last, each block set apart by an empty line.",
+    "why": "Heavy rewording and attribution"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants imports grouped as third-party, then stdlib, then local, with a blank line between groups.",
+    "why": "Group order changed"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants imports grouped as stdlib, then third-party, then local, sorted alphabetically within each group.",
+    "why": "Drops blank lines, adds alphabetical sort"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants Go imports grouped as stdlib, then third-party, then local, with a blank line between groups.",
+    "why": "Restricted to Go files"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c2-b3",
+  "cluster": "import style",
+  "kind": "task-rule",
+  "text": "Never use wildcard imports (`from x import *`) in the pipeline package; import each name explicitly.",
+  "variants": [
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Never use wildcard imports (`from x import *`) in the pipeline package; import each name explicitly, and keep flake8's F403 check enabled to catch them.",
+    "why": "Adds the F403 lint detail"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "In the pipeline package, spell out every imported name; no `from module import *`.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never use wildcard imports (`from x import *`) in the pipeline package's tests; import each name explicitly.",
+    "why": "Narrowed to the package's tests"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Wildcard imports (`from x import *`) are discouraged in the pipeline package; prefer importing each name explicitly.",
+    "why": "Never became discouraged"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Never use wildcard imports (`from x import *`) in the pipeline_v2 package; import each name explicitly.",
+    "why": "Package name changed to pipeline_v2"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c3-b1",
+  "cluster": "file naming",
+  "kind": "task-rule",
+  "text": "Name React component files in PascalCase, like `UserCard.tsx`, matching the component they export.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "A React component's file takes the component's PascalCase name, e.g. `UserCard.tsx` for `UserCard`.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "React component files: PascalCase, same as the exported component (`UserCard.tsx`).",
+    "why": "Compressed"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Name React component files in kebab-case, like `user-card.tsx`, regardless of the component they export.",
+    "why": "PascalCase changed to kebab-case"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Name React hook files in PascalCase, like `UseCart.ts`, matching the hook they export.",
+    "why": "Components changed to hooks"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "React component files may be named in PascalCase, like `UserCard.tsx`, but other casings are fine too.",
+    "why": "Required became optional"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c3-b2",
+  "cluster": "file naming",
+  "kind": "user-preference",
+  "text": "The user prefers kebab-case for script and config filenames, such as `sync-assets.sh` and `lint-rules.yaml`.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user told us script and config files should be named in kebab-case, for example `sync-assets.sh` or `lint-rules.yaml`.",
+    "why": "Attribution reframed"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user prefers kebab-case for script and config filenames, such as `sync-assets.sh` and `lint-rules.yaml`, and wants existing snake_case ones renamed when touched.",
+    "why": "Adds renaming on touch"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers snake_case for script and config filenames, such as `sync_assets.sh` and `lint_rules.yaml`.",
+    "why": "kebab-case changed to snake_case"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user prefers kebab-case for script filenames, such as `sync-assets.sh`.",
+    "why": "Config files dropped from scope"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user prefers kebab-case for script and config filenames, written with a `.yml` extension rather than `.yaml`.",
+    "why": "Drops examples, adds extension rule"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c3-b3",
+  "cluster": "file naming",
+  "kind": "task-rule",
+  "text": "In the Rust crates, never create `mod.rs`; put a module in `foo.rs` alongside its `foo/` directory.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Rust crates here use the `foo.rs` plus `foo/` layout for modules; `mod.rs` files are not allowed.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Adding a `mod.rs` to any Rust crate fails review; declare the module in a sibling `foo.rs` next to the `foo/` folder instead.",
+    "why": "Failure framing, same fix"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "In the `ferrite-cli` crate, never create `mod.rs`; put a module in `foo.rs` alongside its `foo/` directory.",
+    "why": "All crates narrowed to one crate"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "In the Rust crates, always use `foo/mod.rs` for a module with submodules, never a sibling `foo.rs`.",
+    "why": "Opposite layout required"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "In the Rust crates, avoid `mod.rs` where convenient; a module may live in `foo.rs` alongside its `foo/` directory.",
+    "why": "Never became soft avoidance"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c4-b1",
+  "cluster": "identifier naming",
+  "kind": "task-rule",
+  "text": "Boolean variables and props must start with `is`, `has`, or `should`, as in `isLoading`.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Prefix every boolean variable or prop with `is`, `has`, or `should`, for example `isLoading`.",
+    "why": "Reworded as imperative"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Booleans and props: `is`/`has`/`should` prefix (`isLoading`).",
+    "why": "Compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Boolean variables and props must start with `is`, `has`, or `can`, as in `isLoading`.",
+    "why": "`should` changed to `can`"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Boolean props must start with `is`, `has`, or `should`, as in `isLoading`.",
+    "why": "Variables dropped; props only"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Boolean variables and props may start with `is`, `has`, or `should`, as in `isLoading`.",
+    "why": "Must became may"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c4-b2",
+  "cluster": "identifier naming",
+  "kind": "user-preference",
+  "text": "The user dislikes abbreviations in identifiers: write `request` not `req`, and `config` not `cfg`.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user has asked that identifiers be spelled out in full, so `request` rather than `req` and `config` rather than `cfg`.",
+    "why": "Reframed as request"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Spelled-out names win with this user; `req` and `cfg` should be `request` and `config`.",
+    "why": "Heavy rewording"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers short abbreviations in identifiers: write `req` not `request`, and `cfg` not `config`.",
+    "why": "Preference reversed"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user dislikes abbreviations in identifiers except loop indices like `i` and `j`.",
+    "why": "Drops examples, adds loop-index exception"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user dislikes abbreviations in public API identifiers: write `request` not `req`, and `config` not `cfg`.",
+    "why": "Narrowed to public API"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c4-b3",
+  "cluster": "identifier naming",
+  "kind": "task-rule",
+  "text": "Constants in the billing module use SCREAMING_SNAKE_CASE and are declared at the top of the file.",
+  "variants": [
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Constants in the billing module use SCREAMING_SNAKE_CASE, are declared at the top of the file, and are marked `Final`.",
+    "why": "Adds the `Final` annotation"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Put the billing module's constants at the head of each file and name them in SCREAMING_SNAKE_CASE.",
+    "why": "Reordered and reworded"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Constants in the invoicing module use SCREAMING_SNAKE_CASE and are declared at the top of the file.",
+    "why": "billing changed to invoicing"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Constants in the billing module use SCREAMING_SNAKE_CASE and are grouped in `billing/constants.py`.",
+    "why": "Top-of-file dropped; dedicated file added"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Constants in the billing module use camelCase and are declared at the top of the file.",
+    "why": "Case style changed"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c5-b1",
+  "cluster": "doc comments and docstrings",
+  "kind": "task-rule",
+  "text": "Every exported function in the sdk package needs a doc comment that begins with the function's name.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "In the sdk package, each exported function gets a doc comment opening with that function's name.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Review blocks sdk changes where an exported function lacks a doc comment starting with its own name; add one.",
+    "why": "Failure framing, same fix"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Every exported type in the sdk package needs a doc comment that begins with the type's name.",
+    "why": "Functions changed to types"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Exported functions in the sdk package should ideally have a doc comment that begins with the function's name.",
+    "why": "Needs became ideally"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Every exported function in the sdk package needs a doc comment that includes an `@example` block.",
+    "why": "Drops name-first, adds @example"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c5-b2",
+  "cluster": "doc comments and docstrings",
+  "kind": "user-preference",
+  "text": "The user wants comments to explain why, not what; delete comments that only restate the code.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "User: comments say why, not what; remove ones that restate code.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "Per the user, a comment earns its place only by giving the reason behind code; one that merely narrates the code should go.",
+    "why": "Heavy rewording"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user wants comments to explain why, not what, but comments that restate the code may stay.",
+    "why": "Deletion no longer required"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants comments in test files to explain why, not what; delete test comments that only restate the code.",
+    "why": "Narrowed to test files"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants comments to describe what each block of code does, step by step.",
+    "why": "Wants what-comments instead"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c5-b3",
+  "cluster": "doc comments and docstrings",
+  "kind": "task-rule",
+  "text": "Public Python functions use Google-style docstrings with Args and Returns sections.",
+  "variants": [
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Public Python functions use Google-style docstrings with Args and Returns sections, plus a Raises section when they raise.",
+    "why": "Adds Raises section"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Give each public Python function a Google-format docstring containing Args and Returns.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Public Python functions use NumPy-style docstrings with Args and Returns sections.",
+    "why": "Google-style changed to NumPy-style"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "All Python functions, private ones included, use Google-style docstrings with Args and Returns sections.",
+    "why": "Extended to private functions"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Public Python functions use Google-style docstrings with an Args section and a doctest example.",
+    "why": "Drops Returns, adds doctest"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c6-b1",
+  "cluster": "TODOs and disabled code",
+  "kind": "task-rule",
+  "text": "Every TODO or FIXME comment must link a GitHub issue, like `// TODO(#412): ...`.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Attach a GitHub issue reference to each TODO and FIXME, in the form `// TODO(#412): ...`.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "The lint step fails on a TODO or FIXME without an issue number; write them as `// TODO(#412): ...`.",
+    "why": "Failure framing, same fix"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Every TODO comment must link a GitHub issue, like `// TODO(#412): ...`.",
+    "why": "FIXME dropped from scope"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "A TODO or FIXME comment may link a GitHub issue, like `// TODO(#412): ...`, when one exists.",
+    "why": "Must became may"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Every TODO or FIXME comment must link a Linear ticket, like `// TODO(ENG-412): ...`.",
+    "why": "GitHub issue changed to Linear ticket"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c6-b2",
+  "cluster": "TODOs and disabled code",
+  "kind": "user-preference",
+  "text": "The user wants commented-out code deleted, not left in place, since git history keeps it.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user said dead code in comments should be removed rather than kept around, because git already preserves it.",
+    "why": "Reframed and reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "User: delete commented-out code; git has it.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants commented-out code kept in place with a date, so it is easy to restore.",
+    "why": "Keep instead of delete"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user doesn't mind commented-out code being deleted, since git history keeps it.",
+    "why": "Wants became tolerates"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants commented-out code deleted from production modules, since git history keeps it; scratch notebooks may keep it.",
+    "why": "Narrowed to production modules"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c6-b3",
+  "cluster": "TODOs and disabled code",
+  "kind": "task-rule",
+  "text": "Never add an `eslint-disable` comment without a reason on the same line.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Any `eslint-disable` comment you add has to carry its justification on that same line.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Never add an `eslint-disable` comment without a reason on the same line, and disable only the specific rule, never all rules.",
+    "why": "Adds rule-specific requirement"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never add a `@ts-expect-error` comment without a reason on the same line.",
+    "why": "eslint-disable changed to @ts-expect-error"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Never add an `eslint-disable` comment without linking an issue that tracks removing it.",
+    "why": "Reason dropped, issue link added"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Never add an `eslint-disable` comment without a reason on the line above it.",
+    "why": "Same line changed to line above"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c7-b1",
+  "cluster": "scripting language choice",
+  "kind": "task-rule",
+  "text": "Write new repo automation scripts in TypeScript run with Bun, not Bash.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "New automation scripts for the repo should be TypeScript executed by Bun rather than Bash.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "New repo scripts: TypeScript on Bun, no Bash.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Write new repo automation scripts in TypeScript run with Deno, not Bash.",
+    "why": "Bun changed to Deno"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Write new CI workflow scripts in TypeScript run with Bun, not Bash.",
+    "why": "Repo automation narrowed to CI scripts"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Write new repo automation scripts in Bash, not TypeScript run with Bun.",
+    "why": "Language choice reversed"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c7-b2",
+  "cluster": "scripting language choice",
+  "kind": "user-preference",
+  "text": "The user prefers Python over shell for any script longer than about 20 lines.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "Once a script grows past roughly twenty lines, the user would rather it be Python than shell.",
+    "why": "Heavy rewording"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user prefers Python over shell for any script longer than about 20 lines, and wants it run with `uv run`.",
+    "why": "Adds uv run detail"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user prefers Python over shell for any script longer than about 50 lines.",
+    "why": "Threshold 20 changed to 50"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers shell over Python for scripts, however long they get.",
+    "why": "Preference reversed"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user prefers Python over shell for any script that parses JSON.",
+    "why": "Length trigger replaced by JSON trigger"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c7-b3",
+  "cluster": "scripting language choice",
+  "kind": "task-rule",
+  "text": "Bash scripts must start with `#!/usr/bin/env bash` and `set -euo pipefail`.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Open every Bash script with the `#!/usr/bin/env bash` shebang followed by `set -euo pipefail`.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Bash scripts missing `set -euo pipefail` keep failing silently; begin each with `#!/usr/bin/env bash` and that line.",
+    "why": "Failure framing, same fix"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Bash scripts must start with `#!/bin/bash` and `set -euo pipefail`.",
+    "why": "Shebang changed"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Bash scripts must start with `#!/usr/bin/env bash` and pass `shellcheck` with no warnings.",
+    "why": "set -euo dropped, shellcheck added"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Bash scripts may start with `#!/usr/bin/env bash` and `set -euo pipefail` if the author wants.",
+    "why": "Must became optional"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c8-b1",
+  "cluster": "library choices",
+  "kind": "task-rule",
+  "text": "Use `httpx` for HTTP calls in the Python services; don't add `requests` as a dependency.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Python services make HTTP requests through `httpx`; `requests` must not be added to their dependencies.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Use `httpx` for HTTP calls in the Python services, with an explicit timeout on every client; don't add `requests` as a dependency.",
+    "why": "Adds explicit timeout"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Use `requests` for HTTP calls in the Python services; don't add `httpx` as a dependency.",
+    "why": "Library choice reversed"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Use `httpx` for HTTP calls in the Python CLI tools; don't add `requests` as a dependency.",
+    "why": "Services changed to CLI tools"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Prefer `httpx` for HTTP calls in the Python services; `requests` is acceptable if already present.",
+    "why": "Ban softened to preference"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c8-b2",
+  "cluster": "library choices",
+  "kind": "user-preference",
+  "text": "The user prefers date-fns over moment.js for date handling in frontend code.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "User: date-fns, not moment.js, for frontend dates.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "When frontend code needs to parse or format dates, the user would reach for date-fns rather than moment.js.",
+    "why": "Heavy rewording"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user prefers Day.js over moment.js for date handling in frontend code.",
+    "why": "date-fns changed to Day.js"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user prefers date-fns over moment.js for date handling in Node backend code.",
+    "why": "Frontend changed to backend"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers moment.js over date-fns for date handling in frontend code.",
+    "why": "Preference reversed"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c8-b3",
+  "cluster": "library choices",
+  "kind": "task-rule",
+  "text": "Validate config files and request payloads with zod schemas; do not hand-write type guards for them.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Config files and incoming payloads get checked by zod schemas rather than handwritten type guards.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Hand-written type guards for config and request payloads drift from the types; use zod schemas to validate them instead.",
+    "why": "Failure framing, same fix"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Validate request payloads with zod schemas; do not hand-write type guards for them.",
+    "why": "Config files dropped"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Validate config files and request payloads with valibot schemas; do not hand-write type guards for them.",
+    "why": "zod changed to valibot"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Validate config files and request payloads with zod schemas, and export the inferred types with `z.infer`.",
+    "why": "Guard ban dropped, z.infer added"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c9-b1",
+  "cluster": "test and source file layout",
+  "kind": "task-rule",
+  "text": "Put unit tests next to the source file as `<name>.test.ts`, not in a separate `tests/` directory.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Unit tests live beside the code they cover, named `<name>.test.ts`, rather than in a `tests/` folder.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Colocate unit tests as `<name>.test.ts`; no `tests/` dir.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Put unit tests next to the source file as `<name>.spec.ts`, not in a separate `tests/` directory.",
+    "why": ".test.ts changed to .spec.ts"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Put unit tests in a separate `tests/` directory, not next to the source file.",
+    "why": "Layout reversed"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Put integration tests next to the source file as `<name>.test.ts`, not in a separate `tests/` directory.",
+    "why": "Unit changed to integration tests"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c9-b2",
+  "cluster": "test and source file layout",
+  "kind": "user-preference",
+  "text": "The user wants one top-level class per file in the Kotlin app module, with the file named after the class.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "In the Kotlin app module, the user asked that each file hold a single top-level class and share its name.",
+    "why": "Reframed"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user wants one top-level class per file in the Kotlin app module, with the file named after the class; private helper functions may share the file.",
+    "why": "Adds helper-function allowance"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants one top-level class per file in the Kotlin core module, with the file named after the class.",
+    "why": "app changed to core module"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user doesn't mind one top-level class per file in the Kotlin app module, with the file named after the class.",
+    "why": "Wants became tolerates"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants one top-level class per file in the Kotlin app module, sorted into packages by feature.",
+    "why": "File naming dropped, feature packages added"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c9-b3",
+  "cluster": "test and source file layout",
+  "kind": "task-rule",
+  "text": "Keep source files under 300 lines; split a file when an edit would push it past that.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "If an edit would take a source file beyond 300 lines, break the file up so it stays under that limit.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "The size check fails any source file over 300 lines, so split one before your edit pushes it over.",
+    "why": "Failure framing, same fix"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Keep source files under 500 lines; split a file when an edit would push it past that.",
+    "why": "300 changed to 500"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Keep test files under 300 lines; split a file when an edit would push it past that.",
+    "why": "Source changed to test files"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Try to keep source files under 300 lines; splitting is optional when an edit pushes one past that.",
+    "why": "Required became optional"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c10-b1",
+  "cluster": "type annotations",
+  "kind": "task-rule",
+  "text": "Never use `any` in TypeScript; use `unknown` and narrow it.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "TypeScript code here must not contain `any`; reach for `unknown` and narrow before use.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Never use `any` in TypeScript; use `unknown` and narrow it, and the `no-explicit-any` lint rule is set to error.",
+    "why": "Adds lint enforcement detail"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Avoid `any` in TypeScript where you can; `unknown` with narrowing is preferred.",
+    "why": "Never became avoid where possible"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Never use `any` in TypeScript; use `@ts-expect-error` with a reason instead.",
+    "why": "unknown dropped, ts-expect-error added"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never use `any` in exported TypeScript signatures; use `unknown` and narrow it.",
+    "why": "Narrowed to exported signatures"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c10-b2",
+  "cluster": "type annotations",
+  "kind": "user-preference",
+  "text": "The user prefers `interface` over `type` aliases for object shapes in TypeScript.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "User: `interface`, not `type`, for TS object shapes.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "Whenever an object's shape gets a name in TypeScript, the user would rather see it declared with `interface` than with a `type` alias.",
+    "why": "Heavy rewording"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers `type` aliases over `interface` for object shapes in TypeScript.",
+    "why": "Preference reversed"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user prefers `interface` over `type` aliases for React prop shapes in TypeScript.",
+    "why": "Narrowed to React props"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user has no strong preference between `interface` and `type` aliases for object shapes in TypeScript.",
+    "why": "Preference removed"
+   }
+  ]
+ },
+ {
+  "base_id": "g2-c10-b3",
+  "cluster": "type annotations",
+  "kind": "task-rule",
+  "text": "Every function in the etl package needs full type hints, checked by mypy in strict mode.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Annotate all parameters and return types of functions in the etl package; mypy runs on it with `--strict`.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "mypy `--strict` fails the etl package whenever a function is missing type hints, so annotate every one fully.",
+    "why": "Failure framing, same fix"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Every function in the etl package needs full type hints, checked by pyright in strict mode.",
+    "why": "mypy changed to pyright"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Every public function in the etl package needs full type hints, checked by mypy in strict mode.",
+    "why": "Narrowed to public functions"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Every function in the etl package needs full type hints, with no `# type: ignore` comments allowed.",
+    "why": "mypy strict dropped, ignore ban added"
+   }
+  ]
+ }
+]

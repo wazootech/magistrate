@@ -1,0 +1,1142 @@
+[
+ {
+  "base_id": "g1-c1-b1",
+  "cluster": "commit messages",
+  "kind": "task-rule",
+  "text": "Commit subject lines must be in imperative mood and at most 72 characters, with no trailing period.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Write each commit subject in the imperative, keep it to 72 characters or fewer, and leave off the final period.",
+    "why": "Reworded, same three constraints"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Commit subjects that exceed 72 characters, end with a period, or aren't imperative get rejected in review; fix them before committing.",
+    "why": "States the failure instead of the rule"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Commit subject lines must be in imperative mood and at most 50 characters, with no trailing period.",
+    "why": "Limit 72 changed to 50"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Pull request titles must be in imperative mood and at most 72 characters, with no trailing period.",
+    "why": "Applies to PR titles, not commit subjects"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Commit subject lines should ideally be in imperative mood and at most 72 characters, with no trailing period, but this is not enforced.",
+    "why": "Must weakened to optional"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c1-b2",
+  "cluster": "commit messages",
+  "kind": "user-preference",
+  "text": "The user wants commit messages to reference the issue number in the footer as 'Refs #123', not in the subject line.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user mentioned that issue numbers belong in the commit footer, written 'Refs #123', and should stay out of the subject line.",
+    "why": "Framed as something the user said"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user wants commit messages to reference the issue number in the footer as 'Refs #123', not in the subject line, and to use 'Fixes #123' only when the commit closes the issue.",
+    "why": "Adds Fixes-only-when-closing detail"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants commit messages to reference the issue number in the subject line as '(#123)', not in the footer.",
+    "why": "Subject line instead of footer"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants commit messages to reference the issue number in the footer as 'Closes #123', not in the subject line.",
+    "why": "Refs changed to Closes, which auto-closes issues"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants every commit message to reference an issue number as 'Refs #123'.",
+    "why": "Drops footer placement, adds every-commit requirement"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c1-b3",
+  "cluster": "commit messages",
+  "kind": "task-rule",
+  "text": "Never add a Co-authored-by trailer for the assistant on commits pushed to third-party repositories.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "No assistant co-author trailers on commits to other people's repos.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "A pull request to an outside project was closed because its commits carried an assistant Co-authored-by trailer, so leave that trailer off commits for third-party repos.",
+    "why": "Frames rule through the failure it prevents"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never add a Co-authored-by trailer for the assistant on commits pushed to the user's own repositories.",
+    "why": "Own repos instead of third-party"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "There is no need to add a Co-authored-by trailer for the assistant on commits pushed to third-party repositories.",
+    "why": "Never changed to need not"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Always add a Co-authored-by trailer for the assistant on commits pushed to third-party repositories.",
+    "why": "Never flipped to always"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c2-b1",
+  "cluster": "branch naming and lifecycle",
+  "kind": "task-rule",
+  "text": "Name feature branches 'feat/<issue-number>-<short-slug>', all lowercase with hyphens.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Feature branches follow the pattern feat/<issue-number>-<short-slug>, lowercased, with words joined by hyphens.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Feature branch names: feat/<issue>-<slug>, lowercase, hyphenated.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Name feature branches 'feature/<issue-number>-<short-slug>', all lowercase with hyphens.",
+    "why": "Prefix feat changed to feature"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Name bugfix branches 'fix/<issue-number>-<short-slug>', all lowercase with hyphens.",
+    "why": "Bugfix branches instead of feature branches"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Name feature branches 'feat/<short-slug>', all lowercase with hyphens, and delete them once merged.",
+    "why": "Drops issue number, adds delete-after-merge"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c2-b2",
+  "cluster": "branch naming and lifecycle",
+  "kind": "user-preference",
+  "text": "The user prefers short-lived branches and wants any branch older than two weeks either merged or closed.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "According to the user, branches shouldn't linger: once one passes the two-week mark it ought to be merged or closed.",
+    "why": "Attributed and reframed"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user prefers short-lived branches and wants any branch older than two weeks either merged or closed, and listed in the weekly summary until it is.",
+    "why": "Adds weekly-summary listing"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user prefers short-lived branches and wants any branch older than two days either merged or closed.",
+    "why": "Two weeks changed to two days"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user prefers short-lived branches and suggests, without requiring it, that branches older than two weeks be merged or closed.",
+    "why": "Requirement weakened to suggestion"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user tolerates long-lived branches and does not want branches older than two weeks merged or closed just because of age.",
+    "why": "Contradicts the age-based cleanup"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c2-b3",
+  "cluster": "branch naming and lifecycle",
+  "kind": "task-rule",
+  "text": "Never commit directly to main; create a branch in a separate git worktree for every change.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "All edits go through a fresh git worktree on its own branch; the main branch never receives a direct commit.",
+    "why": "Heavy rewording"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Committing straight onto main is not allowed; if you find yourself on main, set up a branch in its own git worktree before changing anything.",
+    "why": "States the forbidden case and the fix"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never commit directly to release branches; create a branch in a separate git worktree for every change.",
+    "why": "Release branches instead of main"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Never commit directly to main; create a branch for every change and open a draft PR right away.",
+    "why": "Drops worktree, adds draft PR"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Avoid committing directly to main when practical; a branch in a separate git worktree is recommended for each change.",
+    "why": "Never weakened to avoid/recommended"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c3-b1",
+  "cluster": "rebase versus merge",
+  "kind": "task-rule",
+  "text": "Update a feature branch with 'git rebase origin/main' rather than merging main into it.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "To bring a feature branch up to date, rebase it onto origin/main instead of merging main in.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Sync feature branches by rebasing on origin/main, not merging.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Update a feature branch by merging origin/main into it rather than rebasing.",
+    "why": "Merge instead of rebase"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Update a release branch with 'git rebase origin/main' rather than merging main into it.",
+    "why": "Release branch instead of feature branch"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Update a feature branch with 'git rebase origin/develop' rather than merging develop into it.",
+    "why": "main changed to develop"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c3-b2",
+  "cluster": "rebase versus merge",
+  "kind": "user-preference",
+  "text": "The user wants PRs landed with squash merges, using the PR title as the commit subject.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "Squash merging is how the user likes pull requests landed, and the resulting commit takes the PR title as its subject.",
+    "why": "Reframed"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user wants PRs landed with squash merges, using the PR title as the commit subject and the PR body as the commit body.",
+    "why": "Adds PR body as commit body"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants PRs landed with merge commits, using the PR title as the commit subject.",
+    "why": "Merge commits instead of squash"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants dependency-bump PRs landed with squash merges, using the PR title as the commit subject.",
+    "why": "Only dependency-bump PRs"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants PRs landed with squash merges and the source branch deleted right after.",
+    "why": "Drops title-as-subject, adds branch deletion"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c3-b3",
+  "cluster": "rebase versus merge",
+  "kind": "task-rule",
+  "text": "Resolve rebase conflicts in package-lock.json by regenerating it with 'npm install', never by hand-editing.",
+  "variants": [
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Hand-editing package-lock.json during a rebase conflict leaves it corrupt; regenerate it with 'npm install' instead.",
+    "why": "States the failure of hand-editing"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "When a rebase stalls on package-lock.json, don't patch the conflict markers yourself; rerun npm install and let it rebuild the file.",
+    "why": "Heavy rewording"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Resolve rebase conflicts in package-lock.json by regenerating it with 'npm ci', never by hand-editing.",
+    "why": "npm install changed to npm ci"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Resolve rebase conflicts in package-lock.json preferably by regenerating it with 'npm install', though hand-editing small conflicts is acceptable.",
+    "why": "Never weakened to preferably"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Resolve cherry-pick conflicts in package-lock.json by regenerating it with 'npm install', never by hand-editing.",
+    "why": "Cherry-picks instead of rebases"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c4-b1",
+  "cluster": "PR descriptions",
+  "kind": "user-preference",
+  "text": "The user prefers PR descriptions under 150 words with no headings, just a short summary and a test note.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "PR bodies: under 150 words, no headings, summary plus test note.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Keep pull request descriptions below 150 words and skip headings; the user only wants a brief summary and a line on testing.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user prefers PR descriptions under 300 words with no headings, just a short summary and a test note.",
+    "why": "150 changed to 300 words"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers PR descriptions under 150 words with Summary and Testing headings.",
+    "why": "Headings required instead of forbidden"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user prefers PR descriptions under 150 words with no headings, plus a screenshot for any UI change.",
+    "why": "Drops test note, adds screenshot"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c4-b2",
+  "cluster": "PR descriptions",
+  "kind": "task-rule",
+  "text": "Every PR that changes an API schema must list its downstream consumers and the required merge order in the description.",
+  "variants": [
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Every PR that changes an API schema must list its downstream consumers and the required merge order in the description, and say what could not be tested against a live environment.",
+    "why": "Adds untested-observation note"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The team agreed that schema-changing PRs have to name their downstream consumers and spell out the merge order in the body.",
+    "why": "Reframed as team agreement"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Every PR that changes a database migration must list its downstream consumers and the required merge order in the description.",
+    "why": "Migrations instead of API schemas"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "A PR that changes an API schema may list its downstream consumers and the required merge order in the description.",
+    "why": "Must weakened to may"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Every PR that changes an API schema must list its downstream consumers and link the regenerated client diff in the description.",
+    "why": "Drops merge order, adds client diff link"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c4-b3",
+  "cluster": "PR descriptions",
+  "kind": "task-rule",
+  "text": "When using 'gh pr create --body', read the repo's PR template first and fill its sections yourself, since the flag skips the template.",
+  "variants": [
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "'gh pr create --body' bypasses .github/PULL_REQUEST_TEMPLATE.md, so PRs opened that way miss the required sections unless you copy and fill them in by hand.",
+    "why": "States the failure mode"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "With gh pr create --body, fill in the repo's PR template sections manually.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "When using 'gh pr create --fill', read the repo's PR template first and fill its sections yourself, since the flag skips the template.",
+    "why": "--body changed to --fill"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "When using 'gh issue create --body', read the repo's issue template first and fill its sections yourself, since the flag skips the template.",
+    "why": "Issues instead of PRs"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "When using 'gh pr create --body', there's no need to read the PR template, since the flag applies the template automatically.",
+    "why": "Claims the flag applies the template"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c5-b1",
+  "cluster": "CI checks and failures",
+  "kind": "task-rule",
+  "text": "Do not merge a PR until 'gh pr checks' shows every required check passing.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "A pull request may be merged only once all required checks show green in 'gh pr checks'.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Merging while a required check was pending or red has broken main before; confirm with gh pr checks that nothing required is failing or still running.",
+    "why": "Heavy rewording via failure"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Do not merge a PR until 'gh pr checks' shows every check passing, optional ones included.",
+    "why": "Extends to optional checks"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Try not to merge a PR until 'gh pr checks' shows every required check passing; an unrelated-looking failure can be merged over.",
+    "why": "Do not weakened to try not"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "It is fine to merge a PR while 'gh pr checks' still shows required checks pending.",
+    "why": "Allows merging with pending checks"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c5-b2",
+  "cluster": "CI checks and failures",
+  "kind": "task-rule",
+  "text": "Formatting failures in CI are real failures; don't dismiss them as line-ending noise, run 'deno fmt' and push the fix.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Treat CI fmt failures as real: run deno fmt and push.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Formatting failures in CI are real failures; don't dismiss them as line-ending noise, run 'deno fmt', push the fix, and add a .gitattributes rule if CRLF endings caused it.",
+    "why": "Adds .gitattributes step"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Formatting failures in CI are real failures; don't dismiss them as line-ending noise, run 'prettier --write' and push the fix.",
+    "why": "deno fmt changed to prettier"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Formatting failures in CI are usually line-ending noise and may be dismissed without running 'deno fmt'.",
+    "why": "Says dismiss instead of fix"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Lint failures in CI are real failures; don't dismiss them as line-ending noise, run 'deno lint' and push the fix.",
+    "why": "Lint instead of formatting"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c5-b3",
+  "cluster": "CI checks and failures",
+  "kind": "user-preference",
+  "text": "When a CI job flakes, the user wants it re-run once; if it fails again, investigate instead of re-running.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user has asked that a flaky CI job get exactly one retry, after which a second failure means digging into the cause.",
+    "why": "Reframed as user request"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Re-run a flaky CI job one time only; a repeat failure calls for investigation, not more retries.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "When a CI job flakes, the user wants it re-run up to three times; if it fails again, investigate instead of re-running.",
+    "why": "Once changed to three times"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "When a CI job flakes, the user wants it re-run once and the flake recorded in FLAKES.md.",
+    "why": "Drops investigate step, adds logging"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "When a CI job flakes, the user is fine with re-running it once; investigating after a second failure is optional.",
+    "why": "Investigation made optional"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c6-b1",
+  "cluster": "responding to code review",
+  "kind": "task-rule",
+  "text": "Reply to every review comment before re-requesting review, and resolve only the threads you actually fixed.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Before asking for another review, answer each review comment, and mark resolved only those threads whose issue you fixed.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Answer all review comments before re-requesting; resolve only fixed threads.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Reply to every review comment before re-requesting review, and resolve every thread once you've replied.",
+    "why": "Resolve all instead of only fixed"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Reply to every blocking review comment before re-requesting review, and resolve only the threads you actually fixed.",
+    "why": "Only blocking comments"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Reply to every review comment before re-requesting review, and cite the fixing commit SHA in each reply.",
+    "why": "Drops resolve rule, adds SHA citation"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c6-b2",
+  "cluster": "responding to code review",
+  "kind": "user-preference",
+  "text": "The user wants review reply drafts saved to a local file for approval rather than posted directly on the PR.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "Per the user, the assistant shouldn't post review replies itself; drafts go into a local file for the user to approve first.",
+    "why": "Reframed"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Posting review replies straight onto the PR without the user's sign-off is unwanted; write them to a local file for approval instead.",
+    "why": "States the unwanted behavior"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants issue comment drafts saved to a local file for approval rather than posted directly on the issue.",
+    "why": "Issue comments instead of review replies"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user would like review reply drafts saved to a local file when convenient, but posting directly on the PR is acceptable.",
+    "why": "Requirement weakened to preference"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants review reply drafts saved to a secret GitHub gist for approval rather than posted directly on the PR.",
+    "why": "Local file changed to gist"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c6-b3",
+  "cluster": "responding to code review",
+  "kind": "task-rule",
+  "text": "Run the code-review skill at medium effort on your own diff before opening a PR.",
+  "variants": [
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Run the code-review skill at medium effort on your own diff before opening a PR, and fix any high-confidence findings first.",
+    "why": "Adds fix-findings step"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Before you open a pull request, review your own diff using the code-review skill set to medium effort.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Run the code-review skill at high effort on your own diff before opening a PR.",
+    "why": "Medium changed to high"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Run the code-review skill at medium effort on a teammate's PR before approving it.",
+    "why": "Teammate PRs instead of own diff"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Running the code-review skill at medium effort on your own diff before opening a PR is optional.",
+    "why": "Required made optional"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c7-b1",
+  "cluster": "force pushing",
+  "kind": "task-rule",
+  "text": "Use 'git push --force-with-lease', never plain '--force', when updating a rebased branch.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "After a rebase, push with --force-with-lease; bare --force is off-limits.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "A bare git push --force once wiped a teammate's commits on a rebased branch; --force-with-lease would have refused, so use that instead.",
+    "why": "Heavy rewording via failure"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Use plain '--force', not '--force-with-lease', when updating a rebased branch.",
+    "why": "Flips which flag to use"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Prefer 'git push --force-with-lease' over plain '--force' when updating a rebased branch, though either is acceptable.",
+    "why": "Never weakened to prefer"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Use 'git push --force-with-lease', never plain '--force', when updating a shared release branch.",
+    "why": "Release branch instead of any rebased branch"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c7-b2",
+  "cluster": "force pushing",
+  "kind": "task-rule",
+  "text": "Ask the user before force-pushing any branch that another person has committed to.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Confirm with the user before force-pushing branches holding others' commits.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user requires being asked before a force-push to any branch someone else has also committed to.",
+    "why": "Reframed as user requirement"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Ask the user before force-pushing any branch, including ones only you have committed to.",
+    "why": "All branches instead of shared ones"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Force-push any branch that another person has committed to without asking the user.",
+    "why": "No confirmation needed"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Ask the user before force-pushing any branch with an open PR, and comment on the PR afterward.",
+    "why": "Drops other-author condition, adds PR comment"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c7-b3",
+  "cluster": "force pushing",
+  "kind": "user-preference",
+  "text": "The user prefers that the assistant amend and force-push its own unreviewed PR branches instead of stacking 'fix typo' commits.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Rather than piling small fixup commits onto its own PR that nobody has reviewed yet, the assistant should rewrite that branch's history and push over it, as the user likes.",
+    "why": "Heavy rewording"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user prefers that the assistant amend and force-push its own unreviewed PR branches instead of stacking 'fix typo' commits, and keep the commit message accurate after amending.",
+    "why": "Adds keep-message-accurate detail"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user prefers that the assistant amend and force-push any of its PR branches, reviewed or not, instead of stacking 'fix typo' commits.",
+    "why": "Extends to reviewed branches"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers that the assistant add new 'fix typo' commits to its own unreviewed PR branches instead of amending and force-pushing.",
+    "why": "Opposite preference"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user doesn't mind if the assistant amends and force-pushes its own unreviewed PR branches, though stacking 'fix typo' commits is also fine.",
+    "why": "Preference weakened to indifference"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c8-b1",
+  "cluster": "git hooks",
+  "kind": "task-rule",
+  "text": "Never bypass pre-commit hooks with '--no-verify'; fix whatever the hook reports.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "No --no-verify; fix hook failures.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Commits made with --no-verify skipped the hook and let broken code into main; when a hook fails, fix what it flags instead of skipping it.",
+    "why": "States the failure"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Avoid bypassing pre-commit hooks with '--no-verify' where possible; fix whatever the hook reports.",
+    "why": "Never weakened to avoid where possible"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never bypass pre-push hooks with '--no-verify'; fix whatever the hook reports.",
+    "why": "Pre-push instead of pre-commit"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Never bypass pre-commit hooks with '--no-verify'; report hook failures to the user.",
+    "why": "Drops fixing, adds reporting"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c8-b2",
+  "cluster": "git hooks",
+  "kind": "task-rule",
+  "text": "The pre-commit hook runs 'npm run lint' and 'npm test -- --changed'; it fails if Node is older than 20.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Node versions below 20 make the pre-commit hook fail; that hook runs npm run lint plus npm test -- --changed.",
+    "why": "Reordered and reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The pre-commit hook runs 'npm run lint' and 'npm test -- --changed'; it fails if Node is older than 20, so run 'nvm use' with the repo's .nvmrc first.",
+    "why": "Adds nvm use step"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The pre-commit hook runs 'npm run lint' and 'npm test -- --changed'; it fails if Node is older than 18.",
+    "why": "Node 20 changed to 18"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The pre-commit hook runs 'npm run lint' and 'npm run typecheck'; it fails if Node is older than 20.",
+    "why": "Swaps tests for typecheck"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The pre-push hook runs 'npm run lint' and 'npm test -- --changed'; it fails if Node is older than 20.",
+    "why": "Pre-push instead of pre-commit"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c8-b3",
+  "cluster": "git hooks",
+  "kind": "user-preference",
+  "text": "The user wants git hooks installed with lefthook, not husky, in every new JavaScript repo.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "For new JS repositories, the user has said to set up git hooks via lefthook rather than husky.",
+    "why": "Reframed"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "New JS repos: lefthook for hooks, not husky.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants git hooks installed with husky, not lefthook, in every new JavaScript repo.",
+    "why": "Swaps the tool choice"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants git hooks installed with lefthook, not husky, in every new Python repo.",
+    "why": "Python instead of JavaScript repos"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user leans toward lefthook over husky for git hooks in new JavaScript repos but is fine with either.",
+    "why": "Requirement weakened to lean"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c9-b1",
+  "cluster": "PR size and splitting",
+  "kind": "task-rule",
+  "text": "Keep pull requests under about 400 changed lines, or explain in the description why it can't be split.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Aim for PRs smaller than roughly 400 changed lines; if one has to be bigger, justify it in the description.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Keep pull requests under about 400 changed lines, or explain in the description why it can't be split; lockfiles and generated files don't count.",
+    "why": "Adds exclusions for generated files"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Keep pull requests under about 200 changed lines, or explain in the description why it can't be split.",
+    "why": "400 changed to 200"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Pull requests must stay under 400 changed lines; an explanation in the description does not excuse a larger one.",
+    "why": "Removes the justification escape"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Keep individual commits under about 400 changed lines, or explain in the message why it can't be split.",
+    "why": "Commits instead of PRs"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c9-b2",
+  "cluster": "PR size and splitting",
+  "kind": "user-preference",
+  "text": "The user prefers refactors and behavior changes in separate PRs, with the refactor merged first.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Pure restructuring should land on its own, ahead of anything that alters behavior; the user doesn't want the two mixed in one pull request.",
+    "why": "Heavy rewording"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Separate refactor and behavior PRs; refactor lands first.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers refactors and behavior changes in separate PRs, with the behavior change merged first.",
+    "why": "Reverses merge order"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user prefers refactors and behavior changes in separate commits, with the refactor committed first.",
+    "why": "Commits instead of PRs"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user prefers refactors and behavior changes in separate PRs, with the refactor PR labeled 'no-behavior-change'.",
+    "why": "Drops order, adds label"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c9-b3",
+  "cluster": "PR size and splitting",
+  "kind": "task-rule",
+  "text": "For stacked PRs, base each PR on the previous branch and rebase the stack with 'git rebase --update-refs' after any lower PR changes.",
+  "variants": [
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Stacked PRs drift out of sync when a lower branch changes and the upper ones aren't rebased; keep each PR based on the one below and run 'git rebase --update-refs' across the stack.",
+    "why": "States the failure first"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Stack PRs on each other's branches; after a lower one changes, run 'git rebase --update-refs'.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "For stacked PRs, base each PR on the previous branch and rebase the stack with 'git rebase --onto' after any lower PR changes.",
+    "why": "--update-refs changed to --onto"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "For stacked PRs, you may base each PR on the previous branch and rebase the stack with 'git rebase --update-refs' after any lower PR changes.",
+    "why": "Instruction weakened to may"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "For stacked PRs, base every PR on main rather than the previous branch, and rebase with 'git rebase --update-refs' after any lower PR changes.",
+    "why": "Base on main instead of previous branch"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c10-b1",
+  "cluster": "releases and changelogs",
+  "kind": "task-rule",
+  "text": "Bump the version in package.json in its own PR; merging it to main triggers publish.yml, so double-check the number first.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Version bumps to package.json get a dedicated PR. Because landing that on main runs publish.yml, verify the version number before merging.",
+    "why": "Reworded"
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Bump the version in package.json in its own PR; merging it to main triggers publish.yml, so double-check the number first and confirm npm has it afterward.",
+    "why": "Adds post-merge npm check"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Bump the version in package.json in its own PR; merging it to main triggers release.yml, so double-check the number first.",
+    "why": "publish.yml changed to release.yml"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Bump the version in Cargo.toml in its own PR; merging it to main triggers publish.yml, so double-check the number first.",
+    "why": "Cargo.toml instead of package.json"
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Bump the version in package.json in its own PR; merging it to main triggers publish.yml, so tag the commit v<version> afterward.",
+    "why": "Drops double-check, adds tagging"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c10-b2",
+  "cluster": "releases and changelogs",
+  "kind": "user-preference",
+  "text": "The user wants CHANGELOG.md entries written in plain user-facing language, grouped under Added, Changed and Fixed.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user has asked for changelog entries in plain language aimed at users, sorted into Added, Changed, and Fixed sections.",
+    "why": "Reframed"
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "CHANGELOG.md: plain user-facing wording, Added/Changed/Fixed groups.",
+    "why": "Compressed"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants CHANGELOG.md entries written in plain user-facing language, grouped under Features and Bug Fixes.",
+    "why": "Section names changed"
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants CHANGELOG.md entries copied verbatim from commit subjects, grouped under Added, Changed and Fixed.",
+    "why": "Raw commit subjects instead of plain language"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants GitHub release notes written in plain user-facing language, grouped under Added, Changed and Fixed.",
+    "why": "Release notes instead of CHANGELOG.md"
+   }
+  ]
+ },
+ {
+  "base_id": "g1-c10-b3",
+  "cluster": "releases and changelogs",
+  "kind": "task-rule",
+  "text": "Never delete or move a pushed release tag; publish a new patch version instead.",
+  "variants": [
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Moving or deleting an already pushed release tag breaks anyone who pinned it; ship a fresh patch version rather than retagging.",
+    "why": "States the failure"
+   },
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Once a release tag is on the remote, leave it alone, with no deleting or retargeting, and cut a new patch release to fix things.",
+    "why": "Heavy rewording"
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Avoid deleting or moving a pushed release tag when possible; publishing a new patch version is usually better.",
+    "why": "Never weakened to avoid"
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never delete or move a pushed prerelease tag; publish a new patch version instead.",
+    "why": "Prerelease tags only"
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Never delete or move a pushed release tag; publish a new minor version instead.",
+    "why": "Patch changed to minor"
+   }
+  ]
+ }
+]

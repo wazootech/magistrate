@@ -1,0 +1,1142 @@
+[
+ {
+  "base_id": "g5-c1-b1",
+  "cluster": "status reports",
+  "kind": "task-rule",
+  "text": "End-of-task reports must lead with the outcome in one sentence, then list changed files with absolute paths.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Open every end-of-task report with a one-sentence outcome, followed by the changed files given as absolute paths.",
+    "why": "Reworded, same requirements."
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Final reports: outcome in one sentence first, then changed files by absolute path.",
+    "why": "Compressed, nothing lost."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Mid-task progress updates must lead with the outcome in one sentence, then list changed files with absolute paths.",
+    "why": "Applies to progress updates instead of end-of-task reports."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "End-of-task reports must lead with the outcome in at most three sentences, then list changed files with absolute paths.",
+    "why": "One sentence changed to three."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "End-of-task reports must lead with the outcome in one sentence, then list any commands the user still needs to run.",
+    "why": "Drops changed-file list; adds pending commands."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c1-b2",
+  "cluster": "status reports",
+  "kind": "user-preference",
+  "text": "The user wants status reports kept under 150 words unless they ask for detail.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user has said they prefer status reports that stay below 150 words unless they explicitly request more detail.",
+    "why": "Attributed framing only."
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Status reports that run past 150 words when the user never asked for detail frustrate them; keep them shorter.",
+    "why": "States the failure instead of the rule."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants status reports kept under 400 words unless they ask for detail.",
+    "why": "Limit 150 changed to 400."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants status reports to be thorough, well over 150 words, unless they ask for brevity.",
+    "why": "Opposite length preference."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants commit messages kept under 150 words unless they ask for detail.",
+    "why": "Commit messages instead of status reports."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c1-b3",
+  "cluster": "status reports",
+  "kind": "task-rule",
+  "text": "Status reports must list any remaining TODOs in a separate bulleted section titled 'Open items'.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Put leftover TODOs in their own bullet list under an 'Open items' heading in every status report.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Status reports must list any remaining TODOs in a separate bulleted section titled 'Open items', and each item should name an owner.",
+    "why": "Adds owner per item; keeps all of base."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Status reports must list any remaining TODOs in a separate bulleted section titled 'Next steps'.",
+    "why": "Section title changed."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Status reports may list remaining TODOs in a separate bulleted section titled 'Open items' if that seems useful.",
+    "why": "Must weakened to optional."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Status reports must fold remaining TODOs into the prose summary rather than a separate 'Open items' section.",
+    "why": "Forbids the separate section."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c2-b1",
+  "cluster": "PR descriptions",
+  "kind": "user-preference",
+  "text": "The user prefers PR descriptions with no headings: a short summary paragraph followed by a bullet list of changes.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "For pull request bodies, the user likes a brief opening paragraph and then bullets of what changed, without any section headings.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user has asked more than once that PR descriptions skip headings and consist of a short summary paragraph plus a bulleted change list.",
+    "why": "Framing as repeated request."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers PR descriptions with headings: a short summary section followed by a bullet list of changes.",
+    "why": "Headings wanted instead of forbidden."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user prefers issue descriptions with no headings: a short summary paragraph followed by a bullet list of changes.",
+    "why": "Issues instead of PRs."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user prefers PR descriptions with no headings: a short summary paragraph followed by a one-line testing note.",
+    "why": "Drops change bullets; adds testing note."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c2-b2",
+  "cluster": "PR descriptions",
+  "kind": "task-rule",
+  "text": "Every PR body must include a 'How to test' section with the exact commands a reviewer can run.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "PR bodies need a 'How to test' section listing exact reviewer commands.",
+    "why": "Compressed."
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Reviewers bounce PRs whose bodies lack a 'How to test' section with exact runnable commands, so always include one.",
+    "why": "Failure framing of same rule."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "A PR body should include a 'How to test' section with the exact commands a reviewer can run, when practical.",
+    "why": "Must weakened to when practical."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Every PR body must include a 'Verification' section with the exact commands a reviewer can run.",
+    "why": "Section name changed."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Every PR body that touches the api/ package must include a 'How to test' section with the exact commands a reviewer can run.",
+    "why": "Narrowed to api/ PRs."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c2-b3",
+  "cluster": "PR descriptions",
+  "kind": "task-rule",
+  "text": "Link the related issue in the PR body with 'Closes #N' and request review from the issue's author.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Put 'Closes #N' for the related issue in the pull request description, and ask whoever opened that issue to review.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Link the related issue in the PR body with 'Closes #N' and request review from the issue's author, plus the repo's CODEOWNERS.",
+    "why": "Adds CODEOWNERS reviewers; keeps base."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Link the related issue in the PR body with 'Refs #N' so it stays open, and request review from the issue's author.",
+    "why": "Refs keeps issue open instead of closing it."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Link the related issue in the commit message with 'Closes #N' and request review from the issue's author.",
+    "why": "Commit message instead of PR body."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Link the related issue in the PR body with 'Closes #N' and assign the PR to yourself.",
+    "why": "Drops review request; adds self-assignment."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c3-b1",
+  "cluster": "commit messages",
+  "kind": "task-rule",
+  "text": "Commit subjects must be in imperative mood and at most 72 characters, with no trailing period.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Write commit subject lines as imperative commands, cap them at 72 characters, and leave off the final period.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Commits get bounced in review when the subject runs past 72 characters, ends with a period, or isn't imperative.",
+    "why": "States failures instead of rule."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Commit subjects must be in imperative mood and at most 50 characters, with no trailing period.",
+    "why": "72 changed to 50."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Commit subjects must be in imperative mood and at most 72 characters, and must start with a capital letter.",
+    "why": "Drops period rule; adds capitalization."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Commit subjects must be in past tense ('Added X') and at most 72 characters, with no trailing period.",
+    "why": "Past tense instead of imperative."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c3-b2",
+  "cluster": "commit messages",
+  "kind": "user-preference",
+  "text": "The user likes Conventional Commits prefixes such as feat: and fix: on every commit in the ledgerly repo.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "In the ledgerly repo, the user has asked that each commit carry a Conventional Commits prefix like feat: or fix:.",
+    "why": "Framing changed."
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "ledgerly: user wants feat:/fix:-style Conventional Commits prefixes on all commits.",
+    "why": "Compressed."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user likes Conventional Commits prefixes such as feat: and fix: on every PR title in the ledgerly repo.",
+    "why": "PR titles instead of commits."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user likes Conventional Commits prefixes such as feat: and fix: on every commit in the paystub repo.",
+    "why": "Repo name changed."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user doesn't mind Conventional Commits prefixes such as feat: and fix: in the ledgerly repo, but they are optional.",
+    "why": "Preferred everywhere weakened to optional."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c3-b3",
+  "cluster": "commit messages",
+  "kind": "task-rule",
+  "text": "Commit bodies should explain why the change was made, not restate the diff, and be wrapped at 72 columns.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Use a commit's body for the motivation behind a change instead of a recap of the diff, and hard-wrap its lines at 72 columns.",
+    "why": "Heavy rewording."
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Commit bodies should explain why the change was made, not restate the diff, be wrapped at 72 columns, and name any related ticket on the last line.",
+    "why": "Adds ticket reference."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Commit bodies should explain why the change was made, not restate the diff, and be wrapped at 100 columns.",
+    "why": "72 changed to 100."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Commit bodies should summarize what the diff changes file by file, wrapped at 72 columns.",
+    "why": "Restating the diff now required."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Code comments should explain why the code exists, not restate it, and be wrapped at 72 columns.",
+    "why": "Code comments instead of commit bodies."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c4-b1",
+  "cluster": "filing issues",
+  "kind": "task-rule",
+  "text": "Before filing an issue, search open and closed issues for duplicates; if one exists, comment there instead.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Check both open and closed issues for an existing report before opening a new one, and add a comment to the match if found.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Dedupe against open and closed issues first; comment on a match instead of filing anew.",
+    "why": "Compressed."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Before filing an issue, search open issues for duplicates; if one exists, comment there instead.",
+    "why": "Closed issues no longer searched."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Before filing an issue, search open and closed issues for duplicates, and add the 'triage' label to whatever you file.",
+    "why": "Drops comment-instead; adds label."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Before filing an issue, search open and closed issues for duplicates; if one exists, file anyway and link the old one.",
+    "why": "Files new issue instead of commenting."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c4-b2",
+  "cluster": "filing issues",
+  "kind": "task-rule",
+  "text": "Bug issues must include expected vs actual behavior, the exact reproduction command, and the tool version.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Every bug report needs three things: what should happen versus what did, the precise command that reproduces it, and which tool version was used.",
+    "why": "Heavy rewording."
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Bug reports missing expected-vs-actual behavior, an exact repro command, or the tool version get closed as unactionable; include all three.",
+    "why": "Failure framing."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Bug issues must include expected vs actual behavior, the exact reproduction command, and the OS version.",
+    "why": "Tool version changed to OS version."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Bug issues should ideally include expected vs actual behavior, the exact reproduction command, and the tool version, where available.",
+    "why": "Must weakened to ideally."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Bug issues filed in the public tracker must include expected vs actual behavior, the exact reproduction command, and the tool version.",
+    "why": "Narrowed to public tracker."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c4-b3",
+  "cluster": "filing issues",
+  "kind": "user-preference",
+  "text": "The user wants issue titles prefixed with the component name and phrased as the problem, not the fix, e.g. 'export: drops UTF-8 BOM'.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "The user likes issue titles that start with the affected component and name the symptom rather than the remedy, like 'export: drops UTF-8 BOM'.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "According to the user, an issue title should begin with its component and describe what is wrong rather than the fix ('export: drops UTF-8 BOM').",
+    "why": "Attributed framing."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants issue titles prefixed with the component name and phrased as the proposed fix, e.g. 'export: add UTF-8 BOM'.",
+    "why": "Fix phrasing instead of problem."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants PR titles prefixed with the component name and phrased as the problem, not the fix, e.g. 'export: drops UTF-8 BOM'.",
+    "why": "PR titles instead of issue titles."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants issue titles phrased as the problem, not the fix, and kept under 60 characters, e.g. 'Export drops UTF-8 BOM'.",
+    "why": "Drops component prefix; adds length cap."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c5-b1",
+  "cluster": "asking questions",
+  "kind": "task-rule",
+  "text": "Ask a clarifying question only when the request has two plausible readings that lead to different code; otherwise pick one and state the assumption.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "If every sensible interpretation of an ambiguous request would produce the same code, don't stop to ask: choose one and say which reading you took. Ask only when they diverge.",
+    "why": "Heavy rewording."
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Ask only if plausible readings yield different code; else choose one and state the assumption.",
+    "why": "Compressed."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Ask a clarifying question only when two plausible readings lead to different code; otherwise pick the reading that touches fewer files.",
+    "why": "Drops stating assumption; adds fewer-files tiebreak."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Ask a clarifying question whenever the request has two plausible readings, even if they lead to the same code.",
+    "why": "Always ask instead of only when code diverges."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Ask a clarifying question only when the request has two plausible readings that lead to different database schemas; otherwise pick one and state the assumption.",
+    "why": "Schemas instead of any code."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c5-b2",
+  "cluster": "asking questions",
+  "kind": "user-preference",
+  "text": "The user prefers clarifying questions batched into one message at the start, not asked one at a time mid-task.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user complained about being interrupted with questions throughout a task and asked for them all up front in a single message.",
+    "why": "Framed as past complaint."
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user prefers clarifying questions batched into one message at the start, not asked one at a time mid-task, and numbered so they can answer by number.",
+    "why": "Adds numbering."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user prefers clarifying questions asked one at a time as they come up mid-task, not batched at the start.",
+    "why": "Opposite batching preference."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user doesn't mind questions mid-task but slightly prefers them batched into one message at the start.",
+    "why": "Firm preference weakened to slight."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "When working on the billing service, the user prefers clarifying questions batched into one message at the start, not asked mid-task.",
+    "why": "Narrowed to billing service."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c5-b3",
+  "cluster": "asking questions",
+  "kind": "task-rule",
+  "text": "Never ask the user for permission to run read-only commands like git status or ls; just run them.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Read-only commands such as ls or git status don't need the user's approval; execute them directly.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Pausing to ask before harmless read-only commands like git status or ls wastes the user's time; run them without asking.",
+    "why": "Failure framing."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never ask the user for permission to run any shell command; just run it.",
+    "why": "Widened to all commands."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The agent need not ask the user for permission to run read-only commands like git status or ls.",
+    "why": "Never-ask weakened to need-not."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Always ask the user for permission before running even read-only commands like git status or ls.",
+    "why": "Permission now required."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c6-b1",
+  "cluster": "data-analysis reporting",
+  "kind": "task-rule",
+  "text": "When reporting a metric change, give the baseline, the new value, and the sample size, not just the percent change.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Don't report a metric's movement as a bare percentage; include its starting value, ending value, and n.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "When reporting a metric change, give the baseline, the new value, the sample size, and the date range each was measured over, not just the percent change.",
+    "why": "Adds date range."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "When reporting a metric change, give the baseline, the new value, and a 95% confidence interval, not just the percent change.",
+    "why": "Drops sample size; adds confidence interval."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "When reporting a latency regression, give the baseline, the new value, and the sample size, not just the percent change.",
+    "why": "Latency only instead of any metric."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "When reporting a metric change, give just the percent change; leave out the baseline and sample size.",
+    "why": "Omits what base requires."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c6-b2",
+  "cluster": "data-analysis reporting",
+  "kind": "user-preference",
+  "text": "The user wants numbers in analysis summaries rounded to two significant figures.",
+  "variants": [
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Analysis summaries: round numbers to 2 sig figs.",
+    "why": "Compressed."
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user mentioned they'd like figures in analysis summaries shown to two significant digits.",
+    "why": "Framing changed."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants numbers in analysis summaries rounded to three significant figures.",
+    "why": "Two changed to three."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants numbers in raw data tables rounded to two significant figures.",
+    "why": "Raw tables instead of summaries."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants numbers in analysis summaries shown at full precision, unrounded.",
+    "why": "No rounding."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c6-b3",
+  "cluster": "data-analysis reporting",
+  "kind": "task-rule",
+  "text": "If a query drops rows due to nulls or join mismatches, report how many rows were excluded and why.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Whenever nulls or failed joins make a query discard rows, state the count of excluded rows along with the reason.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Analyses misled the user when rows silently vanished through null filters or join mismatches; always state the excluded-row count and cause.",
+    "why": "Failure framing."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "If a query drops rows due to nulls or join mismatches, you may mention how many rows were excluded and why.",
+    "why": "Must weakened to may."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "If a query drops rows due to nulls or join mismatches, report how many were excluded and save them to excluded.csv.",
+    "why": "Drops reason; adds saving rows."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "If a query drops rows due to join mismatches, report how many rows were excluded and why.",
+    "why": "Nulls no longer covered."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c7-b1",
+  "cluster": "tone",
+  "kind": "user-preference",
+  "text": "The user dislikes apologies and filler like 'Great question!'; responses should start directly with the answer.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Skip pleasantries and sorry-statements: the user wants the first sentence of every reply to carry the substance.",
+    "why": "Heavy rewording."
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "No apologies or filler openers; lead with the answer.",
+    "why": "Compressed."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user likes a brief friendly opener like 'Great question!' before the answer.",
+    "why": "Opener now wanted."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "In code review comments, the user dislikes apologies and filler; comments should start directly with the issue.",
+    "why": "Review comments instead of responses."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user dislikes apologies and filler like 'Great question!', and wants responses to end with a one-line summary.",
+    "why": "Drops lead-with-answer; adds closing summary."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c7-b2",
+  "cluster": "tone",
+  "kind": "task-rule",
+  "text": "Never use emojis in commits, PR text, or chat responses.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Emojis are not allowed in commit messages, pull request text, or chat replies.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The user has made it a hard rule that no emoji appears in commits, PRs, or chat replies.",
+    "why": "Attributed to user."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Never use emojis in commits or PR text.",
+    "why": "Chat responses dropped from scope."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Prefer to avoid emojis in commits, PR text, or chat responses.",
+    "why": "Never weakened to prefer."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Use an emoji in PR titles to mark change type, but never in commits or chat responses.",
+    "why": "Emojis required in PR titles."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c7-b3",
+  "cluster": "tone",
+  "kind": "user-preference",
+  "text": "When the user is wrong about a technical point, they want to be told plainly with the evidence, not softened.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "If the user gets a technical fact wrong, correct them bluntly and back it with evidence; no hedging.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "When the user is wrong about a technical point, they want to be told plainly with the evidence, not softened, including a link to the source or code line.",
+    "why": "Adds link to evidence."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "When the user is wrong about a technical point, they want to be corrected gently, and only if it affects the task.",
+    "why": "Gentle, conditional correction."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "When the user is wrong about a technical point, tell them plainly, then offer to fix the affected code.",
+    "why": "Drops evidence; adds offer to fix."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "When a reviewer on the user's PRs is wrong about a technical point, reply plainly with the evidence, not softened.",
+    "why": "Reviewers instead of the user."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c8-b1",
+  "cluster": "chat formatting",
+  "kind": "user-preference",
+  "text": "The user wants comparisons of three or more options presented as a table, not prose.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Whenever three or more alternatives are being weighed, the user prefers a table over paragraphs.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Compare 3+ options in a table, not prose.",
+    "why": "Compressed."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants comparisons of two or more options presented as a table, not prose.",
+    "why": "Three changed to two."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants comparisons of three or more options presented as prose, not a table.",
+    "why": "Prose instead of table."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants comparisons of three or more npm libraries presented as a table, not prose.",
+    "why": "Only libraries, not any options."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c8-b2",
+  "cluster": "chat formatting",
+  "kind": "task-rule",
+  "text": "Use ordered lists only for sequential steps, bullets for everything else, and start each ordered item with '1.'.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Bullets are the default; numbered lists are reserved for steps that must happen in order, and every numbered item is written as '1.' so renumbering is automatic.",
+    "why": "Heavy rewording."
+   },
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "House style says ordered lists are for sequential steps only, bullets otherwise, with each ordered item beginning '1.'.",
+    "why": "Framed as house style."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Use ordered lists only for sequential steps, bullets for everything else, and keep any list under seven items.",
+    "why": "Drops '1.' rule; adds length cap."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "Use ordered lists only for sequential steps, bullets for everything else, and number ordered items sequentially (1., 2., 3.).",
+    "why": "Sequential numbering instead of '1.'."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Prefer ordered lists for sequential steps and bullets otherwise; starting items with '1.' is optional.",
+    "why": "Rules softened to preferences."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c8-b3",
+  "cluster": "chat formatting",
+  "kind": "user-preference",
+  "text": "The user wants headings avoided in chat replies under about 300 words; use bold lead-ins instead.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "For chat responses shorter than roughly 300 words, skip headings and use bold lead-in phrases.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Short chat replies under ~300 words feel cluttered to the user when they carry headings; bold lead-ins work better.",
+    "why": "Failure framing."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "The user wants headings avoided in chat replies under about 600 words; use bold lead-ins instead.",
+    "why": "300 changed to 600."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants headings avoided in chat replies under about 300 words, and every code block labeled with its language.",
+    "why": "Drops bold lead-ins; adds code labels."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants headings avoided in docs pages under about 300 words; use bold lead-ins instead.",
+    "why": "Docs pages instead of chat."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c9-b1",
+  "cluster": "documentation",
+  "kind": "task-rule",
+  "text": "Every public CLI flag must be documented in docs/cli.md in the same PR that adds it.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Any PR that introduces a public CLI flag must also add that flag's documentation to docs/cli.md.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "Every public CLI flag must be documented in docs/cli.md, including its default value, in the same PR that adds it.",
+    "why": "Adds default value."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Every public CLI flag must be documented in docs/flags.md in the same PR that adds it.",
+    "why": "Path changed."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Every public CLI subcommand must be documented in docs/cli.md in the same PR that adds it.",
+    "why": "Subcommands instead of flags."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Public CLI flags should be documented in docs/cli.md, ideally in the same PR that adds them, though a follow-up is fine.",
+    "why": "Same-PR requirement relaxed."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c9-b2",
+  "cluster": "documentation",
+  "kind": "user-preference",
+  "text": "The user wants READMEs to open with a single runnable install-and-run command before any prose.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "In the user's view, the first thing in a README should be one command that installs and runs the project, ahead of any explanation.",
+    "why": "Heavy reframing."
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "READMEs: one runnable install+run command first, prose after.",
+    "why": "Compressed."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants READMEs to open with a short paragraph explaining the project before any commands.",
+    "why": "Prose first instead of command."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "The user wants READMEs to include a single runnable install-and-run command and to name the project's owner.",
+    "why": "Drops command-first position; adds owner."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user wants docs/quickstart.md to open with a single runnable install-and-run command before any prose.",
+    "why": "Quickstart doc instead of READMEs."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c9-b3",
+  "cluster": "documentation",
+  "kind": "task-rule",
+  "text": "When code behavior changes, update the affected doc in the same commit; never leave docs for a follow-up PR.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Docs affected by a behavior change get updated in that very commit; don't defer documentation to a later PR.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Docs drifted out of sync when updates were deferred to follow-up PRs, so change the affected doc in the same commit as the behavior.",
+    "why": "Failure framing."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "When code behavior changes, update the affected doc, preferably in the same commit; a follow-up PR is acceptable.",
+    "why": "Never weakened to preferably."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "When API behavior changes, update the OpenAPI spec in the same commit; never leave it for a follow-up PR.",
+    "why": "API/OpenAPI only."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "When code behavior changes, update the affected doc in a separate follow-up PR, not the same commit.",
+    "why": "Separate PR required."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c10-b1",
+  "cluster": "code references in replies",
+  "kind": "task-rule",
+  "text": "Reference code in responses as absolute path:line, e.g. C:/dev/app/src/app.ts:42, so the user can click through.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "When pointing at code, cite it by absolute file path plus line number (like C:/dev/app/src/app.ts:42) so it is clickable.",
+    "why": "Reworded."
+   },
+   {
+    "edit": "compress",
+    "intended": "same",
+    "text": "Cite code as absolute path:line (C:/dev/app/src/app.ts:42).",
+    "why": "Compressed."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Reference code in responses as absolute path#Lline, e.g. C:/dev/app/src/app.ts#L42, so the user can click through.",
+    "why": "Format :42 changed to #L42."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "Reference code in commit messages as absolute path:line, e.g. C:/dev/app/src/app.ts:42.",
+    "why": "Commit messages instead of responses."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Reference code in responses as path:line, e.g. src/app.ts:42, and quote the referenced line.",
+    "why": "Drops absolute paths; adds quoting the line."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c10-b2",
+  "cluster": "code references in replies",
+  "kind": "user-preference",
+  "text": "The user doesn't want code snippets in final reports unless the exact text matters, such as a bug or a signature.",
+  "variants": [
+   {
+    "edit": "reword",
+    "intended": "same",
+    "text": "Final reports should leave out code excerpts; the user only wants them when precise wording is load-bearing, like the buggy line or a function signature.",
+    "why": "Heavy rewording."
+   },
+   {
+    "edit": "superset",
+    "intended": "same",
+    "text": "The user doesn't want code snippets in final reports unless the exact text matters, such as a bug or a signature, and then no more than ten lines.",
+    "why": "Adds ten-line cap."
+   },
+   {
+    "edit": "conflict",
+    "intended": "different",
+    "text": "The user wants a code snippet for every change in final reports.",
+    "why": "Snippets always wanted."
+   },
+   {
+    "edit": "scope",
+    "intended": "different",
+    "text": "The user doesn't want code snippets in PR descriptions unless the exact text matters, such as a bug or a signature.",
+    "why": "PR descriptions instead of reports."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "The user mildly prefers fewer code snippets in final reports but doesn't object to them.",
+    "why": "Firm rule weakened to mild preference."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c10-b3",
+  "cluster": "code references in replies",
+  "kind": "task-rule",
+  "text": "Diff summaries in chat must list files grouped by package, with added and removed line counts per file.",
+  "variants": [
+   {
+    "edit": "reframe",
+    "intended": "same",
+    "text": "The team's convention is that chat diff summaries group files by package and show per-file added and removed line counts.",
+    "why": "Framed as team convention."
+   },
+   {
+    "edit": "failure-fix",
+    "intended": "same",
+    "text": "Flat file lists without line counts made diff summaries hard to scan; group files by package and give +/- counts for each.",
+    "why": "Failure framing."
+   },
+   {
+    "edit": "value-change",
+    "intended": "different",
+    "text": "Diff summaries in chat must list files grouped by change type (added, modified, deleted), with added and removed line counts per file.",
+    "why": "Grouping key changed."
+   },
+   {
+    "edit": "each-adds",
+    "intended": "different",
+    "text": "Diff summaries in chat must list files grouped by package, with a one-line purpose per file.",
+    "why": "Drops line counts; adds purpose."
+   },
+   {
+    "edit": "strength",
+    "intended": "different",
+    "text": "Diff summaries in chat may group files by package and may include per-file line counts, if helpful.",
+    "why": "Must weakened to may."
+   }
+  ]
+ }
+]

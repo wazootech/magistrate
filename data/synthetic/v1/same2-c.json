@@ -1,0 +1,1202 @@
+[
+ {
+  "base_id": "g5-c1-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "When work wraps up, the closing summary opens with a single sentence saying what happened, followed by every modified file named by its full path.",
+    "why": "Same order, one-sentence outcome, full paths."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that a final task report starts with a one-sentence outcome and then lists the changed files as absolute paths.",
+    "why": "Attribution changed; same rule."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "End-of-task reports that bury the outcome or give changed files as relative paths miss the mark; open with a one-sentence outcome, then list changed files by absolute path.",
+    "why": "Failure stated plus the same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c1-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Unless more depth is requested, the user expects each status update to stay shorter than 150 words.",
+    "why": "Same limit, same exception."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Status reports should be brief for this user. Stay under 150 words, and go longer only when they ask for detail.",
+    "why": "Same limit and exception, two sentences."
+   },
+   {
+    "edit": "superset",
+    "text": "The user wants status reports kept under 150 words unless they ask for detail, because they read them between other tasks.",
+    "why": "Adds a reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c1-b3",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Every status update needs its own 'Open items' heading over a bullet list of whatever work is still left.",
+    "why": "Same section, title, bullets, content."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that status reports always carry remaining TODOs as bullets in a dedicated section headed 'Open items'.",
+    "why": "Attribution changed; same requirement."
+   },
+   {
+    "edit": "compress",
+    "text": "Status reports: remaining TODOs go in a separate bulleted 'Open items' section.",
+    "why": "All elements kept."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c2-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "PR descriptions (user preference): no headings; brief summary paragraph, then bulleted changes.",
+    "why": "All elements kept."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "PR descriptions with headings go against the user's preference; write a short summary paragraph followed by a bullet list of changes instead.",
+    "why": "Same preference and shape."
+   },
+   {
+    "edit": "superset",
+    "text": "The user prefers PR descriptions with no headings: a short summary paragraph followed by a bullet list of changes, since they skim bodies quickly.",
+    "why": "Adds a reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c2-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "No pull request description is complete without a 'How to test' part spelling out the precise commands reviewers can execute.",
+    "why": "Same section, exact commands, every PR."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past reviews settled it: each PR body has to contain a 'How to test' section with exact commands reviewers can run.",
+    "why": "Attribution changed; strength kept."
+   },
+   {
+    "edit": "superset",
+    "text": "Every PR body must include a 'How to test' section with the exact commands a reviewer can run, in fenced code blocks so they copy cleanly.",
+    "why": "Adds formatting detail for same section."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c2-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "PR body: 'Closes #N' for the related issue; request the issue author's review.",
+    "why": "Both actions kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Reference the related issue in the PR body using 'Closes #N'. Then ask the person who filed that issue to review the PR.",
+    "why": "Both actions, split into two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A PR that never writes 'Closes #N' for its related issue, or leaves the issue's author off the reviewers, misses the rule; do both.",
+    "why": "Same two actions stated via failure."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c3-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "A commit's first line reads like an order ('Add cache', not 'Added cache'), fits within 72 characters, and doesn't end in a full stop.",
+    "why": "Imperative, 72 max, no period kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always write commit subjects in imperative mood, at 72 characters or fewer, without a trailing period.",
+    "why": "Framing only; same three constraints."
+   },
+   {
+    "edit": "superset",
+    "text": "Commit subjects must be in imperative mood and at most 72 characters, with no trailing period, so they show untruncated in `git log --oneline`.",
+    "why": "Adds a reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c3-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Each commit made to ledgerly should open with a Conventional Commits type tag (feat:, fix: and the like), as the user prefers.",
+    "why": "Same repo, every commit, same prefixes."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The ledgerly repo has a commit-style preference. The user likes every commit there to start with a Conventional Commits prefix, for example feat: or fix:.",
+    "why": "Same content, two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Unprefixed commits in ledgerly go against the user's preference; give every commit there a Conventional Commits prefix such as feat: or fix:.",
+    "why": "Same scope and preference."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c3-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Commit bodies: the why, not a diff recap; wrap at 72 columns.",
+    "why": "All three elements kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions settled that a commit body should give the reason for a change rather than restate the diff, with lines wrapped at 72 columns.",
+    "why": "Attribution only; same rule."
+   },
+   {
+    "edit": "split-merge",
+    "text": "A commit body should explain why the change was made instead of repeating what the diff shows. Wrap its lines at 72 columns.",
+    "why": "Same content in two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c4-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Look through the tracker, closed tickets included, for an existing report first; when a match turns up, add your remarks there rather than opening a fresh one.",
+    "why": "Same search scope and fallback."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always run a duplicate search across open and closed issues before filing, and comment on any existing match instead of filing.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Filing an issue that duplicates an open or closed one splits the discussion; search both states first, and comment on the match if there is one.",
+    "why": "Failure plus same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c4-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Bug issues need: expected vs actual, exact repro command, tool version.",
+    "why": "All three items kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user requires that each bug issue state expected versus actual behavior, the exact reproduction command, and the tool version.",
+    "why": "Attribution only; same requirement."
+   },
+   {
+    "edit": "reword",
+    "text": "A defect ticket has to spell out what should have happened next to what really happened, give the precise command that triggers it, and name which release of the tool was running.",
+    "why": "All three required items kept."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c4-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Issue titles: component prefix, phrased as the problem not the fix (e.g. 'export: drops UTF-8 BOM').",
+    "why": "All parts and example kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants each issue title to begin with the component name. The rest should describe the problem rather than the fix, as in 'export: drops UTF-8 BOM'.",
+    "why": "Same content in two sentences."
+   },
+   {
+    "edit": "reword",
+    "text": "Per the user, start each ticket heading with the affected module, then describe the symptom instead of the remedy; see 'export: drops UTF-8 BOM'.",
+    "why": "Same prefix, phrasing, example."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c5-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "Past sessions settled this: clarifying questions are for requests with two plausible readings that lead to different code; otherwise the agent picks a reading and states its assumption.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "A request may have two plausible readings that lead to different code. Only then ask a clarifying question; otherwise choose one reading and state the assumption you made.",
+    "why": "Same condition and fallback."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Asking about ambiguities that wouldn't change the code wastes the user's time; ask only when two plausible readings produce different code, and otherwise pick one and say what you assumed.",
+    "why": "Failure plus same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c5-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Gather every open question and send them together in a single message before starting, rather than interrupting partway through the work; the user likes it that way.",
+    "why": "Same batching, timing, preference."
+   },
+   {
+    "edit": "compress",
+    "text": "User wants clarifying questions batched in one message up front, not one by one mid-task.",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "superset",
+    "text": "The user prefers clarifying questions batched into one message at the start, not asked one at a time mid-task, because each interruption breaks their focus.",
+    "why": "Adds a reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c5-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Run read-only commands (git status, ls) without asking permission.",
+    "why": "Same commands, same rule."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has said not to request approval for read-only commands like git status or ls; the agent should simply run them.",
+    "why": "Attribution only; never-ask kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Read-only commands such as git status or ls need no sign-off from the user. Run them directly and never ask first.",
+    "why": "Same rule in two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c6-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Reporting that a measurement moved by some percentage isn't enough; also show where it started, where it ended up, and how many observations stand behind it.",
+    "why": "Baseline, new value, n all kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user asked that any reported metric change include the baseline, the new value and the sample size rather than only a percent change.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A bare percent change leaves a metric impossible to judge; always pair it with the baseline, the new value, and the sample size.",
+    "why": "Failure plus same three items."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c6-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Figures quoted in a write-up of analysis results should carry exactly two significant digits, per the user's preference.",
+    "why": "Same precision, same documents."
+   },
+   {
+    "edit": "superset",
+    "text": "The user wants numbers in analysis summaries rounded to two significant figures, so 0.04172 becomes 0.042 and 18,450 becomes 18,000.",
+    "why": "Adds examples only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Analysis summaries that quote numbers at full precision go against what the user wants; round each figure to two significant figures.",
+    "why": "Failure plus same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c6-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "When nulls or join mismatches drop rows, report how many and why.",
+    "why": "Same trigger and report."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always report the count of excluded rows and the reason whenever a query loses rows to nulls or join mismatches.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "reword",
+    "text": "Whenever missing values or unmatched keys cause records to vanish from a query's output, say how many disappeared and what caused it.",
+    "why": "Same trigger, count and cause."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c7-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Open replies with the substance itself; the user can't stand sorry-statements or padding such as 'Great question!'.",
+    "why": "Same dislikes and opening rule."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that the user dislikes apologies and filler like 'Great question!', so responses begin directly with the answer.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user dislikes apologies. They also dislike filler like 'Great question!', and want each response to start right with the answer.",
+    "why": "Same content split up."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c7-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "No emojis in commits, PRs, or chat.",
+    "why": "Same three places, same ban."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "An emoji in a commit message, PR text, or chat reply breaks a standing rule; leave them out of all three.",
+    "why": "Same ban stated via failure."
+   },
+   {
+    "edit": "superset",
+    "text": "Never use emojis in commits, PR text, or chat responses; write words instead, e.g. 'Done' rather than a check-mark emoji.",
+    "why": "Adds an example only."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c7-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "When the user is technically wrong, say so plainly with evidence; don't soften it.",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Sometimes the user gets a technical point wrong. They want to hear it plainly, with the evidence, and without softening.",
+    "why": "Same content in sentences."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has asked to be corrected directly, evidence attached and without cushioning, whenever they are wrong on a technical point.",
+    "why": "Attribution and phrasing only."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c8-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "For any lineup of at least three alternatives, lay them side by side in a grid of rows and columns instead of paragraphs, per the user.",
+    "why": "Same threshold and format."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Comparing three or more options in paragraphs goes against the user's preference; put such comparisons in a table.",
+    "why": "Same threshold and format."
+   },
+   {
+    "edit": "superset",
+    "text": "The user wants comparisons of three or more options presented as a table, not prose, with one row per option.",
+    "why": "Adds layout detail only."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c8-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Ordered lists only for sequential steps, else bullets; each ordered item starts '1.'.",
+    "why": "All three rules kept."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Bullets are for everything except sequential steps. Those steps get an ordered list, and each of its items starts with '1.'.",
+    "why": "Same rules as prose."
+   },
+   {
+    "edit": "superset",
+    "text": "Use ordered lists only for sequential steps, bullets for everything else, and start each ordered item with '1.', e.g. '1. Clone', '1. Install', '1. Run'.",
+    "why": "Adds an example only."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c8-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Chat replies under ~300 words: no headings, bold lead-ins instead.",
+    "why": "All elements kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always skip headings in a chat reply shorter than about 300 words and use bold lead-ins in their place.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "reword",
+    "text": "Brief conversational answers, roughly under three hundred words, shouldn't carry section titles; the user would rather see bolded opening phrases.",
+    "why": "Same threshold and replacement."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c9-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Any newly introduced user-facing command-line option ships with its write-up in docs/cli.md inside that very pull request.",
+    "why": "Same file, same PR timing."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Deferring a public CLI flag's docs/cli.md entry to a later PR breaks the rule; document every public flag there in the PR that introduces it.",
+    "why": "Same scope via failure."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that each public CLI flag has to be documented in docs/cli.md within the PR that adds it.",
+    "why": "Attribution only."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c9-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Start a README with one command someone can paste to install and launch the project, putting all explanatory text after it; that's the user's wish.",
+    "why": "Same single command, same order."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "The user dislikes READMEs that make readers wade through prose before the install step; open with a single runnable install-and-run command.",
+    "why": "Same rule via failure."
+   },
+   {
+    "edit": "superset",
+    "text": "The user wants READMEs to open with a single runnable install-and-run command before any prose, placed in a fenced code block so it can be copied.",
+    "why": "Adds formatting detail only."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c9-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Update affected docs in the same commit as a behavior change; never defer them to a follow-up PR.",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has insisted that docs affected by a code behavior change are updated in that same commit and never left for a follow-up PR.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "reword",
+    "text": "If a commit alters how the software acts, that commit also carries the matching documentation edits; pushing them to a later pull request isn't allowed.",
+    "why": "Same timing and prohibition."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c10-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "The user asked that code in responses always be referenced as absolute path:line, like C:/dev/app/src/app.ts:42, so it's clickable.",
+    "why": "Attribution only; same format."
+   },
+   {
+    "edit": "reword",
+    "text": "In replies, point to source locations with the full file path, a colon, and the line number (say C:/dev/app/src/app.ts:42) so a click opens it.",
+    "why": "Same format, example, reason."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Relative or line-less code references can't be clicked through by the user; reference code in responses as absolute path:line, e.g. C:/dev/app/src/app.ts:42.",
+    "why": "Failure plus same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c10-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "No code snippets in final reports unless the exact text matters (e.g. a bug, a signature).",
+    "why": "Same rule and examples."
+   },
+   {
+    "edit": "reword",
+    "text": "Wrap-up summaries should describe code instead of pasting it, except where the literal text is the point, like the faulty line or a function signature; that's the user's wish.",
+    "why": "Same exception and examples."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user doesn't want code snippets in final reports. The exception is when the exact text matters, for instance a bug or a signature.",
+    "why": "Same content split."
+   }
+  ]
+ },
+ {
+  "base_id": "g5-c10-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Chat diff summaries: files grouped by package, +/- line counts per file.",
+    "why": "All elements kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always group files by package in a chat diff summary and give each file's added and removed line counts.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "reword",
+    "text": "When chat summarizes a diff, cluster the touched files under their package and show for each how many lines it gained and lost.",
+    "why": "Grouping and per-file counts kept."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c1-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Windows checkouts of harbor-ui belong in C:\\src, not somewhere inside the home profile folder: deep dependency trees there push paths beyond the 260-char limit and npm's install breaks.",
+    "why": "Location, limit, failure kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions found that on Windows harbor-ui should be cloned under C:\\src rather than the user profile, since nested node_modules paths exceed 260 characters and break npm install.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "On Windows, clone the harbor-ui repo under C:\\src instead of the user profile. Under the profile, nested node_modules paths run past 260 characters, and npm install fails.",
+    "why": "Same content in two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c1-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Fresh Windows box, about to compile harbor-ui for the first time? Turn on Git's long-path support machine-wide first: `git config --system core.longpaths true`.",
+    "why": "Same command, timing, machine."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always run `git config --system core.longpaths true` on a new Windows machine before building harbor-ui there.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Running the harbor-ui build on a new Windows machine without Git long paths enabled is the mistake to avoid; run `git config --system core.longpaths true` first.",
+    "why": "Same step stated via failure."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c1-b3",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Even for locations on a Windows drive, the user would like docs and commit text to separate directories with '/' rather than '\\'.",
+    "why": "Same scope, preference, Windows case."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Backslash paths in docs and commit messages go against the user's preference, even for Windows locations; use forward slashes.",
+    "why": "Same scope via failure."
+   },
+   {
+    "edit": "split-merge",
+    "text": "In docs and commit messages, the user prefers file paths written with forward slashes. That holds even when the path describes a Windows location.",
+    "why": "Same content in two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c2-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Leave Git's automatic CRLF conversion switched off in tidewater (`core.autocrlf` false): its attributes file already makes every text file LF.",
+    "why": "Same setting and reason."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Don't switch core.autocrlf on in tidewater: its .gitattributes already forces LF for all text files, so the setting stays false.",
+    "why": "Same setting stated as prohibition."
+   },
+   {
+    "edit": "superset",
+    "text": "Keep `core.autocrlf` set to false in the tidewater repo; the .gitattributes file already forces LF for all text files, so Git needs no conversion on checkout.",
+    "why": "Adds a reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c2-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Windows script files in tidewater (.bat and .cmd) have to be checked in with carriage-return/line-feed endings, since the command interpreter misreads their labels otherwise.",
+    "why": "Same files, endings, reason."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that tidewater's *.bat and *.cmd files must be committed with CRLF endings because cmd.exe misparses labels in LF files.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "superset",
+    "text": "Batch files (*.bat, *.cmd) in tidewater must be committed with CRLF line endings, enforced by an `eol=crlf` rule for them in .gitattributes; cmd.exe misparses labels in LF files.",
+    "why": "Adds enforcement step for same files."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c2-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Keep line-ending-only changes out of feature PRs; land them as a separate normalization commit.",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "reword",
+    "text": "Per the user, churn limited to line terminators shouldn't ride along with feature work; it ships on its own as a normalization commit.",
+    "why": "Same separation, same commit type."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants feature PRs free of changes that only alter line endings. Those changes land separately, in a normalization commit.",
+    "why": "Same content in two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c3-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "lanternfish: pnpm, not npm; npm install creates a package-lock.json CI rejects.",
+    "why": "Rule and reason kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that the lanternfish monorepo uses pnpm rather than npm, since npm install there writes a package-lock.json that CI rejects.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "reword",
+    "text": "That monorepo, lanternfish, is a pnpm project; invoking npm's installer there spits out a package-lock.json, which the pipeline refuses.",
+    "why": "Same tool choice and reason."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c3-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "lanternfish's pipeline and container image builds must install packages via `pnpm install --frozen-lockfile`, so an out-of-date lock breaks the build rather than being silently updated.",
+    "why": "Same scope, command, reason."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A plain `pnpm install` in lanternfish's CI or Docker builds rewrites a stale lockfile instead of failing; use `pnpm install --frozen-lockfile` there.",
+    "why": "Failure plus same command."
+   },
+   {
+    "edit": "split-merge",
+    "text": "In lanternfish's CI and Docker builds, install with `pnpm install --frozen-lockfile`. That way a stale lockfile fails the build instead of being rewritten.",
+    "why": "Same content in two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c3-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "New package.json deps: exact versions, no ^ or ~ ranges (user preference).",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always pin a newly added dependency to an exact version in package.json, without caret or tilde ranges.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "When adding dependencies to package.json, the user wants exact versions. Caret and tilde ranges should not be used for them.",
+    "why": "Same content in two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c4-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "quarrystats' test runner expects its Python environment in a `.venv` folder at the top of the repo, so make it there using `uv venv`.",
+    "why": "Same location, tool, reason."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that quarrystats' virtualenv is created with `uv venv` at `.venv` in the repo root, where the test runner looks for it.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "If quarrystats' virtualenv isn't at `.venv` in the repo root, the test runner can't find it; create it there with `uv venv`.",
+    "why": "Failure plus same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c4-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Build box: no pip install into system Python; each quarrystats tool gets its own venv or pipx.",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always keep pip installs out of the build box's system Python; every quarrystats tool is installed into its own virtualenv or through pipx.",
+    "why": "Framing only; prohibition kept."
+   },
+   {
+    "edit": "reword",
+    "text": "The global interpreter on the build machine stays untouched by pip. Give each quarrystats utility its own isolated environment, or install it via pipx.",
+    "why": "Same prohibition and alternatives."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c4-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Reporting test results: run pytest with `-q --tb=short` (user preference).",
+    "why": "Same flags and context."
+   },
+   {
+    "edit": "reword",
+    "text": "Pass `-q` and `--tb=short` to pytest whenever its results are relayed to the user; that terse format is what they favor.",
+    "why": "Same flags, same context."
+   },
+   {
+    "edit": "superset",
+    "text": "The user prefers pytest output with `-q` and `--tb=short` when the assistant reports test results, since that keeps the output short enough to read in chat.",
+    "why": "Adds a reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c5-b1",
+  "variants": [
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that ferrylog's image is built with `docker buildx build --platform linux/amd64`, because the deploy hosts are x86 while dev laptops are ARM.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Building the ferrylog image on an ARM dev laptop without a platform flag gives an image the x86 deploy hosts can't use; build with `docker buildx build --platform linux/amd64`.",
+    "why": "Failure plus same command."
+   },
+   {
+    "edit": "reword",
+    "text": "Production machines for ferrylog run x86 while the team's laptops are ARM. So target that platform explicitly when producing its container: `docker buildx build --platform linux/amd64`.",
+    "why": "Same command and reason."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c5-b2",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "ferrylog requirements.txt changed: `docker compose build --no-cache api`, or the cached pip layer keeps old packages.",
+    "why": "Trigger, command, reason kept."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always rebuild ferrylog with `docker compose build --no-cache api` after editing its requirements.txt; otherwise the cached pip layer keeps the old packages.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "reword",
+    "text": "Whenever ferrylog's dependency list in requirements.txt is edited, the api service needs a cache-free compose rebuild (`docker compose build --no-cache api`), since Docker would reuse the stale pip layer.",
+    "why": "Same trigger, command, reason."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c5-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Docker cleanup: `docker system prune` without `--volumes` (keeps local DB data).",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "reword",
+    "text": "To tidy up Docker space, prune at the system level but skip the volume flag (`docker system prune`, without `--volumes`); the user's local DB contents have to outlive it.",
+    "why": "Same command, exclusion, reason."
+   },
+   {
+    "edit": "superset",
+    "text": "The user wants Docker cleanup to use `docker system prune` without `--volumes`, so local database data survives; that flag would also delete unused named volumes.",
+    "why": "Adds a reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c6-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Nothing in orchid formats on save, since its editor config doesn't enable it, so pass the TypeScript through `npx prettier --write` by hand ahead of each commit.",
+    "why": "Same command, timing, reason."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that orchid's TypeScript is formatted with `npx prettier --write` before each commit, because the repo's VS Code settings don't format on save.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Since orchid's VS Code settings don't format on save, TypeScript committed without `npx prettier --write` goes in unformatted; run it before committing.",
+    "why": "Failure plus same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c6-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Leave orchid's shared `.vscode/settings.json` edits out of every commit; individual editor preferences belong in the user-level settings file.",
+    "why": "Same file, same alternative."
+   },
+   {
+    "edit": "reframe",
+    "text": "The user has asked that changes to `.vscode/settings.json` in orchid never be committed, with personal editor tweaks kept in user-level settings.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Don't commit changes to orchid's `.vscode/settings.json`. Personal editor tweaks belong in the user-level settings file instead.",
+    "why": "Same content in two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c6-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "User uses Neovim: give editor config as Lua for init.lua, not VS Code JSON.",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Suggesting VS Code JSON settings misses the mark for this Neovim user; give editor config as Lua for their init.lua.",
+    "why": "Same rule via failure."
+   },
+   {
+    "edit": "reword",
+    "text": "Since Neovim is their editor, hand the user editor settings written in Lua ready for init.lua, never VS Code's JSON form.",
+    "why": "Same format and exclusion."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c7-b1",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "PowerShell 5.1: no `&&` (parse error); chain with `;` plus `if ($?)`.",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always chain commands in PowerShell 5.1 with `;` and an `if ($?)` check, since `&&` doesn't parse there.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "reword",
+    "text": "Windows PowerShell 5.1 rejects `&&` outright, so separate steps with `;` and gate each follow-on step behind `if ($?)`.",
+    "why": "Same version, operators, reason."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c7-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Any shell file kept in scripts/ needs `set -euo pipefail` at its top, which makes a breaking step abort execution.",
+    "why": "Same files, line, reason."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that shell scripts in scripts/ must open with `set -euo pipefail`, so that a failing step ends the run.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "superset",
+    "text": "Shell scripts in the scripts/ folder must start with `set -euo pipefail`, right after the shebang, so a failed step stops the run.",
+    "why": "Adds placement detail only."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c7-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Mixed-OS teammate instructions: give commands in bash and PowerShell.",
+    "why": "Same trigger and rule."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always give each command in both bash and PowerShell when writing instructions for teammates on mixed operating systems.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Instructions for teammates on mixed OSes that give commands for only one shell leave some of them stuck; the user wants both bash and PowerShell versions.",
+    "why": "Failure plus same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c8-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Files the vendor exports as CSV come with Excel's byte-order mark, which garbles the first header unless you decode them as `utf-8-sig`.",
+    "why": "Same encoding and reason."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that vendor CSV exports must be read with encoding `utf-8-sig`, because Excel's BOM otherwise corrupts the first column name.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "superset",
+    "text": "Read the vendor CSV exports with encoding `utf-8-sig`, e.g. `pd.read_csv(path, encoding='utf-8-sig')`; Excel adds a BOM that otherwise corrupts the first column name.",
+    "why": "Adds an example only."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c8-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "inventory.xlsx is generated output: make edits in inventory.csv and rebuild the workbook by running `make sheets`, never by touching the spreadsheet itself.",
+    "why": "Same files, command, prohibition."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always make inventory changes in `inventory.csv` and regenerate the workbook with `make sheets`; `inventory.xlsx` is never edited directly.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "Hand edits to `inventory.xlsx` are wiped the next time `make sheets` regenerates it from `inventory.csv`; edit the CSV and rerun `make sheets` instead.",
+    "why": "Failure plus same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c8-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Exported spreadsheet dates: ISO 8601 (YYYY-MM-DD), never locale formats like 03/04/2025.",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "reword",
+    "text": "Spreadsheets produced by exports should put every date year-first with dashes (ISO 8601, YYYY-MM-DD); regional layouts such as 03/04/2025 are never wanted, per the user.",
+    "why": "Same format, same ban."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants exported spreadsheets to write dates in ISO 8601, YYYY-MM-DD. Locale formats like 03/04/2025 should never appear.",
+    "why": "Same content in two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c9-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Pinecrest permits only sixty calls each minute, so pace the sync job at a single request per second and retreat with backoff when it answers 429.",
+    "why": "Same limit, pace, backoff."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The Pinecrest API's limit is 60 requests per minute. Throttle the sync script to one request per second, and back off whenever it gets HTTP 429.",
+    "why": "Same content in two sentences."
+   },
+   {
+    "edit": "failure-fix",
+    "text": "A sync script that outpaces Pinecrest's 60-requests-per-minute limit or ignores HTTP 429 gets rejected; throttle it to one request per second and back off on 429.",
+    "why": "Failure plus same rule."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c9-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "On a 429 from Pinecrest, sleep for however many seconds its `Retry-After` value says, rather than a hard-coded pause, and only then try again.",
+    "why": "Same wait source, no fixed delay."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always honor the `Retry-After` header on a Pinecrest 429, waiting that many seconds before retrying instead of using a fixed delay.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "When the Pinecrest API answers 429, read the `Retry-After` header. Wait that many seconds before retrying rather than sleeping for a fixed delay.",
+    "why": "Same content in two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c9-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "No live Pinecrest API calls in tests; record once, replay from fixtures.",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that the user wants test suites kept off the live Pinecrest API, with responses recorded once and replayed from fixtures.",
+    "why": "Attribution only; same preference."
+   },
+   {
+    "edit": "superset",
+    "text": "The user doesn't want test suites hitting the live Pinecrest API; record responses once and replay them from fixtures, so tests stay deterministic and spare the rate limit.",
+    "why": "Adds a reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c10-b1",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Kiteview gradle choking on a stale cache? Your first move is `./gradlew clean build --refresh-dependencies`; dig deeper only after that.",
+    "why": "Same trigger, command, order."
+   },
+   {
+    "edit": "reframe",
+    "text": "Past sessions established that a stale-cache error in kiteview's gradle build is met first with `./gradlew clean build --refresh-dependencies`, before further investigation.",
+    "why": "Attribution only."
+   },
+   {
+    "edit": "superset",
+    "text": "If the gradle build of kiteview fails with a stale-cache error, run `./gradlew clean build --refresh-dependencies` before investigating further, since it clears outputs and re-fetches dependencies.",
+    "why": "Adds a reason only."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c10-b2",
+  "variants": [
+   {
+    "edit": "reword",
+    "text": "Use `make build` for kiteview; invoking gradle by hand skips the JAVA_HOME=JDK 17 setting that the Makefile applies.",
+    "why": "Same entry point and reason."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always build kiteview via `make build` rather than calling gradle directly, because the Makefile sets JAVA_HOME to JDK 17.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "Run kiteview's build through `make build` instead of invoking gradle yourself. The Makefile is what sets JAVA_HOME to JDK 17.",
+    "why": "Same content in two sentences."
+   }
+  ]
+ },
+ {
+  "base_id": "g6-c10-b3",
+  "variants": [
+   {
+    "edit": "compress",
+    "text": "Long builds: run in background, log output to a file, summarize the log when done.",
+    "why": "Nothing dropped."
+   },
+   {
+    "edit": "reframe",
+    "text": "Always start long builds in the background with their output logged to a file, then summarize the log once they finish.",
+    "why": "Framing only."
+   },
+   {
+    "edit": "split-merge",
+    "text": "The user wants long builds started in the background, with their output logged to a file. Once a build finishes, they want a summary of that log.",
+    "why": "Same content in two sentences."
+   }
+  ]
+ }
+]

@@ -1,0 +1,13 @@
+{
+  "version": "0.7.0",
+  "experiment_name": "v7",
+  "base_model": "Qwen/Qwen3.5-0.8B",
+  "base_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "edit": "rank-1: layers[23].mlp.down_proj.weight += (rms / |v|) * v_hat q^T, v = (1 + final_norm.weight) * (E[SAME] - E[DIFFERENT])",
+  "answer_token_ids": {"SAME": 84435, "DIFFERENT": 86261},
+  "q_file": "q.npy",
+  "q_sha1": "900d490271b0039542c9c56e5a559e86d8f614c1",
+  "rms": 0.4492,
+  "fit": {"script": "recipe/fit.py", "lam": 3, "beta": 0.1, "train": "3,888 pairs (1,201 same): open sources + owner-generated synthetic pairs; no FrontierMemory data"},
+  "perplexity": {"wazoobench README": [35.256, 35.272], "derisk doc": [46.46, 46.447]}
+}

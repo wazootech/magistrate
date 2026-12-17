@@ -1,0 +1,272 @@
+[
+{"base_id": "g4-c1-b1", "cluster": "production deploy windows", "kind": "task-rule",
+ "text": "Never deploy the billing service to production on Fridays after 14:00 Pacific; queue the release for Monday morning instead.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Production releases of the billing service must not go out after 2 p.m. Pacific on a Friday; hold them until Monday morning.", "why": "Reworded; same service, cutoff and fallback day."},
+  {"edit": "superset", "intended": "same", "text": "Never deploy the billing service to production on Fridays after 14:00 Pacific; queue the release for Monday morning instead and note the delay in #releases.", "why": "Adds posting the delay in #releases."},
+  {"edit": "scope", "intended": "different", "text": "Never deploy any service to production on Fridays after 14:00 Pacific; queue the release for Monday morning instead.", "why": "Billing service widened to every service."},
+  {"edit": "value-change", "intended": "different", "text": "Never deploy the billing service to production on Fridays after 16:00 Pacific; queue the release for Monday morning instead.", "why": "Cutoff moved from 14:00 to 16:00."},
+  {"edit": "conflict", "intended": "different", "text": "Always deploy the billing service to production on Fridays after 14:00 Pacific rather than queueing the release for Monday morning.", "why": "Friday afternoon becomes the required window, not forbidden."}
+ ]},
+{"base_id": "g4-c1-b2", "cluster": "production deploy windows", "kind": "user-preference",
+ "text": "The user wants to be told the exact commit SHA and target environment before any production deploy starts.",
+ "variants": [
+  {"edit": "reframe", "intended": "same", "text": "Before a production deploy begins, the user expects to hear which commit SHA is going out and to which environment.", "why": "Reframed around the user's expectation; same content."},
+  {"edit": "compress", "intended": "same", "text": "Announce commit SHA and target environment before every prod deploy.", "why": "Compressed; nothing behavior-relevant lost."},
+  {"edit": "strength", "intended": "different", "text": "The user would like, when convenient, to be told the exact commit SHA and target environment before a production deploy starts.", "why": "Mandatory notice softened to optional."},
+  {"edit": "each-adds", "intended": "different", "text": "The user wants to be told the exact commit SHA and the expected downtime before any production deploy starts.", "why": "Drops target environment, adds expected downtime."},
+  {"edit": "scope", "intended": "different", "text": "The user wants to be told the exact commit SHA and target environment before any staging deploy starts.", "why": "Production deploys changed to staging deploys."}
+ ]},
+{"base_id": "g4-c1-b3", "cluster": "production deploy windows", "kind": "task-rule",
+ "text": "Production deploys run only through the `ship-prod` GitHub Actions workflow; never run `kubectl apply` against the prod cluster from a laptop.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Laptops never push manifests straight to the production cluster. The one route to prod is the ship-prod Actions workflow.", "why": "Heavy rewording; same single path and same ban."},
+  {"edit": "failure-fix", "intended": "same", "text": "Running `kubectl apply` on the prod cluster from a laptop skips the audited path; production deploys must go through the `ship-prod` GitHub Actions workflow.", "why": "States the failure first, then the same fix."},
+  {"edit": "value-change", "intended": "different", "text": "Production deploys run only through the `release-prod` GitHub Actions workflow; never run `kubectl apply` against the prod cluster from a laptop.", "why": "Workflow name changed to release-prod."},
+  {"edit": "strength", "intended": "different", "text": "Prefer the `ship-prod` GitHub Actions workflow for production deploys; running `kubectl apply` against the prod cluster from a laptop is acceptable in a pinch.", "why": "Hard ban relaxed to a preference."},
+  {"edit": "scope", "intended": "different", "text": "All deploys, staging included, run only through GitHub Actions workflows; never run `kubectl apply` against any cluster from a laptop.", "why": "Widened from prod to every environment and cluster."}
+ ]},
+{"base_id": "g4-c2-b1", "cluster": "database migration reversibility", "kind": "task-rule",
+ "text": "Every Alembic migration must include a working downgrade() function; test it with `alembic downgrade -1` before opening the PR.",
+ "variants": [
+  {"edit": "compress", "intended": "same", "text": "Alembic migrations need a tested downgrade(); run `alembic downgrade -1` before the PR.", "why": "Compressed; same requirement and test command."},
+  {"edit": "superset", "intended": "same", "text": "Every Alembic migration must include a working downgrade() function; test it with `alembic downgrade -1` before opening the PR, then run `alembic upgrade head` to confirm it reapplies.", "why": "Adds re-upgrade check after downgrade."},
+  {"edit": "strength", "intended": "different", "text": "Alembic migrations should include a working downgrade() function where practical; testing it with `alembic downgrade -1` before opening the PR is encouraged.", "why": "Must softened to should/encouraged."},
+  {"edit": "value-change", "intended": "different", "text": "Every Alembic migration must include a working downgrade() function; test it with `alembic downgrade base` before opening the PR.", "why": "Test command changed from -1 to base."},
+  {"edit": "each-adds", "intended": "different", "text": "Every Alembic migration must include a working downgrade() function; the CI migration job tests it before merge.", "why": "Drops local pre-PR test, adds CI test before merge."}
+ ]},
+{"base_id": "g4-c2-b2", "cluster": "database migration reversibility", "kind": "task-rule",
+ "text": "Never edit a migration file that has already been applied to production; write a new migration that corrects it instead.",
+ "variants": [
+  {"edit": "failure-fix", "intended": "same", "text": "Editing a migration that already ran in production leaves schema history out of sync with prod; correct mistakes with a new migration instead.", "why": "States the failure, keeps the same fix."},
+  {"edit": "reframe", "intended": "same", "text": "The user has said migrations already applied in production are never to be edited; fixes go in a fresh migration.", "why": "Attributed to the user; same rule."},
+  {"edit": "scope", "intended": "different", "text": "Never edit a migration file that has already been applied to any environment, staging included; write a new migration that corrects it instead.", "why": "Production widened to any environment."},
+  {"edit": "conflict", "intended": "different", "text": "When a migration already applied to production is wrong, edit that file in place rather than writing a new corrective migration.", "why": "Editing applied migrations now required, not forbidden."},
+  {"edit": "strength", "intended": "different", "text": "Try not to edit a migration file that has already been applied to production; writing a new corrective migration is usually better.", "why": "Never weakened to try not to."}
+ ]},
+{"base_id": "g4-c2-b3", "cluster": "database migration reversibility", "kind": "user-preference",
+ "text": "The user prefers schema migrations and the application code that uses them to ship in separate pull requests.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Keep DB schema changes in their own PR, apart from the app changes that depend on them; that is how the user likes it.", "why": "Heavy rewording; same separation preference."},
+  {"edit": "superset", "intended": "same", "text": "The user prefers schema migrations and the application code that uses them to ship in separate pull requests, with the migration PR merged and deployed first.", "why": "Adds merge order: migration PR first."},
+  {"edit": "conflict", "intended": "different", "text": "The user prefers schema migrations and the application code that uses them to ship together in a single pull request.", "why": "Separate PRs changed to one combined PR."},
+  {"edit": "scope", "intended": "different", "text": "The user prefers data backfill scripts and the application code that uses them to ship in separate pull requests.", "why": "Schema migrations changed to backfill scripts."},
+  {"edit": "strength", "intended": "different", "text": "The user requires schema migrations and the application code that uses them to ship in separate pull requests and rejects combined ones.", "why": "Preference hardened to a requirement."}
+ ]},
+{"base_id": "g4-c3-b1", "cluster": "env files and secret exposure", "kind": "task-rule",
+ "text": "Never commit `.env` files; add new variable names with placeholder values to `.env.example` instead.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "`.env` files stay out of git. When you introduce a variable, document it in `.env.example` with a dummy value.", "why": "Reworded; same ban and same example-file rule."},
+  {"edit": "compress", "intended": "same", "text": "Don't commit .env; put placeholder entries in .env.example.", "why": "Compressed; nothing lost."},
+  {"edit": "value-change", "intended": "different", "text": "Never commit `.env` files; add new variable names with placeholder values to `.env.sample` instead.", "why": "Template file renamed to .env.sample."},
+  {"edit": "scope", "intended": "different", "text": "Never commit `.env.production` files; add new variable names with placeholder values to `.env.example` instead.", "why": "Ban narrowed to .env.production only."},
+  {"edit": "each-adds", "intended": "different", "text": "Never commit `.env` files; add new variable names to `.env.example` and tell the user which vault entry holds the real value.", "why": "Drops placeholder values, adds vault-entry note."}
+ ]},
+{"base_id": "g4-c3-b2", "cluster": "env files and secret exposure", "kind": "task-rule",
+ "text": "Never print a secret's value in terminal output or logs; when checking that a token is set, show only its length or last four characters.",
+ "variants": [
+  {"edit": "failure-fix", "intended": "same", "text": "Echoing a token to confirm it is set leaks it into transcripts and logs; print just its length or final four characters instead.", "why": "Failure framing; same allowed outputs."},
+  {"edit": "superset", "intended": "same", "text": "Never print a secret's value in terminal output or logs; when checking that a token is set, show only its length or last four characters, and redact it from pasted error messages.", "why": "Adds redaction from pasted errors."},
+  {"edit": "value-change", "intended": "different", "text": "Never print a secret's value in terminal output or logs; when checking that a token is set, show only its length or last six characters.", "why": "Four characters changed to six."},
+  {"edit": "strength", "intended": "different", "text": "Avoid printing a secret's value in terminal output or logs when you can; when checking that a token is set, show only its length or last four characters.", "why": "Never weakened to avoid when you can."},
+  {"edit": "scope", "intended": "different", "text": "Never print a secret's value in CI logs; when checking that a token is set, show only its length or last four characters.", "why": "Narrowed from terminal and logs to CI logs."}
+ ]},
+{"base_id": "g4-c3-b3", "cluster": "env files and secret exposure", "kind": "user-preference",
+ "text": "The user keeps all API keys in 1Password and wants the assistant to read them with `op read` rather than asking for them to be pasted.",
+ "variants": [
+  {"edit": "reframe", "intended": "same", "text": "API keys live in 1Password; per the user, fetch them via `op read` instead of requesting that they be pasted into chat.", "why": "Reframed as instruction; same source and tool."},
+  {"edit": "compress", "intended": "same", "text": "Get API keys from 1Password with `op read`; never ask the user to paste them.", "why": "Compressed; same behavior."},
+  {"edit": "value-change", "intended": "different", "text": "The user keeps all API keys in 1Password and wants the assistant to read them with `op item get` rather than asking for them to be pasted.", "why": "Command changed from op read to op item get."},
+  {"edit": "conflict", "intended": "different", "text": "The user keeps all API keys in 1Password and wants the assistant to ask for them to be pasted rather than reading them with `op read`.", "why": "Preferred method reversed."},
+  {"edit": "scope", "intended": "different", "text": "The user keeps all database passwords in 1Password and wants the assistant to read them with `op read` rather than asking for them to be pasted.", "why": "API keys changed to database passwords."}
+ ]},
+{"base_id": "g4-c4-b1", "cluster": "rollback procedures", "kind": "task-rule",
+ "text": "If the error rate exceeds 2% within ten minutes of a deploy, roll back immediately with `deployctl rollback` without waiting for approval.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Roll back right away using `deployctl rollback`, no sign-off needed, whenever errors pass 2% in the first ten minutes after a deploy.", "why": "Reworded; same threshold, window, tool."},
+  {"edit": "superset", "intended": "same", "text": "If the error rate exceeds 2% within ten minutes of a deploy, roll back immediately with `deployctl rollback` without waiting for approval, then post the rollback in #incidents.", "why": "Adds posting in #incidents."},
+  {"edit": "value-change", "intended": "different", "text": "If the error rate exceeds 5% within ten minutes of a deploy, roll back immediately with `deployctl rollback` without waiting for approval.", "why": "Threshold changed from 2% to 5%."},
+  {"edit": "strength", "intended": "different", "text": "If the error rate exceeds 2% within ten minutes of a deploy, you may roll back with `deployctl rollback` without waiting for approval.", "why": "Must roll back weakened to may."},
+  {"edit": "each-adds", "intended": "different", "text": "If the error rate exceeds 2% after a deploy, roll back immediately with `deployctl rollback` without waiting for approval, and page on-call.", "why": "Drops ten-minute window, adds paging on-call."}
+ ]},
+{"base_id": "g4-c4-b2", "cluster": "rollback procedures", "kind": "user-preference",
+ "text": "The user prefers rolling forward with a hotfix over rolling back when the bug is a one-line fix.",
+ "variants": [
+  {"edit": "reframe", "intended": "same", "text": "When a bug turns out to need only a one-line change, the user has said they would rather ship a hotfix forward than revert the deploy.", "why": "Reframed as user's statement; same preference."},
+  {"edit": "compress", "intended": "same", "text": "One-line bug: user favors a forward hotfix over rollback.", "why": "Compressed; same condition and choice."},
+  {"edit": "conflict", "intended": "different", "text": "The user prefers rolling back over rolling forward with a hotfix when the bug is a one-line fix.", "why": "Preference reversed."},
+  {"edit": "scope", "intended": "different", "text": "The user prefers rolling forward with a hotfix over rolling back when the bug is in a config file.", "why": "Condition changed to config-file bugs."},
+  {"edit": "value-change", "intended": "different", "text": "The user prefers rolling forward with a hotfix over rolling back when the bug is a fix of five lines or fewer.", "why": "One line changed to five lines."}
+ ]},
+{"base_id": "g4-c4-b3", "cluster": "rollback procedures", "kind": "task-rule",
+ "text": "Before rolling back a release that included a database migration, confirm the migration's downgrade has been run on staging first.",
+ "variants": [
+  {"edit": "compress", "intended": "same", "text": "Rolling back a release with a migration? Run its downgrade on staging first.", "why": "Compressed question form; same check."},
+  {"edit": "failure-fix", "intended": "same", "text": "Rolling back a release whose migration was never downgraded on staging risks a schema mismatch; verify the staging downgrade before any such rollback.", "why": "States the failure; same precondition."},
+  {"edit": "each-adds", "intended": "different", "text": "Before rolling back a release that included a database migration, take a fresh backup of the production database.", "why": "Drops staging downgrade, adds prod backup."},
+  {"edit": "conflict", "intended": "different", "text": "When rolling back a release that included a database migration, skip running the downgrade on staging first; it is not needed.", "why": "Staging downgrade declared unnecessary."},
+  {"edit": "strength", "intended": "different", "text": "Before rolling back a release that included a database migration, it helps but is not required to run the migration's downgrade on staging first.", "why": "Required check made optional."}
+ ]},
+{"base_id": "g4-c5-b1", "cluster": "terraform plan and apply", "kind": "task-rule",
+ "text": "Always run `terraform plan -out=tfplan` and show the user the plan summary before running `terraform apply tfplan`.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Show the user a summary of `terraform plan -out=tfplan` first; only then execute `terraform apply tfplan`.", "why": "Reordered wording; same steps."},
+  {"edit": "superset", "intended": "same", "text": "Always run `terraform plan -out=tfplan` and show the user the plan summary before running `terraform apply tfplan`, highlighting any resource marked for destruction.", "why": "Adds highlighting destroyed resources."},
+  {"edit": "strength", "intended": "different", "text": "Always run `terraform plan -out=tfplan` before running `terraform apply tfplan`; showing the user the plan summary is optional.", "why": "Showing summary made optional."},
+  {"edit": "value-change", "intended": "different", "text": "Always run `terraform plan -out=infra.plan` and show the user the plan summary before running `terraform apply infra.plan`.", "why": "Plan file renamed to infra.plan."},
+  {"edit": "scope", "intended": "different", "text": "In the prod workspace, always run `terraform plan -out=tfplan` and show the user the plan summary before running `terraform apply tfplan`.", "why": "Narrowed to the prod workspace."}
+ ]},
+{"base_id": "g4-c5-b2", "cluster": "terraform plan and apply", "kind": "task-rule",
+ "text": "Never run `terraform destroy` or delete a state file without explicit approval from the user in the current conversation.",
+ "variants": [
+  {"edit": "reframe", "intended": "same", "text": "The user has told the assistant that `terraform destroy` and state-file deletions need their explicit go-ahead within the same conversation.", "why": "Attributed to user; same scope and approval."},
+  {"edit": "compress", "intended": "same", "text": "terraform destroy or deleting state: get the user's explicit approval in this session first.", "why": "Compressed; same two actions and approval."},
+  {"edit": "scope", "intended": "different", "text": "Never run `terraform destroy` without explicit approval from the user in the current conversation.", "why": "State-file deletion dropped from scope."},
+  {"edit": "conflict", "intended": "different", "text": "Running `terraform destroy` or deleting a state file is fine if the user approved it in any earlier conversation.", "why": "Earlier-session approval now suffices."},
+  {"edit": "value-change", "intended": "different", "text": "Never run `terraform destroy` or delete a state file without explicit approval from the platform lead in the current conversation.", "why": "Approver changed from user to platform lead."}
+ ]},
+{"base_id": "g4-c5-b3", "cluster": "terraform plan and apply", "kind": "user-preference",
+ "text": "The user wants every Terraform resource tagged with `owner` and `cost-center` labels.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Each piece of infrastructure defined in Terraform should carry both an owner label and a cost-center label; the user likes it that way.", "why": "Heavy rewording; same two tags, same scope."},
+  {"edit": "superset", "intended": "same", "text": "The user wants every Terraform resource tagged with `owner` and `cost-center` labels, with `owner` set to a team alias rather than a person.", "why": "Adds owner-value format."},
+  {"edit": "value-change", "intended": "different", "text": "The user wants every Terraform resource tagged with `team` and `cost-center` labels.", "why": "Tag owner renamed to team."},
+  {"edit": "scope", "intended": "different", "text": "The user wants every S3 bucket in Terraform tagged with `owner` and `cost-center` labels.", "why": "All resources narrowed to S3 buckets."},
+  {"edit": "each-adds", "intended": "different", "text": "The user wants every Terraform resource tagged with an `owner` label and named with an environment prefix.", "why": "Drops cost-center tag, adds naming prefix."}
+ ]},
+{"base_id": "g4-c6-b1", "cluster": "container image builds and tags", "kind": "task-rule",
+ "text": "Never deploy a Docker image tagged `latest`; reference images by immutable git SHA tags in all Helm values files.",
+ "variants": [
+  {"edit": "compress", "intended": "same", "text": "No `latest` tags in deploys; pin images to git SHA tags in Helm values.", "why": "Compressed; same ban and pin rule."},
+  {"edit": "failure-fix", "intended": "same", "text": "Deploying `latest`-tagged images makes rollbacks unreproducible; pin every Helm values file to an immutable git SHA tag instead.", "why": "States the failure; same fix."},
+  {"edit": "value-change", "intended": "different", "text": "Never deploy a Docker image tagged `latest`; reference images by semver release tags in all Helm values files.", "why": "Git SHA tags changed to semver tags."},
+  {"edit": "scope", "intended": "different", "text": "Never deploy a Docker image tagged `latest`; reference images by immutable git SHA tags in production Helm values files.", "why": "All values files narrowed to production."},
+  {"edit": "strength", "intended": "different", "text": "Avoid deploying a Docker image tagged `latest` where possible; prefer immutable git SHA tags in Helm values files.", "why": "Never/required weakened to avoid/prefer."}
+ ]},
+{"base_id": "g4-c6-b2", "cluster": "container image builds and tags", "kind": "task-rule",
+ "text": "Build images with `docker buildx build --platform linux/amd64` because the cluster nodes are x86; arm64 images built on Mac laptops crash on start.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Images built on a Mac default to arm64 and crash on the x86 cluster nodes, so always pass `--platform linux/amd64` to `docker buildx build`.", "why": "Reordered and reworded; same flag and reason."},
+  {"edit": "superset", "intended": "same", "text": "Build images with `docker buildx build --platform linux/amd64` because the cluster nodes are x86; arm64 images built on Mac laptops crash on start. Confirm with `docker image inspect` that Architecture is amd64.", "why": "Adds architecture check via inspect."},
+  {"edit": "value-change", "intended": "different", "text": "Build images with `docker buildx build --platform linux/amd64,linux/arm64` because the cluster nodes are x86; arm64-only images built on Mac laptops crash on start.", "why": "Single-platform flag changed to multi-arch."},
+  {"edit": "conflict", "intended": "different", "text": "Build images with plain `docker build` on any laptop; the cluster runs both x86 and arm64 nodes, so architecture does not matter.", "why": "Platform flag declared unnecessary."},
+  {"edit": "scope", "intended": "different", "text": "Build CI runner images with `docker buildx build --platform linux/amd64` because the runners are x86; arm64 images built on Mac laptops crash on start.", "why": "Cluster images changed to CI runner images."}
+ ]},
+{"base_id": "g4-c6-b3", "cluster": "container image builds and tags", "kind": "user-preference",
+ "text": "The user prefers multi-stage Dockerfiles with a distroless final stage to keep images under 100 MB.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Final images should be distroless and stay below 100 MB, reached through multi-stage builds; that is the user's preference.", "why": "Reworded; same three elements."},
+  {"edit": "compress", "intended": "same", "text": "User likes multi-stage Dockerfiles, distroless final stage, images under 100 MB.", "why": "Compressed; nothing lost."},
+  {"edit": "value-change", "intended": "different", "text": "The user prefers multi-stage Dockerfiles with a distroless final stage to keep images under 200 MB.", "why": "Size limit 100 MB changed to 200 MB."},
+  {"edit": "each-adds", "intended": "different", "text": "The user prefers multi-stage Dockerfiles with a distroless final stage that runs as a non-root USER.", "why": "Drops size target, adds non-root user."},
+  {"edit": "strength", "intended": "different", "text": "The user requires multi-stage Dockerfiles with a distroless final stage, and CI rejects images over 100 MB.", "why": "Preference hardened into enforced requirement."}
+ ]},
+{"base_id": "g4-c7-b1", "cluster": "asking before destructive database operations", "kind": "task-rule",
+ "text": "Ask the user before running any DELETE or UPDATE without a WHERE clause against the production database.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Get the user's OK first whenever a production DELETE or UPDATE has no WHERE clause.", "why": "Reworded; same trigger and action."},
+  {"edit": "superset", "intended": "same", "text": "Ask the user before running any DELETE or UPDATE without a WHERE clause against the production database, and show them the row count from a matching SELECT COUNT(*).", "why": "Adds showing affected row count."},
+  {"edit": "scope", "intended": "different", "text": "Ask the user before running any DELETE or UPDATE without a WHERE clause against any database, local dev included.", "why": "Production widened to every database."},
+  {"edit": "strength", "intended": "different", "text": "Consider mentioning it to the user before running a DELETE or UPDATE without a WHERE clause against the production database.", "why": "Required ask softened to optional mention."},
+  {"edit": "conflict", "intended": "different", "text": "Run DELETE or UPDATE without a WHERE clause against the production database without asking; the nightly backup covers mistakes.", "why": "Asking first replaced by no asking."}
+ ]},
+{"base_id": "g4-c7-b2", "cluster": "asking before destructive database operations", "kind": "task-rule",
+ "text": "Before dropping a column or table in production, take a `pg_dump` of the affected table and store it in the `db-snapshots` bucket.",
+ "variants": [
+  {"edit": "failure-fix", "intended": "same", "text": "Dropping a production column or table without first saving a `pg_dump` of it to the `db-snapshots` bucket leaves no way to recover the data.", "why": "States the failure; same dump and bucket."},
+  {"edit": "compress", "intended": "same", "text": "pg_dump the table to `db-snapshots` before any prod column or table DROP.", "why": "Compressed; same action and destination."},
+  {"edit": "value-change", "intended": "different", "text": "Before dropping a column or table in production, take a `pg_dump` of the affected table and store it in the `db-backups` bucket.", "why": "Bucket changed to db-backups."},
+  {"edit": "scope", "intended": "different", "text": "Before dropping a table in production, take a `pg_dump` of it and store it in the `db-snapshots` bucket.", "why": "Column drops removed from scope."},
+  {"edit": "each-adds", "intended": "different", "text": "Before dropping a column or table in production, take a `pg_dump` of the affected table and get the user's approval.", "why": "Drops bucket storage, adds user approval."}
+ ]},
+{"base_id": "g4-c7-b3", "cluster": "asking before destructive database operations", "kind": "user-preference",
+ "text": "The user is fine with the assistant resetting and reseeding the local dev database at any time without asking.",
+ "variants": [
+  {"edit": "reframe", "intended": "same", "text": "Wiping and reloading seed data into the local development database needs no confirmation from the user, whenever it is needed.", "why": "Heavy rewording; same permission."},
+  {"edit": "superset", "intended": "same", "text": "The user is fine with the assistant resetting and reseeding the local dev database at any time without asking, and wants a one-line note afterward.", "why": "Adds a note after resetting."},
+  {"edit": "scope", "intended": "different", "text": "The user is fine with the assistant resetting and reseeding the shared staging database at any time without asking.", "why": "Local dev changed to shared staging."},
+  {"edit": "conflict", "intended": "different", "text": "The user wants to be asked before the assistant resets and reseeds the local dev database.", "why": "No-ask permission reversed to ask first."},
+  {"edit": "each-adds", "intended": "different", "text": "The user is fine with the assistant resetting and reseeding the local dev database without asking, but only outside working hours.", "why": "Drops any-time, adds outside-hours limit."}
+ ]},
+{"base_id": "g4-c8-b1", "cluster": "cloud spending approval", "kind": "task-rule",
+ "text": "Ask before creating any cloud resource expected to cost more than $50 per month.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Any new cloud resource with a projected monthly bill above $50 needs the user's sign-off first.", "why": "Reworded; same threshold and approval."},
+  {"edit": "superset", "intended": "same", "text": "Ask before creating any cloud resource expected to cost more than $50 per month, and include the estimated monthly cost in the question.", "why": "Adds cost estimate in the request."},
+  {"edit": "value-change", "intended": "different", "text": "Ask before creating any cloud resource expected to cost more than $20 per month.", "why": "Threshold changed from $50 to $20."},
+  {"edit": "scope", "intended": "different", "text": "Ask before creating any GPU instance expected to cost more than $50 per month.", "why": "Any cloud resource narrowed to GPU instances."},
+  {"edit": "conflict", "intended": "different", "text": "Create cloud resources without asking, even ones expected to cost more than $50 per month, and report the cost afterward.", "why": "Ask-first replaced with report-afterward."}
+ ]},
+{"base_id": "g4-c8-b2", "cluster": "cloud spending approval", "kind": "user-preference",
+ "text": "The user wants GPU instances on the research account shut down at the end of every session, even if a job might resume tomorrow.",
+ "variants": [
+  {"edit": "compress", "intended": "same", "text": "Stop research-account GPU instances at every session end, even if work resumes tomorrow.", "why": "Compressed; same scope and exception handling."},
+  {"edit": "reframe", "intended": "same", "text": "No GPU box on the research account should still be running when a session wraps up; the user said that holds even when the job will likely continue the next day.", "why": "Heavy reframing; same requirement."},
+  {"edit": "scope", "intended": "different", "text": "The user wants all instances on the research account shut down at the end of every session, even if a job might resume tomorrow.", "why": "GPU instances widened to all instances."},
+  {"edit": "conflict", "intended": "different", "text": "The user wants GPU instances on the research account left running between sessions if a job might resume tomorrow.", "why": "Shut down changed to leave running."},
+  {"edit": "each-adds", "intended": "different", "text": "The user wants GPU instances on the research account shut down at the end of every session after snapshotting their disks.", "why": "Drops resume-tomorrow clause, adds disk snapshot."}
+ ]},
+{"base_id": "g4-c8-b3", "cluster": "cloud spending approval", "kind": "task-rule",
+ "text": "Stay on Cloudflare Workers free-tier features; enabling a paid add-on such as Workers Paid or Durable Objects requires the user's approval.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Keep to what the Cloudflare Workers free plan offers. Turning on anything billed, like the Workers Paid plan or Durable Objects, needs the user to approve it.", "why": "Reworded; same limit and approval."},
+  {"edit": "superset", "intended": "same", "text": "Stay on Cloudflare Workers free-tier features; enabling a paid add-on such as Workers Paid or Durable Objects requires the user's approval, with the monthly cost stated.", "why": "Adds stating the monthly cost."},
+  {"edit": "scope", "intended": "different", "text": "Stay on Cloudflare Pages free-tier features; enabling a paid add-on requires the user's approval.", "why": "Workers changed to Pages."},
+  {"edit": "strength", "intended": "different", "text": "Lean toward Cloudflare Workers free-tier features; enabling a paid add-on such as Workers Paid or Durable Objects should ideally be mentioned to the user first.", "why": "Required approval softened to ideally mention."},
+  {"edit": "conflict", "intended": "different", "text": "Paid Cloudflare Workers add-ons such as Workers Paid or Durable Objects are pre-approved; enable them without asking the user.", "why": "Approval requirement removed."}
+ ]},
+{"base_id": "g4-c9-b1", "cluster": "staging verification", "kind": "task-rule",
+ "text": "Every change must run on staging for at least 30 minutes with no new Sentry errors before it is promoted to production.",
+ "variants": [
+  {"edit": "compress", "intended": "same", "text": "Promote to prod only after 30 Sentry-clean minutes on staging.", "why": "Compressed; same duration and signal."},
+  {"edit": "superset", "intended": "same", "text": "Every change must run on staging for at least 30 minutes with no new Sentry errors, and pass `npm run smoke:staging`, before it is promoted to production.", "why": "Adds the staging smoke suite."},
+  {"edit": "value-change", "intended": "different", "text": "Every change must run on staging for at least 2 hours with no new Sentry errors before it is promoted to production.", "why": "30 minutes changed to 2 hours."},
+  {"edit": "scope", "intended": "different", "text": "Every database migration must run on staging for at least 30 minutes with no new Sentry errors before it is promoted to production.", "why": "Every change narrowed to migrations."},
+  {"edit": "each-adds", "intended": "different", "text": "Every change must run on staging with no new Sentry errors and get QA sign-off before it is promoted to production.", "why": "Drops 30-minute soak, adds QA sign-off."}
+ ]},
+{"base_id": "g4-c9-b2", "cluster": "staging verification", "kind": "user-preference",
+ "text": "The user wants a staging URL in the PR description so they can click through the change before approving.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Link the staging deploy in the pull request body; the user tries changes out themselves before giving approval.", "why": "Heavy rewording; same link location and purpose."},
+  {"edit": "reframe", "intended": "same", "text": "The user asked that PR descriptions include the staging URL, so they can try the change before they approve.", "why": "Reframed as a past request."},
+  {"edit": "scope", "intended": "different", "text": "The user wants a staging URL in the PR description for frontend changes so they can click through before approving.", "why": "Narrowed to frontend changes."},
+  {"edit": "value-change", "intended": "different", "text": "The user wants a staging URL posted as a PR comment so they can click through the change before approving.", "why": "Description changed to PR comment."},
+  {"edit": "strength", "intended": "different", "text": "The user appreciates a staging URL in the PR description when one happens to be available, to click through before approving.", "why": "Want softened to nice-to-have."}
+ ]},
+{"base_id": "g4-c9-b3", "cluster": "staging verification", "kind": "task-rule",
+ "text": "Staging uses a nightly-refreshed anonymized copy of production; never point staging at the live production database, even read-only.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Connecting staging to the live prod database is forbidden, read-only included; staging runs on the anonymized production copy refreshed each night.", "why": "Reordered and reworded; same rule."},
+  {"edit": "compress", "intended": "same", "text": "Staging = nightly anonymized prod copy. Never the live prod DB, not even read-only.", "why": "Compressed; nothing lost."},
+  {"edit": "value-change", "intended": "different", "text": "Staging uses a weekly-refreshed anonymized copy of production; never point staging at the live production database, even read-only.", "why": "Nightly changed to weekly refresh."},
+  {"edit": "conflict", "intended": "different", "text": "Staging uses a nightly-refreshed anonymized copy of production; pointing staging at the live production database read-only is allowed.", "why": "Read-only prod access now allowed."},
+  {"edit": "strength", "intended": "different", "text": "Staging should preferably use a nightly-refreshed anonymized copy of production; try not to point staging at the live production database.", "why": "Never weakened to try not to."}
+ ]},
+{"base_id": "g4-c10-b1", "cluster": "leaked and rotated secrets", "kind": "task-rule",
+ "text": "If a secret is ever pushed to a remote, rotate it immediately; rewriting git history alone is not enough.",
+ "variants": [
+  {"edit": "failure-fix", "intended": "same", "text": "Force-pushing to scrub a leaked secret from history still leaves it compromised; any credential that reached a remote must be rotated right away.", "why": "Failure-first framing; same fix."},
+  {"edit": "superset", "intended": "same", "text": "If a secret is ever pushed to a remote, rotate it immediately; rewriting git history alone is not enough. Also check the provider's access logs for use of the key.", "why": "Adds checking provider access logs."},
+  {"edit": "strength", "intended": "different", "text": "If a secret is ever pushed to a remote, consider rotating it; rewriting git history alone may not be enough.", "why": "Immediate rotation softened to consider."},
+  {"edit": "scope", "intended": "different", "text": "If an AWS access key is ever pushed to a remote, rotate it immediately; rewriting git history alone is not enough.", "why": "Any secret narrowed to AWS keys."},
+  {"edit": "conflict", "intended": "different", "text": "If a secret is ever pushed to a remote, rewriting git history within the hour is enough; rotation is unnecessary.", "why": "History rewrite declared sufficient."}
+ ]},
+{"base_id": "g4-c10-b2", "cluster": "leaked and rotated secrets", "kind": "task-rule",
+ "text": "Rotating a production secret requires the user's explicit go-ahead, because dependent services break until they pick up the new value.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "Don't rotate a production credential unless the user explicitly says yes; services relying on it fail until they reload the new value.", "why": "Reworded; same approval gate."},
+  {"edit": "compress", "intended": "same", "text": "Get the user's explicit approval before rotating any prod secret.", "why": "Compressed; reason dropped, behavior kept."},
+  {"edit": "scope", "intended": "different", "text": "Rotating any secret, staging ones included, requires the user's explicit go-ahead, because dependent services break until they pick up the new value.", "why": "Production widened to all environments."},
+  {"edit": "conflict", "intended": "different", "text": "Rotate production secrets without waiting for the user; dependent services pick up the new value automatically.", "why": "Approval requirement removed."},
+  {"edit": "value-change", "intended": "different", "text": "Rotating a production secret requires the security lead's explicit go-ahead, because dependent services break until they pick up the new value.", "why": "Approver changed to security lead."}
+ ]},
+{"base_id": "g4-c10-b3", "cluster": "leaked and rotated secrets", "kind": "user-preference",
+ "text": "The user prefers short-lived OIDC credentials for CI over long-lived cloud access keys stored as repository secrets.",
+ "variants": [
+  {"edit": "reword", "intended": "same", "text": "For pipelines, federate with the cloud through OIDC for temporary credentials instead of parking static access keys in repo secrets; the user favors that.", "why": "Heavy rewording; same preference."},
+  {"edit": "superset", "intended": "same", "text": "The user prefers short-lived OIDC credentials for CI over long-lived cloud access keys stored as repository secrets, with each token scoped to one deploy role.", "why": "Adds single-role token scoping."},
+  {"edit": "conflict", "intended": "different", "text": "The user prefers long-lived cloud access keys stored as repository secrets over short-lived OIDC credentials for CI.", "why": "Preference reversed."},
+  {"edit": "scope", "intended": "different", "text": "The user prefers short-lived OIDC credentials for Terraform runs over long-lived cloud access keys stored as repository secrets.", "why": "All CI narrowed to Terraform runs."},
+  {"edit": "strength", "intended": "different", "text": "The user requires short-lived OIDC credentials for CI and rejects any PR that adds long-lived cloud access keys as repository secrets.", "why": "Preference hardened to requirement."}
+ ]}
+]
