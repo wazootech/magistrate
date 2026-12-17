@@ -10,7 +10,7 @@ The edit is a few vectors applied on top of the base model.
 
 Private pilot. Not released.
 
-- Current candidate: v7, fit only on openly licensed data plus our own synthetic coding-agent pairs.
+- Current candidate: v0.7.0, fit only on openly licensed data plus our own synthetic coding-agent pairs.
 - The rules for "same" are in `RUBRIC.md` (to be added): rewording and supersets are same;
   a wider scope, a different strength, a conflict, or extra details on both sides are different.
 
@@ -36,3 +36,9 @@ Private pilot. Not released.
 
 - Confirm the Qwen3.5-0.8B license and any naming terms for derivatives.
 - Keep BEAM-derived data (CC BY-SA 4.0) in a separately licensed folder, or ship only its converter.
+
+## Versions
+
+Versions use `0.MINOR.PATCH` until the first release we stand behind. Earlier experiment numbers map like this:
+experiment v7 is v0.7.0 and v6 is v0.6.0. Experiment v5 has no release number: it was fit on evaluation-only data
+and stays internal.
