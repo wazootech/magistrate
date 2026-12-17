@@ -67,8 +67,7 @@ rises from 35.25 to 36.56 (+3.7%).
 
 Versions use `0.MINOR.PATCH` until the first release we stand behind. Earlier experiment numbers map like this:
 experiment v8 is v0.8.0, v7 is v0.7.0 and v6 is v0.6.0. Experiment v5 has no release number: it was fit on
-evaluation-only data
-and stays internal.
+evaluation-only data and stays internal.
 
 ## Distribution plan
 
